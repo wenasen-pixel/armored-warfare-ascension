@@ -438,6 +438,11 @@
 .leading-snug { line-height: 1.375; }
 .justify-center { justify-content: center; }
 
+  
+.border-amber-400\/70 { border-color: rgba(251, 191, 36, 0.70); }
+.bg-amber-600\/90 { background-color: rgba(217, 119, 6, 0.90); }
+.hover\:bg-amber-500:hover { background-color: #f59e0b; }
+
   </style>
   <style>
     * { box-sizing: border-box; }
@@ -624,7 +629,7 @@
         <span class="inline-flex items-center gap-1.5 font-semibold text-[var(--foreground)]">
           <span class="inline-block w-2.5 h-2.5 rounded-sm bg-[var(--primary)]"></span>
           <span id="hud-wave">战前整备车库</span>
-          <span id="hud-ver-badge" class="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-mono text-[10px]">v1.1</span>
+          <span id="hud-ver-badge" class="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-mono text-[10px]">v1.2</span>
         </span>
         <span class="text-[var(--muted-foreground)]">兵力 <strong id="hud-tickets" class="text-[var(--success)] font-mono">16票</strong></span>
         <span class="text-[var(--muted-foreground)]">积分 <strong id="hud-pts" class="text-[var(--warning)] font-mono">150</strong></span>
@@ -775,6 +780,8 @@
       <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[var(--card-border)]">
         <div class="flex items-center gap-1.5 flex-wrap">
           <span class="text-[var(--muted-foreground)]">模式/战场:</span>
+          <button type="button" data-map="grand" class="map-opt px-2.5 py-1 rounded border text-xs cursor-pointer transition-colors">★ 联合战役 (攀升→大桥→红岸)</button>
+          <button type="button" data-map="4" class="map-opt px-2.5 py-1 rounded border text-xs cursor-pointer transition-colors">🌉 跨海大桥 · 石门爆破</button>
           <button type="button" data-map="0" class="map-opt px-2.5 py-1 rounded border text-xs cursor-pointer transition-colors">攀升 · 海陆攻防</button>
           <button type="button" data-map="3" class="map-opt px-2.5 py-1 rounded border text-xs cursor-pointer transition-colors">红岸基地 · 雷达峰</button>
           <button type="button" data-map="1" class="map-opt px-2.5 py-1 rounded border text-xs cursor-pointer transition-colors">钢铁废墟 · 波次</button>
@@ -792,12 +799,12 @@
       <!-- Version Stamp & Update Notes Strip (Always Visible in Hangar!) -->
       <div class="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-md border border-emerald-500/35 bg-emerald-950/30 text-[11px] leading-snug">
         <div class="flex items-center gap-2 flex-wrap">
-          <span class="px-1.5 py-0.5 rounded bg-emerald-500/25 border border-emerald-400/60 text-emerald-300 font-mono font-bold">当前版本 v1.1</span>
-          <span class="text-slate-200 font-semibold">红岸基地反扑 & 双Boss修复版</span>
+          <span class="px-1.5 py-0.5 rounded bg-emerald-500/25 border border-emerald-400/60 text-emerald-300 font-mono font-bold">当前版本 v1.2</span>
+          <span class="text-slate-200 font-semibold">攀升×红岸联合战役合并版</span>
           <span class="text-slate-400 font-mono">2026.12.28</span>
         </div>
         <div class="text-slate-300">
-          更新：① 车库/顶栏版本标注 ② 修复列车高低差卡住坦克 ③ 修复前线巨兽/友军待机撤回A区 ④ 红岸C区默认Boss「红岸零号」+ 警报触发D区终极反扑（标枪导弹 + 全新终极Boss「红岸极光·天罚歼灭者」）
+          更新：① 新增【联合战役：攀升→跨海大桥→红岸】与独立【跨海大桥·石门爆破】 ② 击沉055后享战间修整期 ③ 跨海铁桥防坠海 + 护送友军爆破车炸毁重型峡谷石门 ④ 爆破车若被毁将遇第2艘055驱逐舰近海阻挠与强拆阻碍，破门后无缝转战红岸冰峡谷！
         </div>
       </div>
     </div>
@@ -846,6 +853,10 @@
             <button id="btn-res-force-d" type="button"
               class="hidden px-4 py-1.5 rounded-md font-semibold text-xs border border-rose-400/70 bg-rose-600/90 hover:bg-rose-500 text-white cursor-pointer">
               ⚡ 主动强攻 D区隐藏反扑战 (挑战全新终极Boss)
+            </button>
+            <button id="btn-res-bridge-next" type="button"
+              class="hidden px-4 py-1.5 rounded-md font-semibold text-xs border border-amber-400/70 bg-amber-600/90 hover:bg-amber-500 text-slate-950 cursor-pointer">
+              🌉 进入战间修整 → 跨海大桥 & 红岸基地联合战役
             </button>
             <button id="btn-res-hangar" type="button"
               class="px-4 py-1.5 rounded-md text-xs border border-slate-500 bg-slate-800 text-white cursor-pointer">
@@ -1696,6 +1707,82 @@
           { id: 'RC-D', label: 'D区 核心前哨改装站', x: 195, y: 675, r: 62, sector: 3 },
         ],
       },
+      {
+        id: 'bridge_assault',
+        mode: 'breakthrough',
+        isBridgeAct: true,
+        name: '跨海铁桥 · 石门爆破突击',
+        worldW: 1640,
+        worldH: 2380,
+        railYs: [2000],
+        coastalPads: [
+          { id: 'BR-AA1', x: 340,  y: 635, label: '西岸反舰阵地[5]' },
+          { id: 'BR-AA2', x: 1300, y: 635, label: '东岸反舰阵地[5]' },
+        ],
+        groundDark: '#121a24',
+        groundLight: '#233140',
+        gridDark: 'rgba(56,189,248,0.05)',
+        gridLight: 'rgba(255,255,255,0.06)',
+        tiers: [
+          { name: '⛰ 红岸冰峡谷大门前哨（重型峡谷石门防线 · 破门直入红岸基地！）', x: 0, y: 0, w: 1640, h: 700, dark: '#1a202c', light: '#2b3546', tier: 0 },
+          { name: '🌊 西侧跨海深渊水域（防坠海！）', x: 0, y: 700, w: 560, h: 1080, dark: '#07223a', light: '#0c3b63', tier: 0, isSea: true, isBridgeSea: true },
+          { name: '🌉 跨海钢铁大桥桥面（护送爆破车北上 · 注意两侧断栏防坠落！）', x: 560, y: 700, w: 520, h: 1080, dark: '#1d2633', light: '#313f52', tier: 0, isBridgeDeck: true },
+          { name: '🌊 东侧近海航道（防坠海 · 爆破车若毁敌第2艘055驱逐舰将由此切入！）', x: 1080, y: 700, w: 560, h: 1080, dark: '#07223a', light: '#0c3b63', tier: 0, isSea: true, isBridgeSea: true },
+          { name: '⚓ 南岸登桥修整营地（战间免费修甲改装 · 准备护送爆破车发车！）', x: 0, y: 1780, w: 1640, h: 600, dark: '#13202a', light: '#223645', tier: 0 },
+        ],
+        terrainZones: [
+          { type: 'road', x: 745, y: 500, w: 150, h: 1780, label: '跨海战备主桥道 (+16%速)' },
+          { type: 'bush', x: 160, y: 1860, w: 190, h: 110, label: '南岸防风林(隐蔽)' },
+          { type: 'bush', x: 1290, y: 1860, w: 190, h: 110, label: '南岸防风林(隐蔽)' },
+        ],
+        ramps: [],
+        obstacles: [
+          { x: 0,    y: 428, w: 590, h: 62, dest: false, type: 'cliff', highTier: 2, orient: 'h' },
+          { x: 1050, y: 428, w: 590, h: 62, dest: false, type: 'cliff', highTier: 2, orient: 'h' },
+          { x: 0,    y: 676, w: 562, h: 28, dest: false, type: 'bunker' },
+          { x: 1078, y: 676, w: 562, h: 28, dest: false, type: 'bunker' },
+          { x: 0,    y: 1776, w: 562, h: 28, dest: false, type: 'bunker' },
+          { x: 1078, y: 1776, w: 562, h: 28, dest: false, type: 'bunker' },
+          { x: 544,  y: 704,  w: 18, h: 216, dest: false, type: 'concrete' },
+          { x: 544,  y: 1080, w: 18, h: 250, dest: false, type: 'concrete' },
+          { x: 544,  y: 1490, w: 18, h: 286, dest: false, type: 'concrete' },
+          { x: 1078, y: 704,  w: 18, h: 216, dest: false, type: 'concrete' },
+          { x: 1078, y: 1080, w: 18, h: 250, dest: false, type: 'concrete' },
+          { x: 1078, y: 1490, w: 18, h: 286, dest: false, type: 'concrete' },
+          { x: 615,  y: 1560, w: 96, h: 30, dest: true, hp: 180, type: 'brick' },
+          { x: 930,  y: 1560, w: 96, h: 30, dest: true, hp: 180, type: 'brick' },
+          { x: 630,  y: 1230, w: 88, h: 30, dest: false, type: 'concrete' },
+          { x: 922,  y: 1230, w: 88, h: 30, dest: false, type: 'concrete' },
+          { x: 695,  y: 1395, w: 34, h: 34, dest: true, hp: 65, type: 'barrel' },
+          { x: 910,  y: 1395, w: 34, h: 34, dest: true, hp: 65, type: 'barrel' },
+          { x: 620,  y: 865,  w: 96, h: 30, dest: true, hp: 200, type: 'brick' },
+          { x: 925,  y: 865,  w: 96, h: 30, dest: true, hp: 200, type: 'brick' },
+          { x: 685,  y: 985,  w: 34, h: 34, dest: true, hp: 65, type: 'barrel' },
+          { x: 920,  y: 985,  w: 34, h: 34, dest: true, hp: 65, type: 'barrel' },
+          { x: 540,  y: 575,  w: 95, h: 32, dest: false, type: 'concrete' },
+          { x: 1005, y: 575,  w: 95, h: 32, dest: false, type: 'concrete' },
+          { x: 670,  y: 560,  w: 34, h: 34, dest: true, hp: 65, type: 'barrel' },
+          { x: 936,  y: 560,  w: 34, h: 34, dest: true, hp: 65, type: 'barrel' },
+        ],
+        sectors: [
+          {
+            id: 0, name: '第二幕 · 跨海铁桥护送 & 重型峡谷石门攻坚', spawnY: 2150, enemySpawnY: 575,
+            isBridgeFinale: true,
+            capture: null,
+            destroy: { id: 'G1', label: 'G1 红岸重型峡谷石门', x: 820, y: 458, hp: 9200, armor: 3600, armed: true, isStoneGate: true, blastRadius: 270 },
+            garrison: ['infantry', 'scout', 'mbt', 'atgm', 'drone', 'heli', 'heavy', 'mbt', 'atgm', 'drone'],
+          },
+        ],
+        ammoPads: [
+          { x: 820, y: 1920 },
+          { x: 820, y: 1320 },
+          { x: 820, y: 635 },
+        ],
+        depots: [
+          { id: 'BR-S', label: '南岸修整改装站', x: 300, y: 2115, r: 68, sector: 0 },
+          { id: 'BR-N', label: '桥北岸防改装站', x: 245, y: 635,  r: 64, sector: 0 },
+        ],
+      },
     ];
 
     const ENEMY_ARCHETYPES = {
@@ -1869,6 +1956,7 @@
     const btnPauseHangar = document.getElementById('btn-pause-hangar');
     const btnResPrimary = document.getElementById('btn-res-primary');
     const btnResForceD = document.getElementById('btn-res-force-d');
+    const btnResBridgeNext = document.getElementById('btn-res-bridge-next');
     const btnResHangar = document.getElementById('btn-res-hangar');
 
     const battleBottomHud = document.getElementById('battle-bottom-hud');
@@ -1976,6 +2064,8 @@
     let fortressAlert = false; // Fortress Red Alert state when citadel/core breached or comms triggered!
     let redCoastDUnlocked = false; // True ONLY when C-sector Comms Alarm triggers (or player manually opts into D-sector!)
     let dSectorJavelinTimer = 0;   // Periodic Red Coast counterattack Javelin barrage inside D-sector!
+    let grandCampaignActive = false; // Unified 3-Act Campaign: Ascension -> Rest + Cross-Sea Bridge -> Red Coast Base!
+    let bridgeState = { active: false, restTimer: 0, demoFailed: false, destroyer2Spawned: false, detonateTimer: 0, edgeWarnCd: 0 };
     let commsAlert = { active: false, timer: 0, maxTimer: 65, strikeCount: 0, targetId: '', targetLabel: '', javelinBolts: [] };
     let capturePoints = [];
     let strongholds = [];   // Destroyable Enemy Strongholds / Spire Objectives!
@@ -2159,6 +2249,7 @@
     function getActiveSectorMinY() {
       if (!isBreakthrough()) return 0;
       const map = getMap();
+      if (map.id === 'bridge_assault') return 0; // Full south shore -> bridge -> canyon stone gate open!
       if (map.id === 'redcoast') {
         if (stageNum <= 1) return 1940;
         if (stageNum === 2) return 1240;
@@ -2172,7 +2263,7 @@
     }
     function getActiveSectorYBounds() {
       const map = getMap();
-      if (!isBreakthrough()) return { minY: 0, maxY: WORLD_H, rallyY: WORLD_H * 0.48 };
+      if (!isBreakthrough() || map.id === 'bridge_assault') return { minY: 0, maxY: WORLD_H, rallyY: map.id === 'bridge_assault' ? 620 : WORLD_H * 0.48 };
       if (map.id === 'redcoast') {
         if (stageNum <= 1) return { minY: 1940, maxY: WORLD_H, rallyY: 2220 };
         if (stageNum === 2) return { minY: 1240, maxY: 1940, rallyY: 1580 };
@@ -2584,8 +2675,9 @@
       hangarSub2.value = String(selectedSub2Idx);
 
       mapButtons.forEach((b) => {
-        const idx = parseInt(b.dataset.map, 10);
-        b.className = idx === selectedMapIdx
+        const isGrandBtn = b.dataset.map === 'grand';
+        const active = isGrandBtn ? (grandCampaignActive && selectedMapIdx === 0) : (!grandCampaignActive && parseInt(b.dataset.map, 10) === selectedMapIdx);
+        b.className = active
           ? 'map-opt px-2.5 py-1 rounded border text-xs cursor-pointer transition-colors bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-semibold'
           : 'map-opt px-2.5 py-1 rounded border text-xs cursor-pointer transition-colors bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]';
       });
@@ -2962,32 +3054,66 @@
       addPopup(WORLD_W - 260, railY + 46, '🚂 警报：敌方重型装甲列车驶入铁轨防线!', '#fb7185');
     }
 
-    function spawnEnemyDestroyer() {
+    function spawnEnemyDestroyer(isBridgeBlockade = false) {
       const diff = getDiff();
       const hpVal = Math.round(6800 * diff.enemyHp);
       const arVal = Math.round(2600 * diff.enemyHp);
       audio.horn();
-      shake = Math.max(shake, 0.65);
+      shake = Math.max(shake, 0.72);
       enemies.push({
         id: Math.random().toString(36).slice(2),
         archKey: 'enemy_destroyer',
         arch: {
-          kind: 'enemy_destroyer', name: '敌方 055型 导弹驱逐舰',
-          hp: hpVal, armor: arVal, speed: 52, turnSpeed: 0,
+          kind: 'enemy_destroyer', name: isBridgeBlockade ? '敌方 055-II 近海阻挠驱逐舰' : '敌方 055型 导弹驱逐舰',
+          hp: hpVal, armor: arVal, speed: isBridgeBlockade ? 48 : 52, turnSpeed: 0,
           hullW: 252, hullH: 50, frontRed: 0.62, sideRed: 0.54, rearMult: 1.10,
-          damage: 120, pen: 0.54, reload: 2.35, shellSpeed: 560, range: 940,
-          pts: 600, color: '#334155', dark: '#0f172a', accent: '#f43f5e',
+          damage: 120, pen: 0.54, reload: 2.35, shellSpeed: 560, range: isBridgeBlockade ? 1020 : 940,
+          pts: 650, color: '#334155', dark: '#0f172a', accent: '#f43f5e',
           hasMissile: true, isAir: false,
         },
-        kind: 'enemy_destroyer', side: 'enemy', isAir: false, isNaval: true,
-        x: WORLD_W / 2, y: 115, dir: 1,
-        hullAngle: 0, turretAngle: Math.PI / 2, rearTurretAngle: Math.PI / 2,
+        kind: 'enemy_destroyer', side: 'enemy', isAir: false, isNaval: true, isBridgeBlockade: !!isBridgeBlockade,
+        x: isBridgeBlockade ? 1365 : WORLD_W / 2, y: isBridgeBlockade ? 1180 : 115, dir: 1,
+        hullAngle: isBridgeBlockade ? Math.PI / 2 : 0, turretAngle: isBridgeBlockade ? Math.PI : Math.PI / 2, rearTurretAngle: isBridgeBlockade ? Math.PI : Math.PI / 2,
         hp: hpVal, maxHp: hpVal, armor: arVal, maxArmor: arVal,
         dmgScale: diff.enemyDmg, radius: 68,
-        reloadTimer: 2.0, vlsTimer: 6.5, recoil: 0, lockProgress: 0,
+        reloadTimer: 1.8, vlsTimer: 5.5, recoil: 0, lockProgress: 0,
         aiStrafeDir: 1, aiTimer: 3.0, mods: makeMods(), treadPhase: 0, isPlayer: false,
       });
-      addPopup(WORLD_W / 2, 220, '⚓ 终局BOSS：敌方导弹驱逐舰现身北海! 按 [5] 建造岸防工事击沉它!', '#38bdf8');
+      addPopup(isBridgeBlockade ? 1220 : WORLD_W / 2, isBridgeBlockade ? 1140 : 220,
+        isBridgeBlockade
+          ? '⚓ 警报！第2艘 055 型驱逐舰切入近海阻挠强拆石门！可按[5]在桥北建岸防反制！'
+          : '⚓ 终局BOSS：敌方导弹驱逐舰现身北海! 按 [5] 建造岸防工事击沉它!', '#38bdf8');
+    }
+
+    function spawnDemoTruck() {
+      const hpVal = Math.round(2600 * (difficultyKey === 'easy' ? 1.25 : 1.0));
+      allies.push({
+        id: Math.random().toString(36).slice(2),
+        kind: 'demo_truck', side: 'friendly', name: '友军重型爆破工程车',
+        x: 820, y: 2045, hullAngle: -Math.PI / 2, turretAngle: -Math.PI / 2,
+        hp: hpVal, maxHp: hpVal, armor: 950, maxArmor: 950,
+        speed: 56, turnSpeed: 2.2, hullW: 66, hullH: 34,
+        frontRed: 0.42, sideRed: 0.28, rearMult: 1.25, radius: 28,
+        reloadTimer: 99, recoil: 0, damage: 0, pen: 0, shellSpeed: 0, range: 0,
+        color: '#d97706', dark: '#78350f', accent: '#fde047',
+        isAir: false, isPlayer: false, deployedSector: 0,
+      });
+    }
+
+    function triggerDemoTruckFailedBlockade(x, y) {
+      if (bridgeState.demoFailed) return;
+      bridgeState.demoFailed = true;
+      bridgeState.destroyer2Spawned = true;
+      fortressAlert = true;
+      audio.siren();
+      audio.horn();
+      shake = Math.max(shake, 0.95);
+      addPopup(x, y - 54, '🚨 爆破车已被炸毁！只能靠主炮/战略支援强拆重型峡谷石门！', '#f43f5e');
+      spawnEnemyDestroyer(true);
+      spawnEnemyBehemoth(820, 560);
+      ['heavy', 'atgm', 'heli', 'mbt'].forEach(k => { if (enemies.length < 20) spawnEnemy(k); });
+      enemyArtTimer = Math.min(enemyArtTimer, 5.5);
+      updateHUD();
     }
 
     // CUSTOM FINAL BOSS: Red Coast-0 Dual-Form Electromagnetic Railgun Titan (Anti-Apocalypse Boss!)
@@ -3367,17 +3493,17 @@
       if (kind === 'turret') {
         audio.deploy();
         const map = getMap();
-        const inCoastal = isBreakthrough() && map.id === 'ascension' && (stageNum === 4 || sy < 440);
+        const inCoastal = isBreakthrough() && ((map.id === 'ascension' && (stageNum === 4 || sy < 440)) || (map.id === 'bridge_assault' && sy < 720));
         let fx = sx, fy = sy;
         if (inCoastal && map.coastalPads) {
           const freePad = map.coastalPads
             .filter(pad => !allies.some(a => a.kind === 'fort_turret' && dist(a.x, a.y, pad.x, pad.y) < 46))
             .sort((p1, p2) => dist(p1.x, p1.y, sx, sy) - dist(p2.x, p2.y, sx, sy))[0];
           if (freePad) { fx = freePad.x; fy = freePad.y; }
-          else { fy = clamp(sy, 278, 396); }
+          else { fy = map.id === 'bridge_assault' ? clamp(sy, 540, 665) : clamp(sy, 278, 396); }
         }
         spawnFortificationTurret(fx, fy, inCoastal);
-        addPopup(fx, fy - 32, inCoastal ? '⚓ 建造岸防反舰导弹工事! (专克驱逐舰)' : '部署防空反坦工事!', inCoastal ? '#fde047' : '#38bdf8');
+        addPopup(fx, fy - 32, inCoastal ? '⚓ 建造岸防反舰导弹工事! (专克055驱逐舰)' : '部署防空反坦工事!', inCoastal ? '#fde047' : '#38bdf8');
       } else if (kind === 'infantry') {
         audio.deploy(); spawnAllyInfantry(sx, sy);
         if (allies.length) allies[allies.length - 1].deployedSector = stageNum - 1;
@@ -3476,6 +3602,28 @@
       }
     }
 
+    function transitionToNextAct(nextMapIdx, carryBonusPts = 450, carryBonusTickets = 8, isFromAscension = false) {
+      const keepPts = Math.min(MAX_POINTS, points + carryBonusPts);
+      const keepTickets = tickets + carryBonusTickets;
+      const keepKills = totalKills;
+      const keepEarned = totalPtsEarned + carryBonusPts;
+      selectedMapIdx = nextMapIdx;
+      startStage(1, true);
+      points = keepPts;
+      tickets = keepTickets;
+      totalKills = keepKills;
+      totalPtsEarned = keepEarned;
+      if (nextMapIdx === 4) {
+        bridgeState.restTimer = isFromAscension ? 20.0 : 8.0;
+        addPopup(WORLD_W / 2, 2080, isFromAscension
+          ? '⚓ 击沉055后的战间修整期 (20s)！可去左侧免费改装/召友军，按 [Enter] 立刻发车护送爆破车！'
+          : '🌉 跨海大桥准备期 (8s)！护送爆破车炸毁重型峡谷石门，按 [Enter] 立刻发车！', '#6ee7b7');
+      } else if (nextMapIdx === 3) {
+        addPopup(WORLD_W / 2, 2450, '🏔 已穿越重型峡谷石门正式踏入【红岸基地】！完整保留载具与积分继续突击！', '#fde047');
+      }
+      updateHUD();
+    }
+
     function startStage(num, fullReset = false) {
       stageNum = num;
       const map = getMap();
@@ -3488,6 +3636,7 @@
         fortressAlert = false;
         redCoastDUnlocked = false;
         dSectorJavelinTimer = 0;
+        bridgeState = { active: map.id === 'bridge_assault', restTimer: map.id === 'bridge_assault' ? 8.0 : 0, demoFailed: false, destroyer2Spawned: false, detonateTimer: 0, edgeWarnCd: 0 };
         commsAlert = { active: false, timer: 0, maxTimer: 65, strikeCount: 0, targetId: '', targetLabel: '', javelinBolts: [] };
         capturePoints = [];
         strongholds = [];
@@ -3519,8 +3668,8 @@
                 id: sec.destroy.id, label: sec.destroy.label,
                 x: sec.destroy.x, y: sec.destroy.y, sector: idx, active: idx === 0,
                 hp: shHp, maxHp: shHp, armor: shAr, maxArmor: shAr,
-                radius: sec.destroy.isSpire ? 44 : 34,
-                armed: sec.destroy.armed, isSpire: !!sec.destroy.isSpire, isRedCoastDish: !!sec.destroy.isRedCoastDish, isCommsTarget: !!sec.destroy.isCommsTarget,
+                radius: sec.destroy.isStoneGate ? 56 : (sec.destroy.isSpire ? 44 : 34),
+                armed: sec.destroy.armed, isSpire: !!sec.destroy.isSpire, isRedCoastDish: !!sec.destroy.isRedCoastDish, isCommsTarget: !!sec.destroy.isCommsTarget, isStoneGate: !!sec.destroy.isStoneGate,
                 blastRadius: sec.destroy.blastRadius,
                 turretAngle: Math.PI / 2, reloadTimer: 1.5,
                 side: 'enemy', kind: 'stronghold', isAir: false,
@@ -3629,7 +3778,19 @@
           };
           addPopup(WORLD_W / 2, activeComms.y + 85, `📡 限时 ${lim}秒 摧毁 ${activeComms.label}！超时呼叫【标枪导弹】清场C区！`, '#fbbf24');
         }
-        if (map.id === 'redcoast') {
+        if (map.id === 'bridge_assault') {
+          spawnDemoTruck();
+          const bridgeAmbush = [
+            { k: 'mbt', x: 740, y: 1460 }, { k: 'atgm', x: 900, y: 1200 },
+            { k: 'mbt', x: 760, y: 840 },  { k: 'heavy', x: 820, y: 580 },
+          ];
+          for (const ba of bridgeAmbush) {
+            spawnEnemy(ba.k);
+            const le = enemies[enemies.length - 1];
+            if (le) { le.x = ba.x; le.y = ba.y; }
+          }
+          addPopup(WORLD_W / 2, 2060, '🌉 跨海铁桥护送：保护【爆破工程车】抵达北岸炸毁重型峡谷石门！按 [Enter] 跳过修整立即发车！', '#fde047');
+        } else if (map.id === 'redcoast') {
           if (stageNum === 2) {
             spawnEnemyTrain(1400);
             spawnEnemyBehemoth(300, 1460);
@@ -3811,6 +3972,14 @@
       player.repairCd = cheatMode ? 0 : player.repairCdMax;
       const fixed = repairAllMods(player);
       audio.repair();
+      if (getMap().id === 'bridge_assault') {
+        const dtUnit = allies.find(a => a.kind === 'demo_truck' && a.hp > 0);
+        if (dtUnit && dist(player.x, player.y, dtUnit.x, dtUnit.y) <= 280) {
+          dtUnit.hp = Math.min(dtUnit.maxHp, dtUnit.hp + 280);
+          dtUnit.armor = Math.min(dtUnit.maxArmor, dtUnit.armor + 160);
+          addPopup(dtUnit.x, dtUnit.y - 36, '🔧 战地联动抢修：爆破车 +280血 / +160甲！', '#4ade80');
+        }
+      }
       addPopup(player.x, player.y - 34, fixed ? '战地维修启动 · 受损部位已修复!' : '战地维修启动!', '#4ade80');
     }
 
@@ -3941,6 +4110,13 @@
 
       if (proj.fromPlayer && target.isAir && player && player.veh && player.veh.airDmgMult) {
         mult *= player.veh.airDmgMult;
+      }
+      if (target.kind === 'stronghold' && target.isStoneGate) {
+        if (!proj.isStrategic && !proj.isDemoBlast) {
+          mult *= 0.45;
+        } else if (proj.isStrategic) {
+          mult *= 1.30;
+        }
       }
       if (target.kind === 'enemy_destroyer') {
         if (proj.antiShipMult) {
@@ -4121,6 +4297,15 @@
             }
           }
           updateHUD();
+          return;
+        }
+        if (target.kind === 'demo_truck') {
+          audio.hugeBoom();
+          shake = Math.max(shake, 0.95);
+          spawnExplosion(target.x, target.y, 115);
+          const idx = allies.indexOf(target);
+          if (idx !== -1) allies.splice(idx, 1);
+          triggerDemoTruckFailedBlockade(target.x, target.y);
           return;
         }
         if (target.kind === 'stronghold') {
@@ -4330,6 +4515,32 @@
       }
       unit.x = clamp(nx, r + 10, WORLD_W - r - 10);
       unit.y = clamp(ny, minYBound, WORLD_H - r - 10);
+      if (getMap().id === 'bridge_assault' && !unit.isAir && !unit.isNaval && unit.kind !== 'ally_train' && unit.kind !== 'enemy_train') {
+        if (unit.y > 706 && unit.y < 1774) {
+          if (unit.kind === 'demo_truck') {
+            unit.x = clamp(unit.x, 760, 880);
+          } else if (unit.x < 562 || unit.x > 1078) {
+            if (unit.isPlayer) {
+              unit.x = clamp(unit.x, 635, 1005);
+              if (!cheatMode) {
+                unit.hp = Math.max(1, unit.hp - 240);
+                if (unit.mods) unit.mods.track = Math.max(unit.mods.track, 8.0);
+                shake = Math.max(shake, 0.55);
+                audio.explode();
+                addPopup(unit.x, unit.y - 44, '🌊 战车险些坠海！紧急绞盘拉回桥面 (-240血 · 履带受损)', '#38bdf8');
+              } else {
+                addPopup(unit.x, unit.y - 36, '⚡ 作弊防坠海保护拉回桥面', '#facc15');
+              }
+            } else {
+              spawnExplosion(unit.x, unit.y, 48);
+              unit.hp = 0;
+              addPopup(unit.x, unit.y - 26, '🌊 坠海沉没!', '#38bdf8');
+              const aIdx = allies.indexOf(unit); if (aIdx !== -1) allies.splice(aIdx, 1);
+              const eIdx = enemies.indexOf(unit); if (eIdx !== -1) enemies.splice(eIdx, 1);
+            }
+          }
+        }
+      }
     }
 
     function startMagReload(autoTriggered = false) {
@@ -4464,9 +4675,21 @@
         }
       }
 
-      // 2. Spawn Enemies in Coordinated Combined-Arms Squads!
+      // 2. Spawn Enemies in Coordinated Combined-Arms Squads (paused during Bridge Act pre-launch Rest Period!)
+      if (getMap().id === 'bridge_assault' && bridgeState.restTimer > 0) {
+        bridgeState.restTimer = Math.max(0, bridgeState.restTimer - dt);
+        if (bridgeState.restTimer <= 0) {
+          audio.horn();
+          addPopup(820, 1980, '🚚 修整结束！友军重型爆破工程车正式发车跨海！全力护送！', '#fde047');
+        }
+      }
+      if (bridgeState.edgeWarnCd > 0) bridgeState.edgeWarnCd -= dt;
+      if (getMap().id === 'bridge_assault' && player && player.hp > 0 && player.y > 706 && player.y < 1774 && (player.x < 612 || player.x > 1028) && bridgeState.edgeWarnCd <= 0) {
+        bridgeState.edgeWarnCd = 1.6;
+        addPopup(player.x, player.y - 38, '⚠ 靠近桥缘断栏！小心坠海！', '#fbbf24');
+      }
       const maxSim = Math.min(9, diff.maxSimultaneousBase + stageNum);
-      if (enemySpawnQueue.length > 0 && enemies.length < maxSim) {
+      if (enemySpawnQueue.length > 0 && enemies.length < maxSim && !(getMap().id === 'bridge_assault' && bridgeState.restTimer > 0)) {
         enemySpawnTimer -= dt;
         if (enemySpawnTimer <= 0) {
           spawnEnemy(enemySpawnQueue.shift());
@@ -4555,8 +4778,13 @@
       if (isBreakthrough()) {
         const secIdx = stageNum - 1;
         if (isSectorComplete(secIdx)) {
-          const isRCSilentClear = getMap().id === 'redcoast' && stageNum === 3 && !redCoastDUnlocked;
-          if (stageNum >= getMap().sectors.length || isRCSilentClear) {
+          const map = getMap();
+          const isBridgeDone = map.id === 'bridge_assault';
+          const isAscDoneInGrand = map.id === 'ascension' && stageNum >= map.sectors.length && grandCampaignActive;
+          const isRCSilentClear = map.id === 'redcoast' && stageNum === 3 && !redCoastDUnlocked;
+          if (isBridgeDone || isAscDoneInGrand) {
+            triggerStageClear();
+          } else if (stageNum >= map.sectors.length || isRCSilentClear) {
             triggerAscensionVictory(isRCSilentClear);
           } else {
             triggerStageClear();
@@ -5273,6 +5501,39 @@
           continue;
         }
 
+        // 1c. Allied Armored Demolition Truck (Bridge Escort -> Detonates Heavy Canyon Stone Gate!)
+        if (a.kind === 'demo_truck') {
+          const gate = strongholds.find(s => s.isStoneGate && s.hp > 0);
+          if (bridgeState.restTimer > 0 || !gate) continue;
+          if (bridgeState.detonateTimer > 0) {
+            bridgeState.detonateTimer -= dt;
+            if (bridgeState.detonateTimer <= 0) {
+              audio.hugeBoom();
+              shake = Math.max(shake, 1.0);
+              spawnExplosion(gate.x, gate.y, 185);
+              spawnExplosion(gate.x - 110, gate.y, 125);
+              spawnExplosion(gate.x + 110, gate.y, 125);
+              gate.armor = 0;
+              applyDamage(gate, { x: a.x, y: a.y, vx: 0, vy: -1, damage: 99999, pen: 1.0, isDemoBlast: true, side: 'friendly', fromPlayer: true }, false);
+              allies.splice(i, 1);
+              addPoints(450, gate.x, gate.y - 68, '💥 爆破车成功炸毁重型峡谷石门！打通红岸冰峡口！+{n}分');
+              changeTickets(6, gate.x, gate.y - 92, '爆破突入奖励 · 兵力 +6票');
+            }
+            continue;
+          }
+          const tx = 820, ty = 522;
+          const angD = Math.atan2(ty - a.y, tx - a.x);
+          a.hullAngle = turnToward(a.hullAngle, angD, a.turnSpeed * dt);
+          a.turretAngle = a.hullAngle;
+          resolveGroundMove(a, a.x + Math.cos(a.hullAngle) * a.speed * dt, a.y + Math.sin(a.hullAngle) * a.speed * dt);
+          if (a.y <= 536) {
+            bridgeState.detonateTimer = 3.0;
+            audio.siren();
+            addPopup(a.x, a.y - 54, '💣 爆破车已抵重型峡谷石门！聚能装药 3.0秒后引爆！', '#facc15');
+          }
+          continue;
+        }
+
         // 2. Friendly WZ-10 Helicopter (Air elevation = 3, strikes any tier!)
         if (a.kind === 'ally_heli') {
           const goal = target || (player.hp > 0 ? player : { x: WORLD_W / 2, y: WORLD_H / 2 });
@@ -5593,21 +5854,32 @@
           continue;
         }
 
-        // BOSS FINALE: Offshore Guided-Missile Destroyer AI (130mm Dual Naval Broadsides + VLS Missiles!)
+        if (getMap().id === 'bridge_assault' && bridgeState.restTimer > 0) continue;
+
+        // BOSS FINALE: Offshore Guided-Missile Destroyer AI (North Sea Horizontal OR Bridge East Sea Vertical Blockade!)
         if (e.kind === 'enemy_destroyer') {
           if (e.vlsTimer > 0) e.vlsTimer -= dt;
-          e.x += e.dir * e.arch.speed * dt;
-          if (e.x > WORLD_W - 240) { e.x = WORLD_W - 240; e.dir = -1; }
-          if (e.x < 240) { e.x = 240; e.dir = 1; }
-          e.hullAngle = e.dir > 0 ? 0 : Math.PI;
-          e.y = 115 + Math.sin(elapsed * 1.4) * 5;
+          if (e.isBridgeBlockade) {
+            e.y += e.dir * e.arch.speed * dt;
+            if (e.y > 1580) { e.y = 1580; e.dir = -1; }
+            if (e.y < 860) { e.y = 860; e.dir = 1; }
+            e.hullAngle = e.dir > 0 ? Math.PI / 2 : -Math.PI / 2;
+            e.x = 1365 + Math.sin(elapsed * 1.3) * 10;
+          } else {
+            e.x += e.dir * e.arch.speed * dt;
+            if (e.x > WORLD_W - 240) { e.x = WORLD_W - 240; e.dir = -1; }
+            if (e.x < 240) { e.x = 240; e.dir = 1; }
+            e.hullAngle = e.dir > 0 ? 0 : Math.PI;
+            e.y = 115 + Math.sin(elapsed * 1.4) * 5;
+          }
 
           const coastalTarget = allies.find(a => a.kind === 'fort_turret' && a.hp > 0) || target;
           const navalTgt = (coastalTarget && Math.random() < 0.42) ? coastalTarget : target;
           if (navalTgt) {
-            const bowX = e.x + e.dir * 72, sternX = e.x - e.dir * 72;
-            const angB = Math.atan2(navalTgt.y - e.y, navalTgt.x - bowX);
-            const angS = Math.atan2(navalTgt.y - e.y, navalTgt.x - sternX);
+            const bowX = e.x + Math.cos(e.hullAngle) * 72, bowY = e.y + Math.sin(e.hullAngle) * 72;
+            const sternX = e.x - Math.cos(e.hullAngle) * 72, sternY = e.y - Math.sin(e.hullAngle) * 72;
+            const angB = Math.atan2(navalTgt.y - bowY, navalTgt.x - bowX);
+            const angS = Math.atan2(navalTgt.y - sternY, navalTgt.x - sternX);
             e.turretAngle = turnToward(e.turretAngle, angB, 2.4 * dt);
             e.rearTurretAngle = turnToward(e.rearTurretAngle, angS, 2.4 * dt);
             if (e.reloadTimer <= 0 && dist(e.x, e.y, navalTgt.x, navalTgt.y) <= e.arch.range) {
@@ -5615,11 +5887,11 @@
               e.recoil = 6;
               audio.shoot('howitzer');
               [
-                { sx: bowX, ang: e.turretAngle },
-                { sx: sternX, ang: e.rearTurretAngle },
+                { sx: bowX, sy: bowY, ang: e.turretAngle },
+                { sx: sternX, sy: sternY, ang: e.rearTurretAngle },
               ].forEach(gun => {
                 projectiles.push({
-                  x: gun.sx + Math.cos(gun.ang) * 26, y: e.y + Math.sin(gun.ang) * 26,
+                  x: gun.sx + Math.cos(gun.ang) * 26, y: gun.sy + Math.sin(gun.ang) * 26,
                   vx: Math.cos(gun.ang) * e.arch.shellSpeed, vy: Math.sin(gun.ang) * e.arch.shellSpeed,
                   angle: gun.ang, speed: e.arch.shellSpeed,
                   damage: Math.round(e.arch.damage * e.dmgScale), pen: e.arch.pen,
@@ -6204,19 +6476,32 @@
       addPoints(bonus);
       tickets += diff.stageTickets;
       const map = getMap();
-      const title = isBreakthrough()
-        ? `${map.sectors[stageNum - 1].name} 攻克!`
-        : `第 ${stageNum} 波敌军肃清!`;
-      resBadge.textContent = isBreakthrough() ? 'SECTOR CAPTURED' : 'WAVE CLEAR';
+      const isAscToBridge = map.id === 'ascension' && stageNum >= map.sectors.length && grandCampaignActive;
+      const isBridgeToRC = map.id === 'bridge_assault';
+      const title = isAscToBridge
+        ? '⚓ 第1艘 055 驱逐舰击沉 · 进入战间修整期！'
+        : (isBridgeToRC
+          ? '🌉 重型峡谷石门轰碎 · 打通红岸基地冰峡口！'
+          : (isBreakthrough() ? `${map.sectors[stageNum - 1].name} 攻克!` : `第 ${stageNum} 波敌军肃清!`));
+      resBadge.textContent = isAscToBridge ? 'ACT 1 CLEAR · REST & REARM' : (isBridgeToRC ? 'ACT 2 CLEAR · RED COAST OPEN' : (isBreakthrough() ? 'SECTOR CAPTURED' : 'WAVE CLEAR'));
       resBadge.className = 'text-xs font-mono uppercase tracking-widest mb-1 text-emerald-400';
       resTitle.textContent = title;
       const isRC = map.id === 'redcoast';
       resStats.innerHTML = `
         <div>推进奖励 <span class="text-amber-300">+${Math.round(bonus * diff.ptsMult)}分</span> · 补给兵力 <span class="text-emerald-300">+${diff.stageTickets}票</span>（当前 ${tickets}票）</div>
-        <div>${isRC && stageNum === 1 ? '⚠ B区解锁：可轰毁【红岸冰峡防爆高墙】触发破壁突入直插冰峡，或沿双脊盘山道包抄！' : (isRC && stageNum === 2 ? '📡 C区主峰解锁：守卫Boss「红岸零号」坐镇C区！轰毁环城高墙破盾；限时内毁掉【R6主天线】可静默通关（不触发D区），超时将招致标枪999打击并解锁D区终极反扑！' : (isRC && stageNum === 3 ? '☠ D区终极反扑已触发：通信警报召唤了红岸基地全面反扑！轰破D区核心主闸门，顶住标枪导弹波次并斩杀全新双形态终极Boss「红岸极光 · 天罚歼灭者」！' : (isBreakthrough() && stageNum === 1 ? '⚠ B区高台已侦测到「敌方装甲列车 + 先锋巨兽」，贴崖底死角或走掩体可躲避高地俯射！' : (isBreakthrough() && stageNum === 2 ? '⚠ C区山顶已侦测到「双战争巨兽 + C2通讯尖塔」，务必限时击毁通讯尖塔阻止标枪饱和导弹打击！' : (isBreakthrough() && stageNum === 3 ? '⚓ 终极决战解锁：D区北岸海域出现敌方 055型导弹驱逐舰！进港后按 [5] 建造岸防反舰工事将其击沉！' : '下一波敌军编队升级，保持兵力票数与复活锚点！')))))}</div>
+        <div>${isAscToBridge
+          ? '⚓ 即将进入第二幕【跨海铁桥 · 爆破车护送】：你将获得 20 秒桥头修整缓冲、+450 积分与 +8 兵力，完整保留当前载具（含天启坦克）！护送友军爆破车防坠海炸毁重型峡谷石门，若爆破车被毁将遭遇第2艘055驱逐舰阻挠！'
+          : (isBridgeToRC
+            ? '🏔 即将无缝踏入第三幕【红岸基地 · A/B/C/D立体攻防】：完整保留你的当前载具、全套改装、积分与兵力！直面冰峡高墙、C区「红岸零号」+ R6通信倒计时，以及警报触发的 D区「红岸极光」终极反扑！'
+            : (isRC && stageNum === 1 ? '⚠ B区解锁：可轰毁【红岸冰峡防爆高墙】触发破壁突入直插冰峡，或沿双脊盘山道包抄！' : (isRC && stageNum === 2 ? '📡 C区主峰解锁：守卫Boss「红岸零号」坐镇C区！轰毁环城高墙破盾；限时内毁掉【R6主天线】可静默通关（不触发D区），超时将招致标枪999打击并解锁D区终极反扑！' : (isRC && stageNum === 3 ? '☠ D区终极反扑已触发：通信警报召唤了红岸基地全面反扑！轰破D区核心主闸门，顶住标枪导弹波次并斩杀全新双形态终极Boss「红岸极光 · 天罚歼灭者」！' : (isBreakthrough() && stageNum === 1 ? '⚠ B区高台已侦测到「敌方装甲列车 + 先锋巨兽」，贴崖底死角或走掩体可躲避高地俯射！' : (isBreakthrough() && stageNum === 2 ? '⚠ C区山顶已侦测到「双战争巨兽 + C2通讯尖塔」，务必限时击毁通讯尖塔阻止标枪饱和导弹打击！' : (isBreakthrough() && stageNum === 3 ? '⚓ 终极决战解锁：D区北岸海域出现敌方 055型导弹驱逐舰！进港后按 [5] 建造岸防反舰工事将其击沉！' : '下一波敌军编队升级，保持兵力票数与复活锚点！')))))))}</div>
       `;
-      btnResPrimary.textContent = isBreakthrough() ? `向 ${map.sectors[stageNum].name} 推进 (Enter)` : `进入第 ${stageNum + 1} 波 (Enter)`;
+      btnResPrimary.textContent = isAscToBridge
+        ? '进入战间修整 → 跨海铁桥突击 (Enter)'
+        : (isBridgeToRC
+          ? '穿越石门 → 进入红岸基地冰峡谷 (Enter)'
+          : (isBreakthrough() ? `向 ${map.sectors[stageNum].name} 推进 (Enter)` : `进入第 ${stageNum + 1} 波 (Enter)`));
       if (btnResForceD) btnResForceD.classList.add('hidden');
+      if (btnResBridgeNext) btnResBridgeNext.classList.add('hidden');
       overlayResult.classList.remove('hidden');
       updateHUD();
     }
@@ -6243,6 +6528,10 @@
         if (isRC && isRCSilentClear) btnResForceD.classList.remove('hidden');
         else btnResForceD.classList.add('hidden');
       }
+      if (btnResBridgeNext) {
+        if (getMap().id === 'ascension') btnResBridgeNext.classList.remove('hidden');
+        else btnResBridgeNext.classList.add('hidden');
+      }
       overlayResult.classList.remove('hidden');
       updateHUD();
     }
@@ -6258,6 +6547,7 @@
       `;
       btnResPrimary.textContent = '重新出击 (Enter)';
       if (btnResForceD) btnResForceD.classList.add('hidden');
+      if (btnResBridgeNext) btnResBridgeNext.classList.add('hidden');
       overlayResult.classList.remove('hidden');
       updateHUD();
     }
@@ -6933,18 +7223,30 @@
       if (map.tiers && map.tiers.length > 0) {
         for (const tr of map.tiers) {
           const tx = tr.x || 0, tw = tr.w || WORLD_W;
-          const th = tr.isSea ? -3 : (tr.tier === 2 ? 118 : (tr.tier === 1 ? 56 : 0));
+          const th = tr.isBridgeSea ? -28 : (tr.isSea ? -3 : (tr.tier === 2 ? 118 : (tr.tier === 1 ? 56 : 0)));
           const col = hexToRgba(isLightTheme ? tr.light : tr.dark, 1);
           GL3D.quad(false, [tx, th, tr.y], [tx + tw, th, tr.y], [tx + tw, th, tr.y + tr.h], [tx, th, tr.y + tr.h], [0, 1, 0], col);
           if (tr.isSea) {
-            // Animated Ocean Waves + Concrete Seawall Breakwater!
-            for (let wz = 24; wz < tr.h - 14; wz += 32) {
+            for (let wz = 24; wz < tr.h - 14; wz += 44) {
               const drift = ((elapsed * 26 + wz * 3) % 240);
-              for (let wx = -120 + drift; wx < WORLD_W; wx += 240) {
-                GL3D.beam(wx, -1.2, tr.y + wz, wx + 95, -1.2, tr.y + wz, 2.4, [0.45, 0.82, 0.98, 0.28]);
+              for (let wx = tx - 40 + drift; wx < tx + tw; wx += 240) {
+                const x1 = clamp(wx, tx + 4, tx + tw - 8), x2 = clamp(wx + 95, tx + 4, tx + tw - 4);
+                if (x2 > x1 + 8) GL3D.beam(x1, th + 1.8, tr.y + wz, x2, th + 1.8, tr.y + wz, 2.4, [0.45, 0.82, 0.98, 0.28]);
               }
             }
-            GL3D.box(WORLD_W / 2, 1.5, tr.y + tr.h, WORLD_W, 8, 12, 0, [0.32, 0.38, 0.46, 1], [0.46, 0.53, 0.62, 1]);
+            if (!tr.isBridgeSea) {
+              GL3D.box(WORLD_W / 2, 1.5, tr.y + tr.h, WORLD_W, 8, 12, 0, [0.32, 0.38, 0.46, 1], [0.46, 0.53, 0.62, 1]);
+            }
+          }
+          if (tr.isBridgeDeck) {
+            for (let py = tr.y + 120; py < tr.y + tr.h - 60; py += 220) {
+              GL3D.box(tx + 18, -14, py, 24, 28, 30, 0, [0.22, 0.27, 0.34, 1]);
+              GL3D.box(tx + tw - 18, -14, py, 24, 28, 30, 0, [0.22, 0.27, 0.34, 1]);
+            }
+            for (const [gy1, gy2] of [[920, 1080], [1330, 1490]]) {
+              GL3D.beam(tx + 4, 1.5, gy1, tx + 4, 1.5, gy2, 6, [0.96, 0.25, 0.32, 0.9]);
+              GL3D.beam(tx + tw - 4, 1.5, gy1, tx + tw - 4, 1.5, gy2, 6, [0.96, 0.25, 0.32, 0.9]);
+            }
           }
           // 3D Vertical Cliff Skirt Drops beneath elevated tiers (South, North & East)!
           if (th > 0) {
@@ -6986,7 +7288,7 @@
           }
         }
       }
-      if (map.coastalPads && stageNum === 4) {
+      if (map.coastalPads && (stageNum === 4 || (map.id === 'bridge_assault' && bridgeState.destroyer2Spawned))) {
         for (const pad of map.coastalPads) {
           const occupied = allies.some(a => a.kind === 'fort_turret' && dist(a.x, a.y, pad.x, pad.y) < 46);
           if (!occupied) {
@@ -7152,6 +7454,17 @@
           GL3D.cyl(sh.x, gy, sh.y, sh.radius, 5, 10, [0.12, 0.15, 0.20, 1]);
           continue;
         }
+        if (sh.isStoneGate) {
+          const gFrac = clamp(sh.hp / Math.max(1, sh.maxHp), 0.15, 1);
+          const gh = 44 + 34 * gFrac;
+          GL3D.box(sh.x, gy + gh * 0.5, sh.y, 460, gh, 54, 0, [0.24, 0.27, 0.32, 1], [0.38, 0.42, 0.48, 1]);
+          GL3D.box(sh.x - 165, gy + gh * 0.56, sh.y, 64, gh + 16, 62, 0, [0.18, 0.21, 0.27, 1], [0.78, 0.20, 0.24, 1]);
+          GL3D.box(sh.x + 165, gy + gh * 0.56, sh.y, 64, gh + 16, 62, 0, [0.18, 0.21, 0.27, 1], [0.78, 0.20, 0.24, 1]);
+          GL3D.box(sh.x, gy + gh * 0.52, sh.y + 29, 250, 12, 4, 0, [0.96, 0.62, 0.14, 1]);
+          GL3D.box(sh.x, gy + gh + 8, sh.y, 48, 14, 48, sh.turretAngle, [0.16, 0.20, 0.28, 1]);
+          GL3D.box(sh.x + Math.cos(sh.turretAngle) * 28, gy + gh + 9, sh.y + Math.sin(sh.turretAngle) * 28, 40, 7, 7, sh.turretAngle, [0.98, 0.44, 0.52, 1]);
+          continue;
+        }
         const h = sh.isSpire ? 44 : 32;
         GL3D.cyl(sh.x, gy, sh.y, sh.radius, h, 8, sh.isSpire ? [0.42, 0.08, 0.12, 1] : [0.35, 0.16, 0.18, 1]);
         GL3D.box(sh.x, gy + h + 8, sh.y, sh.radius * 0.9, 16, sh.radius * 0.9, sh.turretAngle, [0.16, 0.21, 0.29, 1]);
@@ -7192,7 +7505,14 @@
       // 9. 3D Ground Units (Allies, Enemies, Behemoths, Infantry, Fort Turrets & Player!)
       const drawGround3D = (u) => {
         const gy = getWorldHeight(u.x, u.y);
-        if (u.kind === 'infantry' || u.kind === 'ally_infantry') {
+        if (u.kind === 'demo_truck') {
+          const ca = Math.cos(u.hullAngle), sa = Math.sin(u.hullAngle);
+          GL3D.box(u.x, gy + 10, u.y, 62, 15, 32, u.hullAngle, [0.85, 0.47, 0.04, 1], [0.98, 0.80, 0.08, 1]);
+          GL3D.box(u.x + ca * 18, gy + 19, u.y + sa * 18, 22, 12, 26, u.hullAngle, [0.22, 0.27, 0.34, 1], [0.98, 0.80, 0.08, 1]);
+          const pulse = bridgeState.detonateTimer > 0 ? (Math.floor(elapsed * 14) % 2 === 0 ? [1.0, 0.22, 0.18, 1] : [1.0, 0.92, 0.24, 1]) : [0.96, 0.26, 0.24, 1];
+          GL3D.box(u.x - ca * 14, gy + 21, u.y - sa * 14, 28, 12, 22, u.hullAngle, pulse);
+          GL3D.ring(u.x, gy + 2.5, u.y, 32, 38, 18, [0.98, 0.80, 0.08, 0.72]);
+        } else if (u.kind === 'infantry' || u.kind === 'ally_infantry') {
           const isF = u.side === 'friendly';
           const bc = isF ? [0.10, 0.65, 0.42, 1] : [0.95, 0.48, 0.16, 1];
           for (const off of [{ x: 0, z: -6 }, { x: -8, z: 6 }, { x: 8, z: 6 }]) {
@@ -7509,8 +7829,10 @@
       for (const a of allies) {
         if (a.hp <= 0) continue;
         const alt = a.kind === 'behemoth' ? 52 : (a.kind === 'ally_train' ? ((isBreakthrough() && (a.railY === 1115 || (getMap().id === 'redcoast' && a.railY === 1400)) ? 56 : 0) - getWorldHeight(a.x, a.y) + 48) : (a.isAir ? 26 : 36));
-        const lbl = a.kind === 'behemoth' ? '★ 友军战争巨兽' : (a.kind === 'ally_train' ? '🚂 友军装甲列车' : (a.isAntiShip ? '⚓ 岸防反舰工事' : (a.isAir ? '武直-10' : null)));
-        drawProjectedBar(a, alt, lbl, a.kind === 'ally_train' ? '#22d3ee' : '#fde047');
+        const lbl = a.kind === 'demo_truck'
+          ? (bridgeState.detonateTimer > 0 ? `💣 引爆倒计时 ${bridgeState.detonateTimer.toFixed(1)}s!` : '🚚 友军爆破车 [护送至石门]')
+          : (a.kind === 'behemoth' ? '★ 友军战争巨兽' : (a.kind === 'ally_train' ? '🚂 友军装甲列车' : (a.isAntiShip ? '⚓ 岸防反舰工事' : (a.isAir ? '武直-10' : null))));
+        drawProjectedBar(a, alt, lbl, a.kind === 'demo_truck' ? '#fde047' : (a.kind === 'ally_train' ? '#22d3ee' : '#fde047'));
       }
       for (const e of enemies) {
         if (e.hp <= 0) continue;
@@ -7521,7 +7843,7 @@
         drawProjectedBar(e, alt, lbl, e.kind === 'redcoast_boss' ? '#f43f5e' : (e.kind === 'enemy_destroyer' ? '#38bdf8' : '#fda4af'));
       }
       // Coastal Build Pad Labels in Sector 4
-      if (getMap().coastalPads && stageNum === 4) {
+      if (getMap().coastalPads && (stageNum === 4 || (getMap().id === 'bridge_assault' && bridgeState.destroyer2Spawned))) {
         for (const pad of getMap().coastalPads) {
           if (allies.some(a => a.kind === 'fort_turret' && dist(a.x, a.y, pad.x, pad.y) < 46)) continue;
           const pp = GL3D.project(pad.x, 18, pad.y);
@@ -7677,13 +7999,24 @@
           ctx.fillRect(tx, tr.y, tw, tr.h);
           if (tr.isSea) {
             ctx.strokeStyle = 'rgba(125,211,252,0.22)'; ctx.lineWidth = 2;
-            for (let wy = 26; wy < tr.h - 10; wy += 32) {
+            for (let wy = 26; wy < tr.h - 10; wy += 40) {
               const drift = (elapsed * 24 + wy * 3) % 160;
-              for (let wx = -80 + drift; wx < WORLD_W; wx += 160) {
-                ctx.beginPath(); ctx.moveTo(wx, tr.y + wy); ctx.lineTo(wx + 68, tr.y + wy); ctx.stroke();
+              for (let wx = tx - 40 + drift; wx < tx + tw; wx += 160) {
+                const x1 = clamp(wx, tx + 4, tx + tw - 8), x2 = clamp(wx + 68, tx + 4, tx + tw - 4);
+                if (x2 > x1 + 6) { ctx.beginPath(); ctx.moveTo(x1, tr.y + wy); ctx.lineTo(x2, tr.y + wy); ctx.stroke(); }
               }
             }
-            ctx.fillStyle = '#475569'; ctx.fillRect(0, tr.y + tr.h - 5, WORLD_W, 10);
+            if (!tr.isBridgeSea) {
+              ctx.fillStyle = '#475569'; ctx.fillRect(0, tr.y + tr.h - 5, WORLD_W, 10);
+            }
+          }
+          if (tr.isBridgeDeck) {
+            ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 5; ctx.setLineDash([12, 10]);
+            for (const [gy1, gy2] of [[920, 1080], [1330, 1490]]) {
+              ctx.beginPath(); ctx.moveTo(tx + 3, gy1); ctx.lineTo(tx + 3, gy2); ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(tx + tw - 3, gy1); ctx.lineTo(tx + tw - 3, gy2); ctx.stroke();
+            }
+            ctx.setLineDash([]);
           }
           ctx.fillStyle = 'rgba(148,163,184,0.30)';
           ctx.font = 'bold 13px sans-serif';
@@ -7703,7 +8036,7 @@
           ctx.stroke();
         }
       }
-      if (map.coastalPads && stageNum === 4) {
+      if (map.coastalPads && (stageNum === 4 || (map.id === 'bridge_assault' && bridgeState.destroyer2Spawned))) {
         for (const pad of map.coastalPads) {
           const occupied = allies.some(a => a.kind === 'fort_turret' && dist(a.x, a.y, pad.x, pad.y) < 46);
           if (occupied) continue;
@@ -8930,6 +9263,13 @@
           const boss = enemies.find(e => e.kind === 'redcoast_boss');
           const bTag = !boss ? '✔ 已斩杀' : `${boss.bossForm === 2 ? '二形态Ⅱ' : '一形态Ⅰ'} ${Math.ceil(boss.hp / Math.max(1, boss.maxHp) * 100)}%`;
           badges.push({ text: `D区终极反扑：斩杀全新双形态「红岸极光·天罚歼灭者」(${bTag})`, bg: 'rgba(69,10,26,0.94)', fg: '#fde047' });
+        } else if (getMap().id === 'bridge_assault') {
+          const sh = strongholds.find(s => s.isStoneGate);
+          const gateTxt = !sh || sh.hp <= 0 ? '✔ G1 石门已破' : `✖ 摧毁 G1 红岸重型石门 (${Math.ceil((sh.hp + (sh.armor || 0)) / Math.max(1, sh.maxHp + (sh.maxArmor || 0)) * 100)}%)`;
+          const escortTxt = bridgeState.demoFailed
+            ? '🚨 爆破车已毁 · 055-II 近海阻挠中（桥北[5]造反舰工事）'
+            : (bridgeState.detonateTimer > 0 ? `💥 聚能装药爆破倒计时 ${bridgeState.detonateTimer.toFixed(1)}s` : '🚚 护送友军爆破车抵达石门');
+          badges.push({ text: `第二幕目标：${escortTxt}  |  ${gateTxt}`, bg: bridgeState.demoFailed ? 'rgba(153,27,27,0.9)' : 'rgba(15,23,42,0.86)', fg: bridgeState.demoFailed ? '#fde047' : '#7dd3fc' });
         } else {
           const sec = getMap().sectors[secIdx];
           const cap = capturePoints.find(c => c.sector === secIdx);
@@ -8952,8 +9292,13 @@
           const pt = getGroundTier(player.x, player.y);
           const ter = getTerrainAt(player.x, player.y);
           const isRC = getMap().id === 'redcoast';
+          const isBR = getMap().id === 'bridge_assault';
           const terTag = ter === 'road' ? ' · 战备路加速' : (ter === 'mud' ? (isRC ? ' · 深雪减速' : ' · 泥沼减速') : (ter === 'bush' ? ' · 林带隐蔽' : ''));
-          if (!isRC && player.y < 440) badges.push({ text: `⚓ 海拔 +0m 北岸海港码头 · 按 [5] 建造岸防反舰工事重创海上驱逐舰!`, bg: 'rgba(12,74,110,0.88)', fg: '#7dd3fc' });
+          if (isBR) {
+            if (player.y < 710) badges.push({ text: `🏔️ 桥北红岸峡谷岸防阵地${terTag} · 按 [5] 可建反舰工事 · 强攻重型石门`, bg: 'rgba(12,74,110,0.88)', fg: '#7dd3fc' });
+            else if (player.y < 1790) badges.push({ text: `🌉 跨海铁桥主桥面${terTag} · 护送爆破车北进 · 注意两侧红标断栏防坠海`, bg: 'rgba(6,78,59,0.86)', fg: '#6ee7b7' });
+            else badges.push({ text: `⚓ 南岸桥头堡集结地${terTag} · 免费维修改装 · 准备跨海突击`, bg: 'rgba(69,26,3,0.86)', fg: '#fcd34d' });
+          } else if (!isRC && player.y < 440) badges.push({ text: `⚓ 海拔 +0m 北岸海港码头 · 按 [5] 建造岸防反舰工事重创海上驱逐舰!`, bg: 'rgba(12,74,110,0.88)', fg: '#7dd3fc' });
           else if (pt === 0) badges.push({ text: isRC ? `海拔 +0m 雪林/冰峡谷${terTag} · 禁仰射山脊（贴崖底死角或进松林避险）` : `海拔 +0m 平原/东谷${terTag} · 禁仰射高台（可走东谷平推或沿坡登高）`, bg: 'rgba(69,26,3,0.86)', fg: '#fcd34d' });
           else if (pt === 1) badges.push({ text: isRC ? `海拔 +48m 红岸雷达山脊${terTag} · 俯射冰峡与山脚(+12%) / 禁仰射主峰` : `海拔 +40m 盘山高台${terTag} · 可俯射A区与东谷(+12%) / 禁仰射峰顶`, bg: 'rgba(6,78,59,0.86)', fg: '#6ee7b7' });
           else if (isRC && player.y < 580) badges.push({ text: `☠ 海拔 +105m 红岸D区核心禁区${terTag} · 双形态终极Boss战场（全域俯射 +12%）`, bg: 'rgba(127,29,29,0.92)', fg: '#fde047' });
@@ -9060,6 +9405,41 @@
         ctx.restore();
       }
 
+      // Bridge Escort Top-Center Status Banner (Rest Timer / Demo Truck Escort / 2nd 055 Destroyer Alert!)
+      if (getMap().id === 'bridge_assault') {
+        const dtUnit = allies.find(a => a.kind === 'demo_truck' && a.hp > 0);
+        const gate = strongholds.find(s => s.isStoneGate && s.hp > 0);
+        ctx.save();
+        const bw = Math.min(445, VIEW_W - 220), bh = 52;
+        const bx = VIEW_W >= 960 ? Math.min(VIEW_W - 170 - bw, Math.max(418, (VIEW_W - bw) / 2 + 85)) : (VIEW_W - bw) / 2;
+        const by = document.fullscreenElement ? 50 : 10;
+        const isDanger = bridgeState.demoFailed;
+        ctx.fillStyle = isDanger ? 'rgba(69,10,26,0.94)' : 'rgba(15,23,42,0.92)';
+        ctx.fillRect(bx, by, bw, bh);
+        ctx.strokeStyle = isDanger ? '#f43f5e' : (bridgeState.restTimer > 0 ? '#34d399' : '#facc15');
+        ctx.lineWidth = 2; ctx.strokeRect(bx, by, bw, bh);
+        ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+        ctx.fillStyle = isDanger ? '#fda4af' : (bridgeState.restTimer > 0 ? '#6ee7b7' : '#fde047');
+        const headL = bridgeState.restTimer > 0
+          ? `⚓ 战间修整准备中 (${bridgeState.restTimer.toFixed(1)}s · 按 Enter 立即发车)`
+          : (dtUnit
+            ? (bridgeState.detonateTimer > 0 ? `💣 爆破车已抵石门 · 聚能引爆 ${bridgeState.detonateTimer.toFixed(1)}s！` : `🚚 护送友军爆破车 (${Math.ceil(dtUnit.hp)}/${dtUnit.maxHp})`)
+            : '🚨 爆破车已毁！第2艘 055 驱逐舰近海阻挠 — 强拆重型石门！');
+        ctx.fillText(headL, bx + 10, by + 17);
+        const barX = bx + 10, barW = bw - 20;
+        const frac = dtUnit ? clamp(dtUnit.hp / Math.max(1, dtUnit.maxHp), 0, 1) : (gate ? clamp(gate.hp / Math.max(1, gate.maxHp), 0, 1) : 0);
+        ctx.fillStyle = '#1e293b'; ctx.fillRect(barX, by + 23, barW, 8);
+        ctx.fillStyle = dtUnit ? '#facc15' : '#f43f5e'; ctx.fillRect(barX, by + 23, barW * frac, 8);
+        ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#e2e8f0';
+        const sub = bridgeState.restTimer > 0
+          ? '可在南岸免费改装/召唤友军；跨桥时防坠海并掩护爆破车直抵红岸石门！'
+          : (dtUnit
+            ? `距重型峡谷石门 ${Math.max(0, Math.round(dtUnit.y - 525))}m · 靠近按[Q]可抢修爆破车 · 注意断栏防坠海！`
+            : `重型峡谷石门剩余 ${gate ? Math.ceil(gate.hp) : 0} HP · 用巡航[T]/炮击[G]/巨兽[B]强拆 · 桥北[5]造反舰工事！`);
+        ctx.fillText(sub, bx + bw / 2, by + 45);
+        ctx.restore();
+      }
+
       // Dedicated Top-Center Boss Health Bar (C-Sector Red Coast-0 OR D-Sector Brand-New Dual-Form Apex Destroyer!)
       const rcBoss = enemies.find(e => e.kind === 'redcoast_boss' && e.hp > 0);
       if (rcBoss) {
@@ -9126,6 +9506,9 @@
         } else if (secDef && secDef.isRedCoastFinale) {
           const boss = enemies.find(e => e.kind === 'redcoast_boss' && e.hp > 0);
           hudCaps.textContent = !boss ? '已斩杀' : `${boss.bossForm === 2 ? 'Ⅱ' : 'Ⅰ'}${Math.ceil(boss.hp / Math.max(1, boss.maxHp) * 100)}%`;
+        } else if (secDef && secDef.isBridgeFinale) {
+          const gate = strongholds.find(s => s.isStoneGate);
+          hudCaps.textContent = !gate || gate.hp <= 0 ? '石门已破' : `石门${Math.ceil((gate.hp + (gate.armor || 0)) / Math.max(1, gate.maxHp + (gate.maxArmor || 0)) * 100)}%`;
         } else {
           const capOk = capturePoints.some(c => c.sector === secIdx && c.owner === 'friendly') ? 1 : 0;
           const shOk = strongholds.some(s => s.sector === secIdx && s.hp <= 0) ? 1 : 0;
@@ -9248,8 +9631,11 @@
       if (e.code === 'Enter') {
         if (state === 'hangar') startCampaign();
         else if (state === 'refit') applyFieldRefit();
-        else if (state === 'stage_clear') startStage(stageNum + 1, false);
-        else if (state === 'gameover' || state === 'victory') startCampaign();
+        else if (state === 'playing' && getMap().id === 'bridge_assault' && bridgeState.restTimer > 0) {
+          bridgeState.restTimer = 0.01;
+        } else if (state === 'stage_clear') {
+          btnResPrimary.click();
+        } else if (state === 'gameover' || state === 'victory') startCampaign();
         return;
       }
       if (e.code === 'Escape' && state === 'refit') {
@@ -9393,7 +9779,16 @@
       cam3dZoom = clamp(cam3dZoom + (e.deltaY > 0 ? 0.08 : -0.08), 0.72, 1.55);
     }, { passive: false });
 
-    mapButtons.forEach(b => b.addEventListener('click', () => { selectedMapIdx = parseInt(b.dataset.map, 10); renderHangarUI(); }));
+    mapButtons.forEach(b => b.addEventListener('click', () => {
+      if (b.dataset.map === 'grand') {
+        grandCampaignActive = true;
+        selectedMapIdx = 0;
+      } else {
+        grandCampaignActive = false;
+        selectedMapIdx = parseInt(b.dataset.map, 10);
+      }
+      renderHangarUI();
+    }));
     rmodeButtons.forEach(b => b.addEventListener('click', () => { setRenderMode(b.dataset.rmode); renderHangarUI(); }));
     diffButtons.forEach(b => b.addEventListener('click', () => { difficultyKey = b.dataset.diff; renderHangarUI(); }));
 
@@ -9430,9 +9825,26 @@
     btnResume.addEventListener('click', () => togglePause());
     btnResPrimary.addEventListener('click', () => {
       audio.unlock();
-      if (state === 'stage_clear') startStage(stageNum + 1, false);
-      else startCampaign();
+      if (state === 'stage_clear') {
+        const map = getMap();
+        if (map.id === 'ascension' && stageNum >= map.sectors.length && grandCampaignActive) {
+          transitionToNextAct(4, 450, 8, true);
+        } else if (map.id === 'bridge_assault') {
+          transitionToNextAct(3, 300, 6, false);
+        } else {
+          startStage(stageNum + 1, false);
+        }
+      } else {
+        startCampaign();
+      }
     });
+    if (btnResBridgeNext) {
+      btnResBridgeNext.addEventListener('click', () => {
+        audio.unlock();
+        grandCampaignActive = true;
+        transitionToNextAct(4, 450, 8, true);
+      });
+    }
     if (btnResForceD) {
       btnResForceD.addEventListener('click', () => {
         audio.unlock();
