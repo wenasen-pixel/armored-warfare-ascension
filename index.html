@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>现代合成装甲战 · 攀升攻防</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>现代合成装甲战 · 红岸基地 & 攀升立体攻防</title>
   <style>
-        :root {
+
+    :root {
       --background: #0b1120;
       --content: #0f172a;
       --card: #111827;
@@ -23,8 +23,235 @@
       --warning: #fbbf24;
       --error: #fb7185;
     }
-    html, body { background: #0b1120; color: #f1f5f9; font-family: system-ui, -apple-system, sans-serif; }
+    *, ::before, ::after { box-sizing: border-box; border: 0 solid var(--border); }
+    html, body { overflow-x: hidden; background: #0b1120; color: #f1f5f9; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
+    button, input, select { font: inherit; color: inherit; background: transparent; margin: 0; padding: 0; }
+    button { cursor: pointer; }
+    p, h1, h2, h3 { margin: 0; }
+    /* Zero-CDN Compiled Tailwind Utility Subset (Instant 0ms Load Worldwide) */
+    .-translate-x-1\/2 { transform: translateX(-50%); }
+    .absolute { position: absolute; }
+    .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    .aspect-\[16\/10\] { aspect-ratio: 16 / 10; }
+    .backdrop-blur-\[1px\] { backdrop-filter: blur(1px); -webkit-backdrop-filter: blur(1px); }
+    .backdrop-blur-\[2px\] { backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
+    .backdrop-blur-sm { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .bg-\[var\(--background\)\] { background-color: var(--background); }
+    .bg-\[var\(--card\)\] { background-color: var(--card); }
+    .bg-\[var\(--primary\)\] { background-color: var(--primary); }
+    .bg-\[var\(--secondary\)\] { background-color: var(--secondary); }
+    .bg-amber-400 { background-color: #fbbf24; }
+    .bg-amber-500\/25 { background-color: rgba(245, 158, 11, 0.25); }
+    .bg-black\/50 { background-color: rgba(0, 0, 0, 0.5); }
+    .bg-black\/65 { background-color: rgba(0, 0, 0, 0.65); }
+    .bg-black\/75 { background-color: rgba(0, 0, 0, 0.75); }
+    .bg-black\/80 { background-color: rgba(0, 0, 0, 0.8); }
+    .bg-emerald-500 { background-color: #10b981; }
+    .bg-emerald-500\/20 { background-color: rgba(16, 185, 129, 0.2); }
+    .bg-emerald-600\/95 { background-color: rgba(5, 150, 105, 0.95); }
+    .bg-rose-500 { background-color: #f43f5e; }
+    .bg-rose-500\/25 { background-color: rgba(244, 63, 94, 0.25); }
+    .bg-sky-400 { background-color: #38bdf8; }
+    .bg-sky-500 { background-color: #0ea5e9; }
+    .bg-sky-500\/20 { background-color: rgba(14, 165, 233, 0.2); }
+    .bg-slate-800 { background-color: #1e293b; }
+    .bg-slate-800\/80 { background-color: rgba(30, 41, 59, 0.8); }
+    .bg-slate-800\/90 { background-color: rgba(30, 41, 59, 0.9); }
+    .bg-slate-900\/85 { background-color: rgba(15, 23, 42, 0.85); }
+    .bg-slate-900\/90 { background-color: rgba(15, 23, 42, 0.9); }
+    .bg-slate-900\/95 { background-color: rgba(15, 23, 42, 0.95); }
+    .bg-slate-950 { background-color: #020617; }
+    .bg-transparent { background-color: transparent; }
+    .block { display: block; }
+    .border { border-width: 1px; border-style: solid; }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .border-\[var\(--card-border\)\] { border-color: var(--card-border); }
+    .border-\[var\(--primary\)\] { border-color: var(--primary); }
+    .border-amber-400 { border-color: #fbbf24; }
+    .border-amber-500\/40 { border-color: rgba(245, 158, 11, 0.4); }
+    .border-amber-500\/50 { border-color: rgba(245, 158, 11, 0.5); }
+    .border-amber-500\/60 { border-color: rgba(245, 158, 11, 0.6); }
+    .border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+    .border-cyan-400\/70 { border-color: rgba(34, 211, 238, 0.7); }
+    .border-emerald-300 { border-color: #6ee7b7; }
+    .border-emerald-400 { border-color: #34d399; }
+    .border-emerald-400\/60 { border-color: rgba(52, 211, 153, 0.6); }
+    .border-emerald-400\/70 { border-color: rgba(52, 211, 153, 0.7); }
+    .border-rose-400 { border-color: #fb7185; }
+    .border-rose-500\/60 { border-color: rgba(244, 63, 94, 0.6); }
+    .border-sky-400 { border-color: #38bdf8; }
+    .border-sky-400\/70 { border-color: rgba(56, 189, 248, 0.7); }
+    .border-slate-500 { border-color: #64748b; }
+    .border-slate-500\/60 { border-color: rgba(100, 116, 139, 0.6); }
+    .border-slate-600 { border-color: #475569; }
+    .border-slate-700 { border-color: #334155; }
+    .border-t { border-top-width: 1px; border-top-style: solid; }
+    .border-yellow-400\/70 { border-color: rgba(250, 204, 21, 0.7); }
+    .bottom-2\.5 { bottom: 0.625rem; }
+    .bottom-3 { bottom: 0.75rem; }
+    .col-span-12 { grid-column: span 12 / span 12; }
+    .cursor-pointer { cursor: pointer; }
+    .duration-100 { transition-duration: 100ms; }
+    .fixed { position: fixed; }
+    .flex { display: flex; }
+    .flex-1 { flex: 1 1 0%; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .font-bold { font-weight: 700; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .font-semibold { font-weight: 600; }
+    .gap-0\.5 { gap: 0.125rem; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-x-2\.5 { column-gap: 0.625rem; }
+    .gap-y-1 { row-gap: 0.25rem; }
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .h-14 { height: 3.5rem; }
+    .h-2 { height: 0.5rem; }
+    .h-2\.5 { height: 0.625rem; }
+    .h-8 { height: 2rem; }
+    .h-9 { height: 2.25rem; }
+    .h-full { height: 100%; }
+    .hidden { display: none !important; }
+    .inline-block { display: inline-block; }
+    .inline-flex { display: inline-flex; }
+    .inset-0 { inset: 0px; }
+    .items-center { align-items: center; }
+    .items-stretch { align-items: stretch; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .left-1\/2 { left: 50%; }
+    .m-0 { margin: 0px; }
+    .max-w-\[1180px\] { max-width: 1180px; }
+    .max-w-\[600px\] { max-width: 600px; }
+    .mb-0\.5 { margin-bottom: 0.125rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-1\.5 { margin-bottom: 0.375rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .min-w-0 { min-width: 0px; }
+    .ml-1 { margin-left: 0.25rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .overflow-hidden { overflow: hidden; }
+    .p-0 { padding: 0px; }
+    .p-1 { padding: 0.25rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .pb-1\.5 { padding-bottom: 0.375rem; }
+    .pointer-events-none { pointer-events: none; }
+    .pt-0\.5 { padding-top: 0.125rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-1\.5 { padding-top: 0.375rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .relative { position: relative; }
+    .ring-1 { box-shadow: 0 0 0 1px var(--ring-color, var(--primary)); }
+    .ring-\[var\(--primary\)\] { --ring-color: var(--primary); }
+    .rounded { border-radius: 0.25rem; }
+    .rounded-full { border-radius: 9999px; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-sm { border-radius: 0.125rem; }
+    .shadow { box-shadow: 0 1px 3px 0 rgba(0,0,0,0.3), 0 1px 2px -1px rgba(0,0,0,0.3); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.6); }
+    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0,0,0,0.4), 0 4px 6px -4px rgba(0,0,0,0.35); }
+    .shadow-sm { box-shadow: 0 1px 2px 0 rgba(0,0,0,0.25); }
+    .shrink-0 { flex-shrink: 0; }
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .text-\[11px\] { font-size: 11px; line-height: 15px; }
+    .text-\[var\(--error\)\] { color: var(--error); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+    .text-\[var\(--success\)\] { color: var(--success); }
+    .text-\[var\(--warning\)\] { color: var(--warning); }
+    .text-amber-200 { color: #fde68a; }
+    .text-amber-300 { color: #fcd34d; }
+    .text-amber-400 { color: #fbbf24; }
+    .text-center { text-align: center; }
+    .text-cyan-300 { color: #67e8f9; }
+    .text-emerald-300 { color: #6ee7b7; }
+    .text-emerald-400 { color: #34d399; }
+    .text-emerald-500 { color: #10b981; }
+    .text-left { text-align: left; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-lime-400 { color: #a3e635; }
+    .text-purple-400 { color: #c084fc; }
+    .text-right { text-align: right; }
+    .text-rose-300 { color: #fda4af; }
+    .text-rose-400 { color: #fb7185; }
+    .text-rose-500 { color: #f43f5e; }
+    .text-sky-300 { color: #7dd3fc; }
+    .text-sky-400 { color: #38bdf8; }
+    .text-slate-100 { color: #f1f5f9; }
+    .text-slate-200 { color: #e2e8f0; }
+    .text-slate-300 { color: #cbd5e1; }
+    .text-slate-400 { color: #94a3b8; }
+    .text-slate-950 { color: #020617; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-white { color: #ffffff; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-yellow-300 { color: #fde047; }
+    .tracking-widest { letter-spacing: 0.1em; }
+    .transition-all { transition: all 150ms; }
+    .transition-colors { transition: color 150ms, background-color 150ms, border-color 150ms; }
+    .transition-opacity { transition: opacity 150ms; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .uppercase { text-transform: uppercase; }
+    .w-2\.5 { width: 0.625rem; }
+    .w-20 { width: 5rem; }
+    .w-9 { width: 2.25rem; }
+    .w-\[116px\] { width: 116px; }
+    .w-full { width: 100%; }
+    .z-10 { z-index: 10; }
+    .z-30 { z-index: 30; }
+    .z-40 { z-index: 40; }
+    .hover\:bg-\[var\(--secondary\)\]:hover { background-color: var(--secondary); }
+    .hover\:bg-emerald-400:hover { background-color: #34d399; }
+    .hover\:bg-emerald-500:hover { background-color: #10b981; }
+    .hover\:bg-sky-500\/30:hover { background-color: rgba(14, 165, 233, 0.3); }
+    .hover\:bg-slate-700:hover { background-color: #334155; }
+    .hover\:bg-slate-800:hover { background-color: #1e293b; }
+    .hover\:border-\[var\(--border\)\]:hover { border-color: var(--border); }
+    .hover\:border-amber-400\/70:hover { border-color: rgba(251, 191, 36, 0.7); }
+    .hover\:opacity-90:hover { opacity: 0.9; }
+    @media (min-width: 640px) { .sm\:col-span-4 { grid-column: span 4 / span 4; } }
+    @media (min-width: 640px) { .sm\:col-span-8 { grid-column: span 8 / span 8; } }
+    @media (min-width: 640px) { .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (min-width: 640px) { .sm\:grid-cols-8 { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+    @media (min-width: 640px) { .sm\:p-4 { padding: 1rem; } }
+    @media (min-width: 768px) { .md\:col-span-5 { grid-column: span 5 / span 5; } }
+    @media (min-width: 768px) { .md\:col-span-7 { grid-column: span 7 / span 7; } }
+    @media (min-width: 768px) { .md\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
+
     * { box-sizing: border-box; }
+    .hidden { display: none !important; }
     body {
       user-select: none;
       -webkit-user-select: none;
@@ -72,6 +299,8 @@
       transition: height 80ms linear;
     }
     .arena-box {
+      position: relative;
+      overflow: hidden;
       width: 100%;
       aspect-ratio: 16 / 9;
       min-height: 230px;
@@ -355,7 +584,8 @@
       <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[var(--card-border)]">
         <div class="flex items-center gap-1.5 flex-wrap">
           <span class="text-[var(--muted-foreground)]">模式/战场:</span>
-          <button type="button" data-map="0" class="map-opt px-2.5 py-1 rounded border text-xs cursor-pointer transition-colors">攀升 · 立体攻防</button>
+          <button type="button" data-map="0" class="map-opt px-2.5 py-1 rounded border text-xs cursor-pointer transition-colors">攀升 · 海陆攻防</button>
+          <button type="button" data-map="3" class="map-opt px-2.5 py-1 rounded border text-xs cursor-pointer transition-colors">红岸基地 · 雷达峰</button>
           <button type="button" data-map="1" class="map-opt px-2.5 py-1 rounded border text-xs cursor-pointer transition-colors">钢铁废墟 · 波次</button>
           <button type="button" data-map="2" class="map-opt px-2.5 py-1 rounded border text-xs cursor-pointer transition-colors">红沙基地 · 波次</button>
           <span class="text-[var(--muted-foreground)] ml-1">视角:</span>
@@ -1115,6 +1345,131 @@
           { id: 'D-E', label: '东侧维修改装站', x: 1730, y: 970, r: 66, sector: 0 },
         ],
       },
+      {
+        id: 'redcoast',
+        mode: 'breakthrough',
+        name: '红岸基地 · 雷达峰攻防',
+        worldW: 1640,
+        worldH: 2240,
+        railYs: [1670, 1020, 145],
+        groundDark: '#131920',
+        groundLight: '#222d37',
+        gridDark: 'rgba(248,113,113,0.06)',
+        gridLight: 'rgba(255,255,255,0.06)',
+        tiers: [
+          { name: '📡 海拔 +105m · 主峰区 红岸巨型射电天线阵（三体信号发射峰 · 全域俯射）', x: 0, y: 0, w: 1640, h: 860, dark: '#1c1826', light: '#2d263d', tier: 2 },
+          { name: '▲ 海拔 +48m · 实验区西 雷达防空山脊', x: 0, y: 860, w: 560, h: 700, dark: '#171f2b', light: '#273345', tier: 1 },
+          { name: '═ 海拔 +0m · 实验区中 兴安岭冰峡公路（低谷平推走廊）', x: 560, y: 860, w: 520, h: 700, dark: '#171e22', light: '#28333a', tier: 0 },
+          { name: '▲ 海拔 +48m · 实验区东 导弹发射井高台', x: 1080, y: 860, w: 560, h: 700, dark: '#171f2b', light: '#273345', tier: 1 },
+          { name: '🌲 海拔 +0m · 哨卡区 兴安岭雪林盘山入口', x: 0, y: 1560, w: 1640, h: 680, dark: '#151c22', light: '#27333d', tier: 0 },
+        ],
+        terrainZones: [
+          { type: 'road', x: 740,  y: 900,  w: 160, h: 1260, label: '红岸盘山战备路 (+16%速)' },
+          { type: 'mud',  x: 180,  y: 1890, w: 260, h: 145,  label: '深雪积坑 (-28%速)' },
+          { type: 'mud',  x: 1210, y: 1885, w: 250, h: 145,  label: '深雪积坑 (-28%速)' },
+          { type: 'bush', x: 470,  y: 1620, w: 210, h: 120,  label: '兴安松林(隐蔽)' },
+          { type: 'bush', x: 960,  y: 1620, w: 210, h: 120,  label: '兴安松林(隐蔽)' },
+          { type: 'bush', x: 605,  y: 970,  w: 120, h: 150,  label: '峡谷雪林(隐蔽)' },
+          { type: 'bush', x: 110,  y: 440,  w: 190, h: 140,  label: '主峰松林(隐蔽)' },
+        ],
+        ramps: [
+          // Sector 1 -> Sector 2 West & East Ridge Ramps (y=1560)
+          { x: 185,  y: 1522, w: 240, h: 76,  cliffY: 1560, dir: 'v', highTier: 1, label: '▲ 西脊盘山道 ▲' },
+          { x: 1215, y: 1522, w: 240, h: 76,  cliffY: 1560, dir: 'v', highTier: 1, label: '▲ 东井盘山道 ▲' },
+          // Lateral ramps from Central Gorge up onto West Ridge & East Ridge
+          { x: 522,  y: 1150, w: 76,  h: 195, cliffX: 560,  cliffY: 1560, dir: 'h', highTier: 1, highSide: 'west', label: '◄ 西侧坡' },
+          { x: 1042, y: 1150, w: 76,  h: 195, cliffX: 1080, cliffY: 1560, dir: 'h', highTier: 1, highSide: 'east', label: '东侧坡 ►' },
+          // Sector 2 -> Sector 3 Summit Peak Ramps (y=860)
+          { x: 255,  y: 822,  w: 250, h: 76,  cliffY: 860,  dir: 'v', highTier: 2, lowH: 56, label: '▲ 西峰主坡道 ▲' },
+          { x: 695,  y: 822,  w: 250, h: 76,  cliffY: 860,  dir: 'v', highTier: 2, lowH: 0,  label: '▲ 峡谷冲峰道 ▲' },
+          { x: 1135, y: 822,  w: 250, h: 76,  cliffY: 860,  dir: 'v', highTier: 2, lowH: 56, label: '▲ 东峰主坡道 ▲' },
+        ],
+        obstacles: [
+          // Cliff Ridge 1 (West & East Ridges at y=1542..1580; Central Gorge x=574..1064 sealed by Destructible Blast High Walls!)
+          { x: 0,    y: 1542, w: 185, h: 38, dest: false, type: 'cliff', highTier: 1, orient: 'h' },
+          { x: 425,  y: 1542, w: 150, h: 38, dest: false, type: 'cliff', highTier: 1, orient: 'h' },
+          { x: 1065, y: 1542, w: 150, h: 38, dest: false, type: 'cliff', highTier: 1, orient: 'h' },
+          { x: 1455, y: 1542, w: 185, h: 38, dest: false, type: 'cliff', highTier: 1, orient: 'h' },
+          // Destructible Gorge Seal High Walls (Blast open to blitz straight through central canyon & trigger Breach!)
+          { x: 574,  y: 1546, w: 160, h: 36, dest: true,  hp: 1050, type: 'highwall', wallTag: '冰峡西防爆高墙', breachGroup: 'gorge', sectorWall: 1 },
+          { x: 734,  y: 1544, w: 172, h: 40, dest: true,  hp: 1280, type: 'highwall', isGate: true, wallTag: '红岸冰峡防爆闸门', breachGroup: 'gorge', sectorWall: 1 },
+          { x: 906,  y: 1546, w: 158, h: 36, dest: true,  hp: 1050, type: 'highwall', wallTag: '冰峡东防爆高墙', breachGroup: 'gorge', sectorWall: 1 },
+          // Vertical Gorge Cliffs flanking Central Canyon
+          { x: 542,  y: 880,  w: 34,  h: 270, dest: false, type: 'cliff', highTier: 1, orient: 'v', cliffSide: 'west' },
+          { x: 542,  y: 1345, w: 34,  h: 205, dest: false, type: 'cliff', highTier: 1, orient: 'v', cliffSide: 'west' },
+          { x: 1064, y: 880,  w: 34,  h: 270, dest: false, type: 'cliff', highTier: 1, orient: 'v', cliffSide: 'east' },
+          { x: 1064, y: 1345, w: 34,  h: 205, dest: false, type: 'cliff', highTier: 1, orient: 'v', cliffSide: 'east' },
+          // Cliff Ridge 2 (Red Coast Radar Summit Peak y=842..880)
+          { x: 0,    y: 842,  w: 255, h: 38, dest: false, type: 'cliff', highTier: 2, orient: 'h' },
+          { x: 505,  y: 842,  w: 190, h: 38, dest: false, type: 'cliff', highTier: 2, orient: 'h' },
+          { x: 945,  y: 842,  w: 190, h: 38, dest: false, type: 'cliff', highTier: 2, orient: 'h' },
+          { x: 1385, y: 842,  w: 255, h: 38, dest: false, type: 'cliff', highTier: 2, orient: 'h' },
+          // Sector 1 Cover + Fuel Barrels
+          { x: 520,  y: 1920, w: 155, h: 36, dest: false, type: 'bunker' },
+          { x: 965,  y: 1920, w: 155, h: 36, dest: false, type: 'bunker' },
+          { x: 315,  y: 1750, w: 140, h: 32, dest: true,  hp: 260, type: 'brick' },
+          { x: 1185, y: 1750, w: 140, h: 32, dest: true,  hp: 260, type: 'brick' },
+          { x: 700,  y: 1815, w: 34,  h: 34, dest: true,  hp: 65,  type: 'barrel' },
+          { x: 905,  y: 1815, w: 34,  h: 34, dest: true,  hp: 65,  type: 'barrel' },
+          // Sector 2 Cover + Ramp Approach Bunkers + Barrels
+          { x: 240,  y: 1210, w: 140, h: 42, dest: false, type: 'bunker' },
+          { x: 1260, y: 1210, w: 140, h: 42, dest: false, type: 'bunker' },
+          { x: 645,  y: 1375, w: 125, h: 36, dest: true,  hp: 290, type: 'brick' },
+          { x: 870,  y: 1135, w: 125, h: 36, dest: false, type: 'concrete' },
+          { x: 405,  y: 1140, w: 34,  h: 34, dest: true,  hp: 65,  type: 'barrel' },
+          { x: 1200, y: 1140, w: 34,  h: 34, dest: true,  hp: 65,  type: 'barrel' },
+          // Sector 3 Red Coast Summit Citadel Curtain Wall (Full Fortress Perimeter with 3 Massive Destructible High Walls!)
+          { x: 0,    y: 544,  w: 175, h: 44, dest: false, type: 'bunker' },
+          { x: 175,  y: 546,  w: 285, h: 40, dest: true,  hp: 1450, type: 'highwall', wallTag: '要塞西段高墙', breachGroup: 'citadel', sectorWall: 2 },
+          { x: 460,  y: 542,  w: 175, h: 46, dest: false, type: 'bunker' },
+          { x: 635,  y: 544,  w: 370, h: 44, dest: true,  hp: 1700, type: 'highwall', isGate: true, wallTag: '红岸要塞主高墙闸门', breachGroup: 'citadel', sectorWall: 2 },
+          { x: 1005, y: 542,  w: 175, h: 46, dest: false, type: 'bunker' },
+          { x: 1180, y: 546,  w: 285, h: 40, dest: true,  hp: 1450, type: 'highwall', wallTag: '要塞东段高墙', breachGroup: 'citadel', sectorWall: 2 },
+          { x: 1465, y: 544,  w: 175, h: 44, dest: false, type: 'bunker' },
+          // Explosive Breaching Fuel Barrels outside & inside the Fortress Curtain Wall
+          { x: 590,  y: 602,  w: 34,  h: 34, dest: true,  hp: 65,  type: 'barrel' },
+          { x: 1016, y: 602,  w: 34,  h: 34, dest: true,  hp: 65,  type: 'barrel' },
+          { x: 560,  y: 445,  w: 34,  h: 34, dest: true,  hp: 65,  type: 'barrel' },
+          { x: 1045, y: 445,  w: 34,  h: 34, dest: true,  hp: 65,  type: 'barrel' },
+        ],
+        sectors: [
+          {
+            id: 0, name: '哨卡区 · 红岸雪林入口', spawnY: 2125, enemySpawnY: 1645,
+            capture: { id: 'R1', label: 'R1 盘山警戒哨卡', shape: 'rect', x: 520, y: 1785, w: 225, h: 108, r: 95 },
+            destroy: { id: 'R2', label: 'R2 山脚检查堡垒', x: 1145, y: 1785, hp: 1050, armor: 400, armed: true, blastRadius: 125 },
+            garrison: ['infantry', 'scout', 'mbt', 'infantry', 'drone', 'mbt'],
+          },
+          {
+            id: 1, name: '实验区 · 发射井与冰峡铁道', spawnY: 1435, enemySpawnY: 970,
+            capture: {
+              id: 'R3', label: 'R3 峡谷控制中枢', shape: 'poly', x: 820, y: 1245, r: 96,
+              pts: [[-98, 0], [-50, -82], [50, -82], [98, 0], [50, 82], [-50, 82]],
+            },
+            destroy: { id: 'R4', label: 'R4 微波中继基站', x: 1350, y: 1075, hp: 1600, armor: 580, armed: true, blastRadius: 185 },
+            garrison: ['infantry', 'mbt', 'atgm', 'heli', 'scout', 'mbt', 'drone', 'atgm'],
+          },
+          {
+            id: 2, name: '主峰区 · 红岸要塞突入 & 终极Boss决战', spawnY: 745, enemySpawnY: 255,
+            isRedCoastFinale: true,
+            capture: {
+              id: 'R5', label: 'R5 红岸总控地堡', shape: 'poly', x: 385, y: 375, r: 98,
+              pts: [[-48, -90], [48, -90], [96, -42], [96, 42], [48, 90], [-48, 90], [-96, 42], [-96, -42]],
+            },
+            destroy: { id: 'R6', label: 'R6 红岸巨型主天线', x: 1245, y: 355, hp: 2850, armor: 1050, armed: true, isSpire: true, isRedCoastDish: true, blastRadius: 255 },
+            garrison: ['infantry', 'mbt', 'heli', 'heavy', 'atgm', 'drone', 'heli'],
+          },
+        ],
+        ammoPads: [
+          { x: 820, y: 1985 },
+          { x: 820, y: 1445 },
+          { x: 820, y: 695 },
+        ],
+        depots: [
+          { id: 'RC-A', label: '山脚红岸改装站', x: 195,  y: 2040, r: 66, sector: 0 },
+          { id: 'RC-B', label: '西脊维修改装站', x: 190,  y: 1395, r: 66, sector: 1 },
+          { id: 'RC-C', label: '主峰雪岭改装站', x: 195,  y: 695,  r: 66, sector: 2 },
+        ],
+      },
     ];
 
     const ENEMY_ARCHETYPES = {
@@ -1382,10 +1737,15 @@
     let pendingClickFire = 0;
     let clickMarker = null;
     let navalWarnCd = 0;
+    let cheatTriggerLog = [];
+    const CHEAT_WINDOW_SEC = 5.0;
+    const CHEAT_WINDOW_MAX = 10;
 
     let weatherIdx = 0;
     let weatherDrops = [];
     let obstacles = [];
+    let rubbleDecals = [];  // Breached Fortress High Wall charred rubble gaps!
+    let breachState = { gorgeBreached: false, citadelBreached: false, assaultTimer: 0, breachX: 820, breachY: 560, label: '' };
     let capturePoints = [];
     let strongholds = [];   // Destroyable Enemy Strongholds / Spire Objectives!
     let repairDepots = [];  // In-Match Field Repair & Refit Stations (100 pts refit)!
@@ -1427,8 +1787,33 @@
     function getDiff() { return DIFFICULTIES[difficultyKey]; }
     function getMap() { return MAPS[selectedMapIdx]; }
     function isBreakthrough() { return getMap().mode === 'breakthrough'; }
+    function consumeCheatAction() {
+      if (!cheatMode) return true;
+      cheatTriggerLog = cheatTriggerLog.filter(t => elapsed - t < CHEAT_WINDOW_SEC);
+      if (cheatTriggerLog.length >= CHEAT_WINDOW_MAX) {
+        if (elevWarnCooldown <= 0) {
+          elevWarnCooldown = 0.55;
+          addPopup(player ? player.x : WORLD_W / 2, (player ? player.y : WORLD_H / 2) - 44,
+            `⚡ 防崩溃限流：5秒内技能/支援上限 ${CHEAT_WINDOW_MAX} 次（稍候自动恢复）`, '#fbbf24');
+        }
+        return false;
+      }
+      cheatTriggerLog.push(elapsed);
+      return true;
+    }
+    function getCheatQuotaLeft() {
+      cheatTriggerLog = cheatTriggerLog.filter(t => elapsed - t < CHEAT_WINDOW_SEC);
+      return Math.max(0, CHEAT_WINDOW_MAX - cheatTriggerLog.length);
+    }
+
     function getGroundTier(x, y) {
       if (!isBreakthrough()) return 0;
+      const map = getMap();
+      if (map.id === 'redcoast') {
+        if (y < 860) return 2; // Red Coast Radar Summit (+105m)
+        if (y < 1560) return (x < 560 || x >= 1080) ? 1 : 0; // West & East Ridges (+48m); Central Gorge is FLAT (+0m)!
+        return 0; // Mountain Entrance Forest (+0m)
+      }
       if (y < 440) return 0; // North Sea & Sector D Coastal Harbor (+0m)
       if (y < 1040) return 2; // Sector C Summit Peak (+90m)
       if (y < 1690) return x < 1080 ? 1 : 0; // Partial B-West Plateau (+40m); East Canyon is FLAT (+0m)!
@@ -1441,7 +1826,9 @@
         for (const rm of map.ramps) {
           if (x >= rm.x && x <= rm.x + rm.w && y >= rm.y && y <= rm.y + rm.h) {
             if (rm.dir === 'h') {
-              const t = clamp((rm.x + rm.w - x) / rm.w, 0, 1);
+              const t = rm.highSide === 'east'
+                ? clamp((x - rm.x) / rm.w, 0, 1)
+                : clamp((rm.x + rm.w - x) / rm.w, 0, 1);
               return t * 56;
             } else if (rm.downNorth) {
               const t = clamp((y - rm.y) / rm.h, 0, 1);
@@ -1450,7 +1837,7 @@
               const t = clamp((rm.y + rm.h - y) / rm.h, 0, 1);
               if (rm.highTier === 1) return t * 56;
               if (rm.highTier === 2) {
-                const lowH = rm.x < 1080 ? 56 : 0;
+                const lowH = rm.lowH !== undefined ? rm.lowH : (rm.x < 1080 ? 56 : 0);
                 return lowH + t * (118 - lowH);
               }
             }
@@ -1464,8 +1851,11 @@
       if (!u) return 0;
       if (u.isAir) return 3;
       if (u.kind === 'ally_train' || u.kind === 'enemy_train') {
-        if (isBreakthrough() && u.railY === 1115) return 1;
-        if (isBreakthrough() && u.railY === 550) return 2;
+        const mid = getMap().id;
+        if (mid === 'ascension' && u.railY === 1115) return 1;
+        if (mid === 'ascension' && u.railY === 550) return 2;
+        if (mid === 'redcoast' && u.railY === 1020) return 1;
+        if (mid === 'redcoast' && u.railY === 210) return 2;
         return 0;
       }
       return getGroundTier(u.x, u.y);
@@ -1481,10 +1871,16 @@
       for (const o of obstacles) {
         if (o.type !== 'cliff' || getCliffHighTier(o) <= ut) continue;
         if (o.orient === 'v') {
-          if (u.y >= o.y - 8 && u.y <= o.y + o.h + 8 && u.x >= o.x + o.w && u.x <= o.x + o.w + 105) return true;
+          if (u.y >= o.y - 8 && u.y <= o.y + o.h + 8) {
+            if (o.cliffSide === 'east') {
+              if (u.x <= o.x && u.x >= o.x - 105) return true;
+            } else {
+              if (u.x >= o.x + o.w && u.x <= o.x + o.w + 105) return true;
+            }
+          }
         } else {
-          // South-facing cliff dead-zone shadow (e.g. hugging beneath B-West or C-Peak ridge!)
-          if (o.y >= 900 && u.x >= o.x - 8 && u.x <= o.x + o.w + 8 && u.y >= o.y + o.h && u.y <= o.y + o.h + 108) return true;
+          // South-facing cliff dead-zone shadow (hugging beneath elevated ridge!)
+          if (o.y >= 700 && u.x >= o.x - 8 && u.x <= o.x + o.w + 8 && u.y >= o.y + o.h && u.y <= o.y + o.h + 108) return true;
           // North-facing coastal cliff dead-zone shadow (D-Port hugging under C-Peak north face)
           if (o.y < 500 && u.x >= o.x - 8 && u.x <= o.x + o.w + 8 && u.y <= o.y && u.y >= o.y - 96) return true;
         }
@@ -1531,6 +1927,12 @@
     }
     function getActiveSectorMinY() {
       if (!isBreakthrough()) return 0;
+      const map = getMap();
+      if (map.id === 'redcoast') {
+        if (stageNum <= 1) return 1560;
+        if (stageNum === 2) return 860;
+        return 0;
+      }
       if (stageNum <= 1) return 1690;
       if (stageNum === 2) return 1040;
       if (stageNum === 3) return 440;
@@ -1648,14 +2050,44 @@
       return false;
     }
 
-    // 2D Mixed-Elevation Ramp-Aware Navigation (supports 4 sectors, partial plateaus, flat canyons, lateral & coastal ramps!)
+    // 2D Mixed-Elevation Ramp-Aware Navigation (supports Ascension 4-sector & Red Coast twin-ridge + central gorge!)
     function getRampGuidedGoal(unit, goal) {
       const map = getMap();
       if (!map.ramps || map.ramps.length === 0) return goal;
       const uT = getGroundTier(unit.x, unit.y);
       const gT = getGroundTier(goal.x, goal.y);
 
-      // Same Tier 0, check D-Port (<440) vs South (>=1040) across C-Peak, or A-South (>=1690) vs B-East Canyon
+      if (map.id === 'redcoast') {
+        if (uT === gT) return goal;
+        let cand;
+        if (uT === 2 || gT === 2) {
+          cand = map.ramps.filter(r => r.highTier === 2);
+        } else {
+          cand = map.ramps.filter(r => r.highTier === 1);
+        }
+        if (!cand || cand.length === 0) return goal;
+        let bestR = cand[0], bd = Infinity;
+        for (const r of cand) {
+          const cx = r.x + r.w / 2, cy = r.y + r.h / 2;
+          const d = dist(unit.x, unit.y, cx, cy) + dist(cx, cy, goal.x, goal.y) * 0.45;
+          if (d < bd) { bd = d; bestR = r; }
+        }
+        const rx = bestR.x + bestR.w / 2, ry = bestR.y + bestR.h / 2;
+        if (bestR.dir === 'h') {
+          const targetX = goal.x < bestR.cliffX ? (bestR.cliffX - 58) : (bestR.cliffX + 58);
+          if (Math.abs(unit.y - ry) > bestR.h * 0.34) {
+            return { x: unit.x < bestR.cliffX ? bestR.cliffX - 54 : bestR.cliffX + 54, y: ry };
+          }
+          return { x: targetX, y: ry };
+        }
+        const targetY = goal.y < bestR.cliffY ? (bestR.cliffY - 58) : (bestR.cliffY + 58);
+        if (Math.abs(unit.x - rx) > bestR.w * 0.36) {
+          return { x: rx, y: unit.y < bestR.cliffY ? bestR.cliffY - 52 : bestR.cliffY + 52 };
+        }
+        return { x: rx, y: targetY };
+      }
+
+      // Ascension: Same Tier 0, check D-Port (<440) vs South (>=1040) across C-Peak, or A-South (>=1690) vs B-East Canyon
       if (uT === 0 && gT === 0) {
         const uInPort = unit.y < 440;
         const gInPort = goal.y < 440;
@@ -1753,21 +2185,24 @@
     }
 
     function getSupportCost(kind) {
+      if (cheatMode) return 0;
       const def = SUPPORT_DEFS[kind];
-      if (kind === 'turret' && isBreakthrough() && stageNum === 4) {
+      if (kind === 'turret' && isBreakthrough() && getMap().id === 'ascension' && stageNum === 4) {
         return 120 + getSupportCount(kind) * 25;
       }
       return def.baseCost + getSupportCount(kind) * def.scale;
     }
 
     function getSupportCap(kind) {
+      if (cheatMode) return 99;
       const def = SUPPORT_DEFS[kind];
-      if (kind === 'turret' && isBreakthrough() && stageNum === 4) return 4;
+      if (kind === 'turret' && isBreakthrough() && getMap().id === 'ascension' && stageNum === 4) return 4;
       if (kind === 'behemoth' && stageNum >= 3) return 99; // Stage 3+: lift single-Behemoth cap to assault twin-Behemoth summit!
       if ((kind === 'ally' || kind === 'infantry') && stageNum >= 3) return 3;
       return difficultyKey === 'hard' ? def.hardCap : def.cap;
     }
     function getSupportCd(kind) {
+      if (cheatMode) return 0;
       if (kind === 'behemoth' && stageNum >= 3) return 26;
       return SUPPORT_DEFS[kind].cd;
     }
@@ -1902,8 +2337,9 @@
       hangarSub1.value = String(selectedSub1Idx);
       hangarSub2.value = String(selectedSub2Idx);
 
-      mapButtons.forEach((b, i) => {
-        b.className = i === selectedMapIdx
+      mapButtons.forEach((b) => {
+        const idx = parseInt(b.dataset.map, 10);
+        b.className = idx === selectedMapIdx
           ? 'map-opt px-2.5 py-1 rounded border text-xs cursor-pointer transition-colors bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-semibold'
           : 'map-opt px-2.5 py-1 rounded border text-xs cursor-pointer transition-colors bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]';
       });
@@ -2308,6 +2744,135 @@
       addPopup(WORLD_W / 2, 220, '⚓ 终局BOSS：敌方导弹驱逐舰现身北海! 按 [5] 建造岸防工事击沉它!', '#38bdf8');
     }
 
+    // CUSTOM FINAL BOSS: Red Coast-0 Electromagnetic Railgun Titan (红岸零号 · 电磁磁轨泰坦!)
+    function spawnRedCoastBoss(x = 820, y = 305) {
+      const diff = getDiff();
+      const hpVal = Math.round(5800 * diff.enemyHp);
+      const arVal = Math.round(2200 * diff.enemyHp);
+      audio.horn();
+      shake = Math.max(shake, 0.8);
+      enemies.push({
+        id: Math.random().toString(36).slice(2),
+        archKey: 'redcoast_boss',
+        arch: {
+          kind: 'redcoast_boss', name: '红岸零号 · 电磁磁轨泰坦',
+          hp: hpVal, armor: arVal, speed: 46, turnSpeed: 1.0,
+          hullW: 116, hullH: 86, frontRed: 0.62, sideRed: 0.34, rearMult: 2.25,
+          damage: 185, pen: 0.68, reload: 1.15, shellSpeed: 620, range: 660,
+          pts: 800, color: '#1e1b2e', dark: '#0b0914', accent: '#f43f5e',
+          hasMissile: false, isAir: false,
+        },
+        kind: 'redcoast_boss', side: 'enemy', isAir: false, isFinalBoss: true,
+        x, y, hullAngle: Math.PI / 2, turretAngle: Math.PI / 2,
+        hp: hpVal, maxHp: hpVal, armor: arVal, maxArmor: arVal,
+        dmgScale: diff.enemyDmg, radius: 48,
+        bossPhase: 1,
+        reloadTimer: 1.2,
+        railCd: 4.2, railCharge: 0, railChargeMax: 1.35, railAngle: Math.PI / 2, railAimX: x, railAimY: y + 320,
+        empCd: 8.5, empCharge: 0, empChargeMax: 1.85, empRadius: 225,
+        droneCd: 11.5, mortarCd: 5.5,
+        recoil: 0, lockProgress: 0, aiStrafeDir: 1, aiTimer: 2.8,
+        mods: makeMods(), treadPhase: 0, isPlayer: false,
+      });
+      addPopup(x, y + 66, '☠ 最终大Boss：红岸零号 · 电磁磁轨泰坦苏醒！摧毁高墙触发【堡垒突入】破盾！', '#f43f5e');
+    }
+
+    function destroyFortressWall(o, fromPlayer = true) {
+      const idx = obstacles.indexOf(o);
+      if (idx === -1) return;
+      const bx = o.x + o.w / 2, by = o.y + o.h / 2;
+      obstacles.splice(idx, 1);
+      rubbleDecals.push({ x: o.x, y: o.y, w: o.w, h: o.h, isGate: !!o.isGate, breachGroup: o.breachGroup || '' });
+      audio.hugeBoom();
+      shake = Math.max(shake, 0.78);
+      spawnExplosion(bx, by, 98);
+      spawnExplosion(o.x + o.w * 0.22, by, 68);
+      spawnExplosion(o.x + o.w * 0.78, by, 68);
+      if (fromPlayer) {
+        addPoints(140, bx, by - 36, `🧱 炸毁 ${o.wallTag || '要塞高墙'}! +{n}分`);
+      } else {
+        addPopup(bx, by - 36, `🧱 ${o.wallTag || '要塞高墙'} 已被轰塌！`, '#fbbf24');
+      }
+      if (o.breachGroup) {
+        triggerFortressBreach(o.breachGroup, bx, by, o.wallTag || '要塞高墙');
+      }
+    }
+
+    function triggerFortressBreach(group, bx, by, wallName) {
+      const key = group === 'gorge' ? 'gorgeBreached' : 'citadelBreached';
+      const firstTime = !breachState[key];
+      breachState[key] = true;
+      breachState.assaultTimer = Math.max(breachState.assaultTimer, 14.0);
+      breachState.breachX = bx;
+      breachState.breachY = by;
+      breachState.label = group === 'gorge' ? '冰峡通道破壁突入' : '红岸要塞全面突入';
+
+      // Concussion shockwave stuns & damages inner enemy defenders behind the wall!
+      for (const e of [...enemies]) {
+        if (e.hp > 0 && !e.isAir && e.y <= by + 35 && dist(e.x, e.y, bx, by) <= 380) {
+          if (e.mods) { e.mods.track = Math.max(e.mods.track, 6); e.mods.turret = Math.max(e.mods.turret, 6); }
+          e.reloadTimer = Math.max(e.reloadTimer, 2.2);
+          applyDamage(e, {
+            x: bx, y: by, vx: 0, vy: -1, damage: 160, pen: 0.65, armorMult: 1.6,
+            isStrategic: true, side: 'friendly', fromPlayer: true,
+          }, true);
+        }
+      }
+
+      if (firstTime) {
+        audio.horn();
+        addPoints(160, bx, by - 64, `⚡ 【堡垒突入】触发！全军冲锋增益14秒! +{n}分`);
+        changeTickets(3, bx, by - 88, '堡垒突入成功 · 兵力 +3票');
+        // Auto-deploy 2 Vanguard Breach Infantry squads storming through the shattered wall!
+        for (const ox of [-44, 44]) {
+          if (allies.length < 26) {
+            allies.push({
+              id: Math.random().toString(36).slice(2),
+              kind: 'ally_infantry', side: 'friendly', name: '堡垒突击步兵班',
+              x: clamp(bx + ox, 60, WORLD_W - 60), y: clamp(by + 28, 60, WORLD_H - 60),
+              hullAngle: -Math.PI / 2, turretAngle: -Math.PI / 2,
+              hp: 260, maxHp: 260, armor: 0, maxArmor: 0,
+              speed: 108, turnSpeed: 5.0, hullW: 26, hullH: 26,
+              frontRed: 0, sideRed: 0, rearMult: 1.0, radius: 14,
+              reloadTimer: 0.6, recoil: 0, damage: 96, pen: 0.60, shellSpeed: 380, range: 440,
+              color: '#10b981', dark: '#065f46', accent: '#6ee7b7',
+              isAir: false, isPlayer: false,
+            });
+          }
+        }
+        if (group === 'citadel') {
+          addPopup(WORLD_W / 2, 340, '🔓 要塞封锁护盾崩溃！红岸零号减伤解除 · 全力围攻核心！', '#38bdf8');
+        }
+        updateHUD();
+      }
+    }
+
+    function damageDestructibleObstacle(oi, dmg, side = 'friendly', fromPlayer = false) {
+      const o = obstacles[oi];
+      if (!o || !o.dest) return false;
+      o.hp -= dmg;
+      if (o.hp > 0) return false;
+      if (o.type === 'highwall') {
+        destroyFortressWall(o, fromPlayer);
+      } else {
+        const bx = o.x + o.w / 2, by = o.y + o.h / 2;
+        obstacles.splice(oi, 1);
+        if (o.type === 'barrel') {
+          audio.hugeBoom();
+          shake = Math.max(shake, 0.42);
+          spawnExplosion(bx, by, 92);
+          addPopup(bx, by - 28, '💥 油罐殉爆!', '#fb7185');
+          triggerSplash({
+            x: bx, y: by, vx: 1, vy: 0, damage: 265, pen: 0.65, armorMult: 1.8,
+            splash: 126, side, fromPlayer, originTier: getGroundTier(bx, by),
+          });
+        } else {
+          spawnExplosion(bx, by, 36);
+        }
+      }
+      return true;
+    }
+
     function spawnAllyHeli(x, y) {
       allies.push({
         id: Math.random().toString(36).slice(2),
@@ -2371,7 +2936,7 @@
 
     function deploySupport(kind) {
       if (state !== 'playing' || !player) return;
-      if (supportCds[kind] > 0) {
+      if (!cheatMode && supportCds[kind] > 0) {
         addPopup(player.x, player.y - 34, `冷却中 (${supportCds[kind].toFixed(1)}s)`, '#94a3b8');
         return;
       }
@@ -2383,6 +2948,17 @@
       const cap = getSupportCap(kind);
       if (getSupportCount(kind) >= cap) {
         addPopup(player.x, player.y - 34, `该单位已达上限 (${cap})`, '#fde047');
+        return;
+      }
+      // Anti-crash protection for Cheat Mode spam (max 10 triggers / 5s + safe entity caps!)
+      if (!consumeCheatAction()) return;
+      const isStrikeKind = (kind === 'cruise' || kind === 'artillery');
+      if (isStrikeKind && strikes.length >= 12) {
+        addPopup(player.x, player.y - 34, '⚡ 场上战略打击已达安全上限 (12)，稍候呼叫', '#fbbf24');
+        return;
+      }
+      if (!isStrikeKind && allies.length >= 26) {
+        addPopup(player.x, player.y - 34, '⚡ 友军单位已达性能安全上限 (26)', '#fbbf24');
         return;
       }
 
@@ -2398,7 +2974,7 @@
       if (kind === 'turret') {
         audio.deploy();
         const map = getMap();
-        const inCoastal = isBreakthrough() && (stageNum === 4 || sy < 440);
+        const inCoastal = isBreakthrough() && map.id === 'ascension' && (stageNum === 4 || sy < 440);
         let fx = sx, fy = sy;
         if (inCoastal && map.coastalPads) {
           const freePad = map.coastalPads
@@ -2421,13 +2997,13 @@
       } else if (kind === 'cruise') {
         const pt = pickStrategicTargetPoint();
         audio.siren();
-        supportCds.artillery = Math.max(supportCds.artillery, 8);
+        if (!cheatMode) supportCds.artillery = Math.max(supportCds.artillery, 8);
         strikes.push({ type: 'cruise', side: 'friendly', x: pt.x, y: pt.y, timer: 1.35, maxTimer: 1.35, r: 155 });
         addPopup(pt.x, pt.y - 30, '⚡ 战略巡航导弹锁定打击!', '#fb7185');
       } else if (kind === 'artillery') {
         const pt = pickStrategicTargetPoint();
         audio.siren();
-        supportCds.cruise = Math.max(supportCds.cruise, 8);
+        if (!cheatMode) supportCds.cruise = Math.max(supportCds.cruise, 8);
         strikes.push({ type: 'artillery', side: 'friendly', x: pt.x, y: pt.y, r: 195, shellsLeft: 10, nextShell: 0.75, life: 4.5 });
         addPopup(pt.x, pt.y - 34, '☄ 155mm 炮兵齐射覆盖打击!', '#fbbf24');
       } else if (kind === 'behemoth') {
@@ -2510,6 +3086,8 @@
 
       if (fullReset) {
         obstacles = map.obstacles.map(o => ({ ...o, maxHp: o.hp || 999 }));
+        rubbleDecals = [];
+        breachState = { gorgeBreached: false, citadelBreached: false, assaultTimer: 0, breachX: WORLD_W / 2, breachY: 560, label: '' };
         capturePoints = [];
         strongholds = [];
         repairDepots = (map.depots || []).map(d => ({
@@ -2541,7 +3119,7 @@
                 x: sec.destroy.x, y: sec.destroy.y, sector: idx, active: idx === 0,
                 hp: shHp, maxHp: shHp, armor: shAr, maxArmor: shAr,
                 radius: sec.destroy.isSpire ? 44 : 34,
-                armed: sec.destroy.armed, isSpire: !!sec.destroy.isSpire,
+                armed: sec.destroy.armed, isSpire: !!sec.destroy.isSpire, isRedCoastDish: !!sec.destroy.isRedCoastDish,
                 blastRadius: sec.destroy.blastRadius,
                 turretAngle: Math.PI / 2, reloadTimer: 1.5,
                 side: 'enemy', kind: 'stronghold', isAir: false,
@@ -2630,9 +3208,18 @@
       ammoSpawnTimer = 1.5;
       enemyArtTimer = (stageNum >= 2 || difficultyKey === 'hard') ? diff.enemyArtCd * 0.65 : diff.enemyArtCd;
 
-      // Escalating Enemy Super-Units: Armored Trains, Twin Behemoths & Sector 4 Offshore Guided-Missile Destroyer!
+      // Escalating Enemy Super-Units: Armored Trains, Twin Behemoths & Ascension Sector 4 Offshore Destroyer!
       if (isBreakthrough()) {
-        if (stageNum === 2) {
+        if (map.id === 'redcoast') {
+          if (stageNum === 2) {
+            spawnEnemyTrain(1020);
+            spawnEnemyBehemoth(300, 1080);
+          } else if (stageNum === 3) {
+            spawnRedCoastBoss(820, 305);
+            spawnEnemyBehemoth(1235, 455);
+            if (difficultyKey !== 'easy') spawnEnemyTrain(145);
+          }
+        } else if (stageNum === 2) {
           spawnEnemyTrain(1115);
           spawnEnemyBehemoth(520, 1175);
         } else if (stageNum === 3) {
@@ -2680,7 +3267,7 @@
       // Immediately snap 3D camera onto the player so there is zero camera lag or drift!
       if (player) {
         const ph = getWorldHeight(player.x, player.y);
-        if (isBreakthrough() && player.y < 440) {
+        if (isBreakthrough() && map.id === 'ascension' && player.y < 440) {
           cam3dPos.x = player.x; cam3dPos.y = 325 * cam3dZoom; cam3dPos.z = 515;
           cam3dTarget.x = player.x; cam3dTarget.y = 12; cam3dTarget.z = 195;
         } else {
@@ -2782,31 +3369,48 @@
 
     // ==================== PLAYER SKILLS ====================
     function triggerRepair() {
-      if (state !== 'playing' || !player || player.hp <= 0 || player.repairCd > 0) return;
+      if (state !== 'playing' || !player || player.hp <= 0 || (!cheatMode && player.repairCd > 0)) return;
+      if (!consumeCheatAction()) return;
       player.repairTimer = 4.0;
-      player.repairCd = cheatMode ? 1.0 : player.repairCdMax;
+      player.repairCd = cheatMode ? 0 : player.repairCdMax;
       const fixed = repairAllMods(player);
       audio.repair();
       addPopup(player.x, player.y - 34, fixed ? '战地维修启动 · 受损部位已修复!' : '战地维修启动!', '#4ade80');
     }
 
     function triggerSmoke() {
-      if (state !== 'playing' || !player || player.hp <= 0 || player.smokeCd > 0) return;
-      player.smokeCd = cheatMode ? 1.0 : player.smokeCdMax;
+      if (state !== 'playing' || !player || player.hp <= 0 || (!cheatMode && player.smokeCd > 0)) return;
+      if (!consumeCheatAction()) return;
+      player.smokeCd = cheatMode ? 0 : player.smokeCdMax;
       audio.smoke();
       const baseAng = player.turretAngle;
-      [-0.55, 0, 0.55].forEach(offset => {
+      [-0.52, 0, 0.52].forEach((offset, idx) => {
         const ang = baseAng + offset;
-        const sx = clamp(player.x + Math.cos(ang) * 72, 48, WORLD_W - 48);
-        const sy = clamp(player.y + Math.sin(ang) * 72, 48, WORLD_H - 48);
-        smokes.push({ x: sx, y: sy, r: 18, maxR: 84, life: 8.0, maxLife: 8.0 });
+        const distOut = 66 + idx * 8;
+        const sx = clamp(player.x + Math.cos(ang) * distOut, 48, WORLD_W - 48);
+        const sy = clamp(player.y + Math.sin(ang) * distOut, 48, WORLD_H - 48);
+        if (smokes.length >= 20) smokes.shift();
+        const puffs = Array.from({ length: 8 }, (_, k) => ({
+          ang: (k / 8) * Math.PI * 2 + (Math.random() - 0.5) * 0.55,
+          distF: k === 0 ? 0.08 : (0.28 + Math.random() * 0.58),
+          altF: k === 0 ? 0.52 : (0.16 + Math.random() * 0.72),
+          radF: k === 0 ? 0.56 : (0.34 + Math.random() * 0.30),
+          spin: (Math.random() - 0.5) * 0.85,
+          tone: 0.78 + Math.random() * 0.20,
+        }));
+        smokes.push({
+          x: sx, y: sy, r: 16, maxR: 86, life: 8.5, maxLife: 8.5,
+          seed: Math.random() * 10, windX: (Math.random() - 0.5) * 8 - 4, windY: (Math.random() - 0.5) * 6,
+          puffs,
+        });
+        spawnSparks(sx, sy, '#fb923c', 6, 95);
       });
       for (const e of enemies) e.lockProgress = 0;
-      addPopup(player.x, player.y - 34, '烟雾弹部署 · 解除敌锁定', '#e2e8f0');
+      addPopup(player.x, player.y - 34, '烟雾弹发射 · 立体烟幕展开并解除敌锁', '#e2e8f0');
     }
 
     function triggerMissile() {
-      if (state !== 'playing' || !player || player.hp <= 0 || player.missileCd > 0) return;
+      if (state !== 'playing' || !player || player.hp <= 0 || (!cheatMode && player.missileCd > 0)) return;
       if (isOutOfCombatZone(player)) {
         if (elevWarnCooldown <= 0) {
           elevWarnCooldown = 0.85;
@@ -2822,7 +3426,9 @@
         addPopup(player.x, player.y - 30, '低打高受阻 · 请沿坡道登高', '#fbbf24');
         return;
       }
-      player.missileCd = cheatMode ? 0.25 : player.missileCdMax;
+      if (!consumeCheatAction()) return;
+      if (projectiles.length >= 220) return;
+      player.missileCd = cheatMode ? 0 : player.missileCdMax;
       audio.missile();
       const ang = player.turretAngle;
       projectiles.push({
@@ -2839,12 +3445,13 @@
     }
 
     function triggerAPS() {
-      if (state !== 'playing' || !player || player.hp <= 0 || player.apsCd > 0) return;
+      if (state !== 'playing' || !player || player.hp <= 0 || (!cheatMode && player.apsCd > 0)) return;
+      if (!consumeCheatAction()) return;
       player.apsTimer = cheatMode ? 12.0 : 5.0;
       player.apsCharges = cheatMode ? 99 : player.veh.apsCharges;
-      player.apsCd = cheatMode ? 1.0 : player.apsCdMax;
+      player.apsCd = cheatMode ? 0 : player.apsCdMax;
       audio.apsZap();
-      addPopup(player.x, player.y - 34, cheatMode ? '主动防御 APS 启动 (∞发)' : `主动防御 APS 启动 (${player.apsCharges}发)`, '#38bdf8');
+      addPopup(player.x, player.y - 34, cheatMode ? '主动防御 APS 启动 (∞发/0s冷却)' : `主动防御 APS 启动 (${player.apsCharges}发)`, '#38bdf8');
     }
 
     // ==================== DAMAGE & DIRECTIONAL ARMOR ENGINE ====================
@@ -2867,7 +3474,7 @@
       const sideRed = Math.min(0.62, (cfg.sideRed || 0) + bonusRed);
       const rearMult = cfg.rearMult || 1.0;
 
-      const isArmorUnit = (target.kind === 'tank' || target.kind === 'ally_tank' || target.kind === 'behemoth' || target.kind === 'enemy_behemoth' || target.kind === 'ally_train' || target.kind === 'enemy_train' || target.isPlayer);
+      const isArmorUnit = (target.kind === 'tank' || target.kind === 'ally_tank' || target.kind === 'behemoth' || target.kind === 'enemy_behemoth' || target.kind === 'ally_train' || target.kind === 'enemy_train' || target.kind === 'redcoast_boss' || target.isPlayer);
       let zone = 'HIT';
       let mult = 1.0;
       let ricochet = false;
@@ -2913,6 +3520,21 @@
             addPopup(target.x, target.y + 42, '⚓ 驱逐舰重甲减伤! 按 [5] 建造岸防反舰工事重创它!', '#38bdf8');
           }
         }
+      }
+
+      if (target.kind === 'redcoast_boss') {
+        if (!breachState.citadelBreached && getMap().id === 'redcoast') {
+          mult *= 0.45;
+          if (proj.fromPlayer && navalWarnCd <= 0) {
+            navalWarnCd = 3.0;
+            addPopup(target.x, target.y + 52, '🔒 要塞高墙封锁护盾 (-55%伤)！先轰毁高墙触发【堡垒突入】破盾！', '#fbbf24');
+          }
+        } else if (target.bossPhase === 3) {
+          mult *= (zone === 'REAR' ? 1.15 : 1.30);
+        }
+      }
+      if (proj.side === 'friendly' && breachState.assaultTimer > 0) {
+        mult *= 1.20;
       }
 
       const isHighGroundShot = isBreakthrough() && !isSplash && !target.isAir
@@ -3016,21 +3638,29 @@
           return;
         }
 
-        const isBossKill = target.kind === 'behemoth' || target.kind === 'enemy_behemoth' || target.kind === 'ally_train' || target.kind === 'enemy_train' || target.kind === 'enemy_destroyer';
+        const isBossKill = target.kind === 'behemoth' || target.kind === 'enemy_behemoth' || target.kind === 'ally_train' || target.kind === 'enemy_train' || target.kind === 'enemy_destroyer' || target.kind === 'redcoast_boss';
         spawnExplosion(target.x, target.y, isBossKill ? 105 : (target.isPlayer ? 58 : (target.kind === 'infantry' ? 24 : 44)));
         audio.explode();
-        if (target.isPlayer || proj.fromPlayer || isBossKill) shake = Math.max(shake, target.kind === 'enemy_destroyer' ? 1.0 : (target.isPlayer ? 0.42 : 0.28));
+        if (target.isPlayer || proj.fromPlayer || isBossKill) shake = Math.max(shake, (target.kind === 'enemy_destroyer' || target.kind === 'redcoast_boss') ? 1.0 : (target.isPlayer ? 0.42 : 0.28));
 
         if (target.isPlayer) {
           handlePlayerDestroyed();
         } else if (target.side === 'enemy') {
           const pts = target.arch.pts || 70;
-          const killLabel = target.kind === 'enemy_destroyer'
+          const killLabel = target.kind === 'redcoast_boss'
+            ? '💥 击毁最终Boss · 红岸零号磁轨泰坦! +{n}分'
+            : (target.kind === 'enemy_destroyer'
             ? '⚓ 击沉敌方导弹驱逐舰! +{n}分'
             : (target.kind === 'enemy_train' ? '🚂 摧毁敌方装甲列车! +{n}分'
-            : (target.kind === 'enemy_behemoth' ? '击毁敌方战争巨兽! +{n}分' : '+{n} 积分'));
+            : (target.kind === 'enemy_behemoth' ? '击毁敌方战争巨兽! +{n}分' : '+{n} 积分')));
           addPoints(pts, target.x, target.y - 44, killLabel);
-          if (target.kind === 'enemy_destroyer') {
+          if (target.kind === 'redcoast_boss') {
+            audio.hugeBoom();
+            for (const [ox, oy] of [[-70, -45], [70, -45], [-65, 45], [65, 45], [0, 0]]) {
+              spawnExplosion(target.x + ox, target.y + oy, 118);
+            }
+            changeTickets(6, target.x, target.y - 78, '斩杀最终Boss · 兵力 +6票');
+          } else if (target.kind === 'enemy_destroyer') {
             audio.hugeBoom();
             spawnExplosion(target.x - 80, target.y, 110);
             spawnExplosion(target.x + 80, target.y, 110);
@@ -3112,8 +3742,8 @@
 
       for (const o of obstacles) {
         if (circleRectHit(nx, ny, r, o)) {
-          // Behemoths & Player Apocalypse Tank crush destructible brick walls on contact!
-          if ((unit.kind === 'behemoth' || unit.kind === 'enemy_behemoth' || (unit.isPlayer && unit.veh && unit.veh.isPlayerBehemoth)) && o.dest) {
+          // Behemoths & Player Apocalypse Tank crush destructible brick walls on contact (NOT fortified highwalls!)
+          if ((unit.kind === 'behemoth' || unit.kind === 'enemy_behemoth' || (unit.isPlayer && unit.veh && unit.veh.isPlayerBehemoth)) && o.dest && o.type === 'brick') {
             o.hp = 0;
             spawnExplosion(o.x + o.w / 2, o.y + o.h / 2, 34);
             obstacles.splice(obstacles.indexOf(o), 1);
@@ -3258,6 +3888,7 @@
       if (warnCooldown > 0) warnCooldown = Math.max(0, warnCooldown - dt);
       if (elevWarnCooldown > 0) elevWarnCooldown = Math.max(0, elevWarnCooldown - dt);
       if (navalWarnCd > 0) navalWarnCd = Math.max(0, navalWarnCd - dt);
+      if (breachState.assaultTimer > 0) breachState.assaultTimer = Math.max(0, breachState.assaultTimer - dt);
       if (clickMarker) { clickMarker.life -= dt; if (clickMarker.life <= 0) clickMarker = null; }
 
       if (state !== 'playing') {
@@ -3364,10 +3995,22 @@
       updateEnemies(dt, diff);
       updateProjectiles(dt);
 
-      // 7. Smokes
+      // 7. Volumetric Billowing Smoke Clouds (gentle wind drift + rising wisps while canister burns)
       for (let i = smokes.length - 1; i >= 0; i--) {
         const s = smokes[i];
-        s.life -= dt; s.r = Math.min(s.maxR, s.r + dt * 155);
+        s.life -= dt;
+        s.r = Math.min(s.maxR, s.r + dt * 135);
+        s.x = clamp(s.x + (s.windX || 0) * dt, 30, WORLD_W - 30);
+        s.y = clamp(s.y + (s.windY || 0) * dt, 30, WORLD_H - 30);
+        if (s.life > 2.5 && Math.random() < 0.22 && particles.length < 300) {
+          particles.push({
+            x: s.x + (Math.random() - 0.5) * s.r * 0.9,
+            y: s.y + (Math.random() - 0.5) * s.r * 0.9,
+            vx: (s.windX || -4) * 1.6 + (Math.random() - 0.5) * 18,
+            vy: -16 - Math.random() * 14,
+            life: 0.75, maxLife: 0.75, color: '#cbd5e1', size: 6 + Math.random() * 5,
+          });
+        }
         if (s.life <= 0) smokes.splice(i, 1);
       }
 
@@ -3401,7 +4044,8 @@
       }
       const cap = capturePoints.find(c => c.sector === secIdx);
       const sh = strongholds.find(s => s.sector === secIdx);
-      return (!cap || cap.owner === 'friendly') && (!sh || sh.hp <= 0);
+      const bossAlive = sec && sec.isRedCoastFinale && enemies.some(e => e.kind === 'redcoast_boss' && e.hp > 0);
+      return (!cap || cap.owner === 'friendly') && (!sh || sh.hp <= 0) && !bossAlive;
     }
 
     function updateCapturePoints(dt) {
@@ -3530,12 +4174,11 @@
             shake = Math.max(shake, 0.72);
             spawnExplosion(st.x, st.y, 110);
             addPopup(st.x, st.y - 40, '战略巡航导弹命中!', '#fb7185');
-            // Massive blast against enemies, strongholds & destructible walls!
+            // Massive blast against enemies, strongholds & destructible walls (incl. Fortress High Walls)!
             for (let oi = obstacles.length - 1; oi >= 0; oi--) {
               const o = obstacles[oi];
-              if (o.dest && dist(o.x + o.w / 2, o.y + o.h / 2, st.x, st.y) <= st.r) {
-                spawnExplosion(o.x + o.w / 2, o.y + o.h / 2, 34);
-                obstacles.splice(oi, 1);
+              if (o.dest && circleRectHit(st.x, st.y, st.r, o)) {
+                damageDestructibleObstacle(oi, o.type === 'highwall' ? 1250 : 9999, 'friendly', true);
               }
             }
             const targets = [...enemies, ...strongholds.filter(s => s.active && s.hp > 0)];
@@ -3565,6 +4208,12 @@
             audio.explode();
             shake = Math.max(shake, 0.25);
             spawnExplosion(hx, hy, 58);
+            for (let oi = obstacles.length - 1; oi >= 0; oi--) {
+              const o = obstacles[oi];
+              if (o.dest && circleRectHit(hx, hy, 82, o)) {
+                damageDestructibleObstacle(oi, o.type === 'highwall' ? 320 : 240, 'friendly', true);
+              }
+            }
             const targets = [...enemies, ...strongholds.filter(s => s.active && s.hp > 0)];
             for (const t of targets) {
               if (t.isAir) continue;
@@ -3756,7 +4405,8 @@
       const right = keys['KeyD'] || keys['ArrowRight'] || touchKeys.right;
 
       let moveDist = 0;
-      const pMoveSpd = player.veh.speed * getMoveModMult(player);
+      const breachSpdMult = breachState.assaultTimer > 0 ? 1.22 : 1.0;
+      const pMoveSpd = player.veh.speed * getMoveModMult(player) * breachSpdMult;
       const pTurnSpd = player.veh.turnSpeed * getTurnModMult(player);
       if (driveMode === 'hull' && !touchKeys.up && !touchKeys.down && !touchKeys.left && !touchKeys.right) {
         if (left) player.hullAngle -= pTurnSpd * dt;
@@ -4116,16 +4766,21 @@
           a.hullAngle = turnToward(a.hullAngle, angG, a.turnSpeed * dt);
           const behStop = (navGoal === rawGoal && rawGoal === activeSh && canShootByElevation(a, activeSh)) ? 240 : 48;
           if (dG > behStop) {
-            resolveGroundMove(a, a.x + Math.cos(a.hullAngle) * a.speed * dt, a.y + Math.sin(a.hullAngle) * a.speed * dt);
+            resolveGroundMove(a, a.x + Math.cos(a.hullAngle) * a.speed * (breachState.assaultTimer > 0 ? 1.22 : 1) * dt, a.y + Math.sin(a.hullAngle) * a.speed * (breachState.assaultTimer > 0 ? 1.22 : 1) * dt);
           }
 
-          // Main Twin 203mm Siege Turret (high/same-tier only)
-          if (shootTarget && dist(a.x, a.y, shootTarget.x, shootTarget.y) <= a.range) {
-            const blocked = !shootTarget.isAir && segmentBlockedByObstacles(a.x, a.y, shootTarget.x, shootTarget.y, aElev);
-            const angT = Math.atan2(shootTarget.y - a.y, shootTarget.x - a.x);
+          // Main Twin 203mm Siege Turret (also bombards blocking Fortress High Walls!)
+          let behTarget = shootTarget;
+          if (!behTarget || (!behTarget.isAir && segmentBlockedByObstacles(a.x, a.y, behTarget.x, behTarget.y, aElev))) {
+            const hw = obstacles.find(o => o.type === 'highwall' && Math.abs(getGroundTier(o.x + o.w / 2, o.y + o.h / 2) - aElev) === 0 && dist(a.x, a.y, o.x + o.w / 2, o.y + o.h / 2) <= a.range);
+            if (hw) behTarget = { x: hw.x + hw.w / 2, y: hw.y + hw.h / 2, isWall: true };
+          }
+          if (behTarget && dist(a.x, a.y, behTarget.x, behTarget.y) <= a.range) {
+            const blocked = !behTarget.isAir && !behTarget.isWall && segmentBlockedByObstacles(a.x, a.y, behTarget.x, behTarget.y, aElev);
+            const angT = Math.atan2(behTarget.y - a.y, behTarget.x - a.x);
             a.turretAngle = turnToward(a.turretAngle, angT, 2.4 * dt);
             if (!blocked && a.reloadTimer <= 0 && Math.abs(normAngle(angT - a.turretAngle)) < 0.2) {
-              a.reloadTimer = 2.6; a.recoil = 7;
+              a.reloadTimer = breachState.assaultTimer > 0 ? 2.15 : 2.6; a.recoil = 7;
               audio.shoot('howitzer');
               [-6, 6].forEach(lat => {
                 const px = a.x + Math.cos(a.turretAngle) * 34 - Math.sin(a.turretAngle) * lat;
@@ -4134,7 +4789,7 @@
                   x: px, y: py, vx: Math.cos(a.turretAngle) * a.shellSpeed, vy: Math.sin(a.turretAngle) * a.shellSpeed,
                   angle: a.turretAngle, speed: a.shellSpeed, damage: a.damage, pen: a.pen,
                   armorMult: 1.6, splash: 62, isMissile: false, side: 'friendly', fromPlayer: false,
-                  originTier: aElev, antiAir: !!shootTarget.isAir,
+                  originTier: aElev, antiAir: !!behTarget.isAir,
                   life: 2.0, color: '#facc15', isSpecial: true,
                 });
               });
@@ -4178,17 +4833,24 @@
           const stopDist = canHoldRange ? (a.kind === 'ally_infantry' ? 230 : 210) : 36;
           a.hullAngle = turnToward(a.hullAngle, ang, a.turnSpeed * dt);
           if (d > stopDist) {
-            resolveGroundMove(a, a.x + Math.cos(a.hullAngle) * a.speed * dt, a.y + Math.sin(a.hullAngle) * a.speed * dt);
+            const spMult = breachState.assaultTimer > 0 ? 1.22 : 1.0;
+            resolveGroundMove(a, a.x + Math.cos(a.hullAngle) * a.speed * spMult * dt, a.y + Math.sin(a.hullAngle) * a.speed * spMult * dt);
           }
         }
 
-        if (shootTarget) {
-          const dT = dist(a.x, a.y, shootTarget.x, shootTarget.y);
-          const angT = Math.atan2(shootTarget.y - a.y, shootTarget.x - a.x);
+        let fireAllyTarget = shootTarget;
+        if (!fireAllyTarget || (!fireAllyTarget.isAir && segmentBlockedByObstacles(a.x, a.y, fireAllyTarget.x, fireAllyTarget.y, aElev))) {
+          const hw = obstacles.find(o => o.type === 'highwall' && getGroundTier(o.x + o.w / 2, o.y + o.h / 2) === aElev && dist(a.x, a.y, o.x + o.w / 2, o.y + o.h / 2) <= a.range);
+          if (hw) fireAllyTarget = { x: hw.x + hw.w / 2, y: hw.y + hw.h / 2, isWall: true };
+        }
+        if (fireAllyTarget) {
+          const dT = dist(a.x, a.y, fireAllyTarget.x, fireAllyTarget.y);
+          const angT = Math.atan2(fireAllyTarget.y - a.y, fireAllyTarget.x - a.x);
           a.turretAngle = turnToward(a.turretAngle, angT, 4.2 * dt);
-          const blocked = !shootTarget.isAir && segmentBlockedByObstacles(a.x, a.y, shootTarget.x, shootTarget.y, aElev);
+          const blocked = !fireAllyTarget.isAir && !fireAllyTarget.isWall && segmentBlockedByObstacles(a.x, a.y, fireAllyTarget.x, fireAllyTarget.y, aElev);
           if (!blocked && dT <= a.range && a.reloadTimer <= 0 && Math.abs(normAngle(angT - a.turretAngle)) < 0.22) {
-            a.reloadTimer = a.kind === 'ally_infantry' ? 2.55 : 2.05;
+            const baseRld = a.kind === 'ally_infantry' ? 2.55 : 2.05;
+            a.reloadTimer = breachState.assaultTimer > 0 ? baseRld * 0.82 : baseRld;
             a.recoil = 4;
             projectiles.push({
               x: a.x + Math.cos(a.turretAngle) * 20, y: a.y + Math.sin(a.turretAngle) * 20,
@@ -4197,7 +4859,7 @@
               armorMult: 1.15, splash: a.kind === 'ally_infantry' ? 24 : 0,
               isMissile: false, isRocket: a.kind === 'ally_infantry',
               side: 'friendly', fromPlayer: false,
-              originTier: aElev, antiAir: !!shootTarget.isAir,
+              originTier: aElev, antiAir: !!fireAllyTarget.isAir,
               life: 1.8, color: '#4ade80',
             });
           }
@@ -4419,6 +5081,183 @@
           continue;
         }
 
+        // CUSTOM FINAL BOSS AI: Red Coast-0 Electromagnetic Railgun Titan (3 Dynamic Phases!)
+        if (e.kind === 'redcoast_boss') {
+          const hpFrac = e.hp / Math.max(1, e.maxHp);
+          // Phase Transitions!
+          if (e.bossPhase === 1 && hpFrac <= 0.65) {
+            e.bossPhase = 2;
+            e.armor = Math.min(e.maxArmor, e.armor + Math.round(e.maxArmor * 0.35));
+            audio.horn();
+            shake = Math.max(shake, 0.7);
+            spawnExplosion(e.x, e.y, 95);
+            addPopup(e.x, e.y - 68, '⚡ 红岸零号进入二阶段：EMP冲击波 + 无人机蜂群出击！', '#a855f7');
+            for (let k = 0; k < 3; k++) {
+              if (enemies.length < 18) {
+                const aD = -Math.PI * 0.25 + k * 0.65;
+                const dArch = ENEMY_ARCHETYPES.drone;
+                enemies.push({
+                  id: Math.random().toString(36).slice(2), archKey: 'drone', arch: dArch, kind: 'air', side: 'enemy', isAir: true,
+                  x: clamp(e.x + Math.cos(aD) * 56, 40, WORLD_W - 40), y: clamp(e.y + Math.sin(aD) * 56, 40, WORLD_H - 40),
+                  hullAngle: Math.PI / 2, turretAngle: Math.PI / 2,
+                  hp: Math.round(dArch.hp * diff.enemyHp), maxHp: Math.round(dArch.hp * diff.enemyHp),
+                  armor: 0, maxArmor: 0, dmgScale: diff.enemyDmg, radius: 13,
+                  reloadTimer: 99, airMissileTimer: 99, recoil: 0, lockProgress: 0,
+                  aiStrafeDir: 1, aiTimer: 2, mods: makeMods(), treadPhase: 0, isPlayer: false,
+                });
+              }
+            }
+          } else if (e.bossPhase < 3 && hpFrac <= 0.30) {
+            e.bossPhase = 3;
+            audio.hugeBoom();
+            shake = Math.max(shake, 0.85);
+            spawnExplosion(e.x, e.y, 115);
+            addPopup(e.x, e.y - 72, '🔥 红岸零号三阶段：散热核心熔毁暴走！三联磁轨+迫击炮齐射 · 背面 2.5× 暴击！', '#fb923c');
+          }
+
+          // Boss movement inside the Red Coast Summit Citadel courtyard
+          const patrolTarget = shootTarget && dist(e.x, e.y, shootTarget.x, shootTarget.y) < 520
+            ? shootTarget
+            : { x: 820 + Math.sin(elapsed * 0.45) * 260, y: 315 + Math.cos(elapsed * 0.38) * 75 };
+          const dP = dist(e.x, e.y, patrolTarget.x, patrolTarget.y);
+          const angP = Math.atan2(patrolTarget.y - e.y, patrolTarget.x - e.x);
+          e.hullAngle = turnToward(e.hullAngle, e.railCharge > 0 ? e.railAngle : angP, e.arch.turnSpeed * dt);
+          if (e.railCharge <= 0 && e.empCharge <= 0 && dP > 195) {
+            const nx = e.x + Math.cos(e.hullAngle) * e.arch.speed * dt;
+            const ny = clamp(e.y + Math.sin(e.hullAngle) * e.arch.speed * dt, 185, breachState.citadelBreached ? 510 : 470);
+            resolveGroundMove(e, nx, ny);
+            e.y = clamp(e.y, 185, breachState.citadelBreached ? 510 : 470);
+          }
+
+          // 1. Signature Twin Electromagnetic Railgun (Telegraphed laser -> Hypersonic piercing bolt!)
+          if (e.railCd > 0) e.railCd -= dt;
+          if (e.railCharge > 0) {
+            e.railCharge -= dt;
+            if (shootTarget && e.railCharge > 0.45) {
+              e.railAimX = shootTarget.x; e.railAimY = shootTarget.y;
+              e.railAngle = Math.atan2(shootTarget.y - e.y, shootTarget.x - e.x);
+            }
+            e.turretAngle = turnToward(e.turretAngle, e.railAngle, 4.5 * dt);
+            if (e.railCharge <= 0) {
+              e.railCd = (e.bossPhase === 3 ? 3.8 : (e.bossPhase === 2 ? 4.8 : 5.6)) * diff.enemyReload;
+              e.recoil = 9;
+              audio.shoot('railgun');
+              shake = Math.max(shake, 0.38);
+              const offsets = e.bossPhase === 3 ? [-0.14, 0, 0.14] : [-0.035, 0.035];
+              for (const ao of offsets) {
+                const angR = e.railAngle + ao;
+                const sx = e.x + Math.cos(angR) * 44, sy = e.y + Math.sin(angR) * 44;
+                beams.push({ x1: sx, y1: sy, x2: sx + Math.cos(angR) * 620, y2: sy + Math.sin(angR) * 620, color: e.bossPhase === 3 ? '#fb923c' : '#38bdf8', life: 0.24 });
+                projectiles.push({
+                  x: sx, y: sy, vx: Math.cos(angR) * 940, vy: Math.sin(angR) * 940,
+                  angle: angR, speed: 940, damage: Math.round(e.arch.damage * e.dmgScale),
+                  pen: 0.72, armorMult: 1.55, splash: 42, isMissile: false, isRail: true,
+                  side: 'enemy', fromPlayer: false, originTier: eElev, antiAir: false,
+                  life: 1.2, color: e.bossPhase === 3 ? '#fb923c' : '#38bdf8', isSpecial: true,
+                });
+              }
+            }
+          } else if (shootTarget && e.railCd <= 0 && dist(e.x, e.y, shootTarget.x, shootTarget.y) <= e.arch.range) {
+            const blocked = !shootTarget.isAir && segmentBlockedByObstacles(e.x, e.y, shootTarget.x, shootTarget.y, eElev);
+            if (!blocked) {
+              e.railChargeMax = e.bossPhase === 3 ? 1.05 : (e.bossPhase === 2 ? 1.2 : 1.38);
+              e.railCharge = e.railChargeMax;
+              e.railAimX = shootTarget.x; e.railAimY = shootTarget.y;
+              e.railAngle = Math.atan2(shootTarget.y - e.y, shootTarget.x - e.x);
+              audio.warnBeep();
+              if (shootTarget.isPlayer) addPopup(player.x, player.y - 48, '⚡ 红岸零号磁轨蓄力！横向移动躲避激光线！', '#38bdf8');
+            }
+          }
+
+          // 2. Coaxial Plasma Autocannon (between railgun cycles)
+          if (shootTarget && e.railCharge <= 0 && dist(e.x, e.y, shootTarget.x, shootTarget.y) <= 560) {
+            const angT = Math.atan2(shootTarget.y - e.y, shootTarget.x - e.x);
+            e.turretAngle = turnToward(e.turretAngle, angT, 2.8 * dt);
+            const blocked = !shootTarget.isAir && segmentBlockedByObstacles(e.x, e.y, shootTarget.x, shootTarget.y, eElev);
+            if (!blocked && e.reloadTimer <= 0 && Math.abs(normAngle(angT - e.turretAngle)) < 0.26) {
+              e.reloadTimer = e.arch.reload * diff.enemyReload;
+              projectiles.push({
+                x: e.x + Math.cos(e.turretAngle) * 34, y: e.y + Math.sin(e.turretAngle) * 34,
+                vx: Math.cos(e.turretAngle) * 580, vy: Math.sin(e.turretAngle) * 580,
+                angle: e.turretAngle, speed: 580, damage: Math.round(52 * e.dmgScale),
+                pen: 0.42, armorMult: 1.15, splash: 22, isMissile: false,
+                side: 'enemy', fromPlayer: false, originTier: eElev, antiAir: !!shootTarget.isAir,
+                life: 1.4, color: '#fb7185',
+              });
+            }
+          }
+
+          // 3. Phase 2+ EMP Shockwave Pulse Ring + Periodic Hunter Drone Launches
+          if (e.bossPhase >= 2) {
+            if (e.empCd > 0) e.empCd -= dt;
+            if (e.empCharge > 0) {
+              e.empCharge -= dt;
+              if (e.empCharge <= 0) {
+                e.empCd = (e.bossPhase === 3 ? 7.2 : 9.0) * diff.enemyReload;
+                audio.hugeBoom();
+                shake = Math.max(shake, 0.55);
+                spawnExplosion(e.x, e.y, 110);
+                const empTargets = [player, ...allies].filter(u => u && u.hp > 0 && !u.isAir && dist(u.x, u.y, e.x, e.y) <= e.empRadius + u.radius);
+                for (const u of empTargets) {
+                  applyDamage(u, {
+                    x: e.x, y: e.y, vx: u.x - e.x || 1, vy: u.y - e.y || 0,
+                    damage: Math.round(145 * e.dmgScale), pen: 0.60, armorMult: 1.4,
+                    side: 'enemy', fromPlayer: false,
+                  }, true);
+                  if (u.mods && !(u.isPlayer && cheatMode)) {
+                    u.mods.engine = Math.max(u.mods.engine, 4.5);
+                    u.mods.turret = Math.max(u.mods.turret, 4.5);
+                  }
+                }
+              }
+            } else if (e.empCd <= 0 && target && dist(e.x, e.y, target.x, target.y) <= e.empRadius + 55) {
+              e.empCharge = e.empChargeMax;
+              audio.siren();
+              addPopup(e.x, e.y - 62, '⚠ EMP 电磁冲击波充能中！速离红紫圈！', '#c084fc');
+            }
+
+            if (e.droneCd > 0) e.droneCd -= dt;
+            if (e.droneCd <= 0 && enemies.filter(x => x.archKey === 'drone').length < 4 && enemies.length < 16) {
+              e.droneCd = 12.5 * diff.enemyReload;
+              const dArch = ENEMY_ARCHETYPES.drone;
+              for (const ox of [-48, 48]) {
+                enemies.push({
+                  id: Math.random().toString(36).slice(2), archKey: 'drone', arch: dArch, kind: 'air', side: 'enemy', isAir: true,
+                  x: clamp(e.x + ox, 40, WORLD_W - 40), y: e.y + 30,
+                  hullAngle: Math.PI / 2, turretAngle: Math.PI / 2,
+                  hp: Math.round(dArch.hp * diff.enemyHp), maxHp: Math.round(dArch.hp * diff.enemyHp),
+                  armor: 0, maxArmor: 0, dmgScale: diff.enemyDmg, radius: 13,
+                  reloadTimer: 99, airMissileTimer: 99, recoil: 0, lockProgress: 0,
+                  aiStrafeDir: 1, aiTimer: 2, mods: makeMods(), treadPhase: 0, isPlayer: false,
+                });
+              }
+            }
+          }
+
+          // 4. Phase 3 Incendiary Arcing Mortar Salvo!
+          if (e.bossPhase === 3) {
+            if (e.mortarCd > 0) e.mortarCd -= dt;
+            if (e.mortarCd <= 0 && target && !target.isAir && dist(e.x, e.y, target.x, target.y) <= 680) {
+              e.mortarCd = 5.4 * diff.enemyReload;
+              for (let m = 0; m < 3; m++) {
+                const tx = clamp(target.x + (m - 1) * 62 + (Math.random() - 0.5) * 30, 50, WORLD_W - 50);
+                const ty = clamp(target.y + (Math.random() - 0.5) * 55, 50, WORLD_H - 50);
+                const dur = clamp(dist(e.x, e.y, tx, ty) / 310, 0.85, 1.45);
+                projectiles.push({
+                  x: e.x, y: e.y, sx: e.x, sy: e.y, tx, ty,
+                  vx: (tx - e.x) / dur, vy: (ty - e.y) / dur,
+                  angle: Math.atan2(ty - e.y, tx - e.x), speed: 310,
+                  damage: Math.round(115 * e.dmgScale), pen: 0.48, armorMult: 1.35, splash: 68,
+                  isMissile: false, isMortar: true, mortarT: 0, mortarDur: dur,
+                  side: 'enemy', fromPlayer: false, originTier: eElev, antiAir: false,
+                  life: dur + 0.15, color: '#fb923c',
+                });
+              }
+            }
+          }
+          continue;
+        }
+
         // Enemy Behemoth Boss AI (Twin 203mm Siege Cannon + Rear AA Flak!)
         if (e.kind === 'enemy_behemoth') {
           if (e.aaTimer > 0) e.aaTimer -= dt;
@@ -4623,23 +5462,8 @@
               hitObs = true;
               spawnSparks(p.x, p.y, o.dest ? '#fb923c' : '#94a3b8', 7, 120);
               if (o.dest) {
-                o.hp -= p.damage * (p.splash > 0 ? 1.4 : 0.8);
-                if (o.hp <= 0) {
-                  const bx = o.x + o.w / 2, by = o.y + o.h / 2;
-                  obstacles.splice(oi, 1);
-                  if (o.type === 'barrel') {
-                    audio.hugeBoom();
-                    shake = Math.max(shake, 0.42);
-                    spawnExplosion(bx, by, 92);
-                    addPopup(bx, by - 28, '💥 油罐殉爆!', '#fb7185');
-                    triggerSplash({
-                      x: bx, y: by, vx: 1, vy: 0, damage: 265, pen: 0.65, armorMult: 1.8,
-                      splash: 118, side: p.side, fromPlayer: p.fromPlayer, originTier: getGroundTier(bx, by),
-                    });
-                  } else {
-                    spawnExplosion(bx, by, 36);
-                  }
-                }
+                const wallMult = o.type === 'highwall' ? (p.splash > 0 ? 1.55 : 1.15) : (p.splash > 0 ? 1.4 : 0.8);
+                damageDestructibleObstacle(oi, p.damage * wallMult, p.side, p.fromPlayer);
               }
               if (p.splash > 0) triggerSplash(p);
               break;
@@ -4753,6 +5577,14 @@
         if (isBreakthrough() && pTier < getGroundTier(t.x, t.y)) continue;
         if (dist(proj.x, proj.y, t.x, t.y) <= proj.splash + t.radius) applyDamage(t, proj, true);
       }
+      if (proj.side === 'friendly') {
+        for (let oi = obstacles.length - 1; oi >= 0; oi--) {
+          const o = obstacles[oi];
+          if (o.dest && o.type === 'highwall' && circleRectHit(proj.x, proj.y, proj.splash, o)) {
+            damageDestructibleObstacle(oi, proj.damage * 0.85, proj.side, proj.fromPlayer);
+          }
+        }
+      }
     }
 
     function updateEffects(dt) {
@@ -4792,9 +5624,10 @@
       resBadge.textContent = isBreakthrough() ? 'SECTOR CAPTURED' : 'WAVE CLEAR';
       resBadge.className = 'text-xs font-mono uppercase tracking-widest mb-1 text-emerald-400';
       resTitle.textContent = title;
+      const isRC = map.id === 'redcoast';
       resStats.innerHTML = `
         <div>推进奖励 <span class="text-amber-300">+${Math.round(bonus * diff.ptsMult)}分</span> · 补给兵力 <span class="text-emerald-300">+${diff.stageTickets}票</span>（当前 ${tickets}票）</div>
-        <div>${isBreakthrough() && stageNum === 1 ? '⚠ B区高台已侦测到「敌方装甲列车 + 先锋巨兽」，贴崖底死角或走掩体可躲避高地俯射！' : (isBreakthrough() && stageNum === 2 ? '⚠ C区山顶已侦测到「双战争巨兽 + 核心尖塔」，第3区起已解除我方「[B] 战争巨兽」单台限制且冷却减半！' : (isBreakthrough() && stageNum === 3 ? '⚓ 终极决战解锁：D区北岸海域出现敌方 055型导弹驱逐舰！进港后按 [5] 建造岸防反舰工事将其击沉！' : '下一波敌军编队升级，保持兵力票数与复活锚点！'))}</div>
+        <div>${isRC && stageNum === 1 ? '⚠ 红岸实验区解锁：可炸毁【红岸冰峡防爆高墙】触发堡垒突入直插冰峡，或沿双脊盘山道包抄！' : (isRC && stageNum === 2 ? '📡 红岸主峰终局：轰毁【要塞环城高墙】触发堡垒突入、破除最终大Boss「红岸零号·电磁磁轨泰坦」要塞护盾，并摧毁红岸巨型主天线！' : (isBreakthrough() && stageNum === 1 ? '⚠ B区高台已侦测到「敌方装甲列车 + 先锋巨兽」，贴崖底死角或走掩体可躲避高地俯射！' : (isBreakthrough() && stageNum === 2 ? '⚠ C区山顶已侦测到「双战争巨兽 + 核心尖塔」，第3区起已解除我方「[B] 战争巨兽」单台限制且冷却减半！' : (isBreakthrough() && stageNum === 3 ? '⚓ 终极决战解锁：D区北岸海域出现敌方 055型导弹驱逐舰！进港后按 [5] 建造岸防反舰工事将其击沉！' : '下一波敌军编队升级，保持兵力票数与复活锚点！'))))}</div>
       `;
       btnResPrimary.textContent = isBreakthrough() ? `向 ${map.sectors[stageNum].name} 推进 (Enter)` : `进入第 ${stageNum + 1} 波 (Enter)`;
       overlayResult.classList.remove('hidden');
@@ -4804,12 +5637,13 @@
     function triggerAscensionVictory() {
       state = 'victory';
       audio.capture();
-      resBadge.textContent = 'ASCENSION VICTORY';
+      const isRC = getMap().id === 'redcoast';
+      resBadge.textContent = isRC ? 'RED COAST LIBERATED' : 'ASCENSION VICTORY';
       resBadge.className = 'text-xs font-mono uppercase tracking-widest mb-1 text-amber-300';
-      resTitle.textContent = '驱逐舰击沉 · 海陆攀升全面胜利!';
+      resTitle.textContent = isRC ? '红岸零号击毁 · 红岸基地全面解放!' : '驱逐舰击沉 · 海陆攀升全面胜利!';
       resStats.innerHTML = `
         <div>难度：<span class="text-white">${getDiff().label}</span> · 累计击毁敌军 <span class="text-white">${totalKills}</span> · 累计获取积分 <span class="text-amber-300">${totalPtsEarned}</span></div>
-        <div>你已攻破四层立体海陆防线、击败装甲列车与双战争巨兽，并依托岸防反舰工事击沉了敌方导弹驱逐舰！</div>
+        <div>${isRC ? '你已轰破红岸冰峡防爆墙与主峰要塞环城高墙、率军完成堡垒突入，摧毁红岸巨型主天线并彻底斩杀最终大Boss「红岸零号·电磁磁轨泰坦」！' : '你已攻破四层立体海陆防线、击败装甲列车与双战争巨兽，并依托岸防反舰工事击沉了敌方导弹驱逐舰！'}</div>
       `;
       btnResPrimary.textContent = '再战一局 (Enter)';
       overlayResult.classList.remove('hidden');
@@ -4902,17 +5736,19 @@
 
     const GL3D = {
       gl: null, prog: null, bufO: null, bufT: null, ready: false,
-      opData: new Float32Array(72000 * 10), opCnt: 0,
-      trData: new Float32Array(28000 * 10), trCnt: 0,
+      opData: new Float32Array(78000 * 10), opCnt: 0,
+      trData: new Float32Array(42000 * 10), trCnt: 0,
       vp: new Float32Array(16), invVp: null,
       eye: [820, 270, 1900], locs: {},
 
       init() {
-        if (this.ready) return true;
-        const gl = glCanvas.getContext('webgl', { antialias: true, alpha: false, depth: true, preserveDrawingBuffer: false })
-          || glCanvas.getContext('experimental-webgl', { antialias: true, alpha: false, depth: true });
-        if (!gl) return false;
+        if (this.ready && this.gl && !(this.gl.isContextLost && this.gl.isContextLost())) return true;
+        this.ready = false;
+        const gl = glCanvas.getContext('webgl', { antialias: true, alpha: false, depth: true, preserveDrawingBuffer: true })
+          || glCanvas.getContext('experimental-webgl', { antialias: true, alpha: false, depth: true, preserveDrawingBuffer: true });
+        if (!gl || (gl.isContextLost && gl.isContextLost())) return false;
         const vsSrc = `
+          precision highp float;
           attribute vec3 aPos;
           attribute vec3 aNorm;
           attribute vec4 aCol;
@@ -4927,7 +5763,11 @@
             gl_Position = uVP * vec4(aPos, 1.0);
           }`;
         const fsSrc = `
+          #ifdef GL_FRAGMENT_PRECISION_HIGH
+          precision highp float;
+          #else
           precision mediump float;
+          #endif
           varying vec3 vNorm;
           varying vec4 vCol;
           varying vec3 vWorld;
@@ -4937,13 +5777,15 @@
           void main() {
             float nLen = length(vNorm);
             vec3 base = vCol.rgb;
+            vec3 toEyeKm = (uEye - vWorld) * 0.001;
+            float distKm = length(toEyeKm);
+            vec3 V = toEyeKm / max(distKm, 0.0001);
             vec3 lit;
             if (nLen < 0.15) {
               lit = base;
             } else {
               vec3 N = vNorm / nLen;
               vec3 L = normalize(uSunDir);
-              vec3 V = normalize(uEye - vWorld);
               float diff = max(dot(N, L), 0.0);
               vec3 H = normalize(L + V);
               float spec = pow(max(dot(N, H), 0.0001), 28.0) * 0.24;
@@ -4951,8 +5793,7 @@
               float rim = pow(max(1.0 - max(dot(N, V), 0.0), 0.0001), 3.0) * 0.16;
               lit = base * (hemi + vec3(0.78, 0.75, 0.68) * diff) + vec3(0.95, 0.96, 1.0) * spec + vec3(0.45, 0.64, 0.88) * rim;
             }
-            float d = length(uEye - vWorld);
-            float fog = clamp((d - 620.0) / 1380.0, 0.0, 0.58);
+            float fog = clamp((distKm - 0.62) / 1.38, 0.0, 0.58);
             gl_FragColor = vec4(mix(lit, uFogCol, fog), vCol.a);
           }`;
         const compile = (type, src) => {
@@ -5087,6 +5928,22 @@
         }
       },
 
+      puff(cx, cy, cz, r, yaw, topCol, botCol) {
+        // 12-face soft-shaded 3D volumetric smoke billow (double hexagonal cone!)
+        const segs = 6;
+        const ry = r * 0.78;
+        const topPt = [cx, cy + ry, cz], botPt = [cx, cy - ry * 0.65, cz];
+        for (let i = 0; i < segs; i++) {
+          const a0 = yaw + (i / segs) * Math.PI * 2;
+          const a1 = yaw + ((i + 1) / segs) * Math.PI * 2;
+          const p0 = [cx + Math.cos(a0) * r, cy, cz + Math.sin(a0) * r];
+          const p1 = [cx + Math.cos(a1) * r, cy, cz + Math.sin(a1) * r];
+          const am = (a0 + a1) * 0.5;
+          this.tri(true, topPt, p0, p1, [Math.cos(am) * 0.6, 0.8, Math.sin(am) * 0.6], topCol);
+          this.tri(true, botPt, p1, p0, [Math.cos(am) * 0.7, -0.5, Math.sin(am) * 0.7], botCol);
+        }
+      },
+
       flush(fogRgb) {
         const gl = this.gl;
         gl.useProgram(this.prog);
@@ -5166,6 +6023,8 @@
           } else if (e.kind === 'enemy_train') {
             const ty = (isBreakthrough() && e.railY === 1115) ? 56 : gy;
             for (const off of [-56, 0, 56]) testSphere(e.x + off, ty + 22, e.y, 38, e, e.arch.name);
+          } else if (e.kind === 'redcoast_boss') {
+            testSphere(e.x, gy + 38, e.y, 70, e, e.arch.name);
           } else if (e.kind === 'enemy_behemoth') {
             testSphere(e.x, gy + 24, e.y, 56, e, e.arch.name);
           } else {
@@ -5181,6 +6040,13 @@
           if (o.type === 'barrel') {
             const bx = o.x + o.w / 2, bz = o.y + o.h / 2;
             testSphere(bx, getWorldHeight(bx, bz) + 14, bz, 28, { x: bx, y: bz, hp: o.hp, isBarrel: true, name: '油罐[爆]' }, '油罐[爆]');
+          } else if (o.type === 'highwall') {
+            const bz = o.y + o.h / 2, gh = getWorldHeight(o.x + o.w / 2, bz);
+            const segs = Math.max(2, Math.round(o.w / 80));
+            for (let k = 0; k < segs; k++) {
+              const bx = o.x + ((k + 0.5) / segs) * o.w;
+              testSphere(bx, gh + 32, bz, 48, { x: bx, y: bz, hp: o.hp, isWall: true, name: `🧱 ${o.wallTag || '可摧毁高墙'}` }, `🧱 ${o.wallTag || '可摧毁高墙'}`);
+            }
           }
         }
         if (bestPick) return bestPick;
@@ -5434,13 +6300,15 @@
     function draw3DScene() {
       const map = getMap();
       const wm = WEATHER_MODES[weatherIdx] || WEATHER_MODES[0];
-      const fogRgb = wm.id === 'dust' ? [0.24, 0.18, 0.12] : (wm.id === 'rain' ? [0.07, 0.10, 0.16] : (isLightTheme ? [0.18, 0.24, 0.33] : [0.06, 0.09, 0.15]));
+      const fogRgb = map.id === 'redcoast'
+        ? [0.16, 0.11, 0.14]
+        : (wm.id === 'dust' ? [0.24, 0.18, 0.12] : (wm.id === 'rain' ? [0.07, 0.10, 0.16] : (isLightTheme ? [0.18, 0.24, 0.33] : [0.06, 0.09, 0.15])));
 
-      // Smooth 3D North-Up Tactical Chase Camera (with Unobstructed Coastal Harbor Framing in Sector 4!)
+      // Smooth 3D North-Up Tactical Chase Camera (with Unobstructed Coastal Harbor Framing in Ascension Sector 4!)
       const anchor = (player && player.hp > 0) ? player : (getAliveRespawnAnchors()[0] || { x: WORLD_W / 2, y: WORLD_H / 2, turretAngle: -Math.PI / 2 });
       const ah = getWorldHeight(anchor.x, anchor.y);
       const lookAheadX = Math.cos(anchor.turretAngle || -Math.PI / 2) * 34;
-      const inNavalCoast = isBreakthrough() && anchor.y < 440;
+      const inNavalCoast = isBreakthrough() && map.id === 'ascension' && anchor.y < 440;
       const desTx = clamp(anchor.x + lookAheadX, 160, WORLD_W - 160);
       const desTz = inNavalCoast ? 195 : clamp(anchor.y + Math.sin(anchor.turretAngle || -Math.PI / 2) * 26 - 85, 120, WORLD_H - 120);
       const desTy = ah + 12;
@@ -5491,23 +6359,27 @@
             if (tx + tw < WORLD_W - 10) {
               GL3D.quad(false, [tx + tw, th, tr.y], [tx + tw, th, tr.y + tr.h], [tx + tw, 0, tr.y + tr.h], [tx + tw, 0, tr.y], [1, 0, 0], cliffDark);
             }
+            if (tx > 10) {
+              GL3D.quad(false, [tx, th, tr.y], [tx, 0, tr.y], [tx, 0, tr.y + tr.h], [tx, th, tr.y + tr.h], [-1, 0, 0], cliffDark);
+            }
           }
         }
       } else {
         GL3D.quad(false, [0, 0, 0], [WORLD_W, 0, 0], [WORLD_W, 0, WORLD_H], [0, 0, WORLD_H], [0, 1, 0], baseCol);
       }
 
-      // 1b. 3D Railway Tracks (with Steel Trestle Viaduct over B-East Canyon!) + Coastal Anti-Ship Fortification Pads
+      // 1b. 3D Railway Tracks (with Steel Trestle Viaduct over B-East / Red Coast Central Gorge!) + Coastal Anti-Ship Fortification Pads
       if (map.railYs) {
         for (const ry of map.railYs) {
-          const isViaduct = isBreakthrough() && ry === 1115;
-          const rh = isViaduct ? 56 : getWorldHeight(WORLD_W / 2, ry);
-          if (isViaduct) {
-            // Steel trestle viaduct deck + piers spanning B-East Canyon (x=1080..1640)
+          const isAscVia = map.id === 'ascension' && ry === 1115;
+          const isRcVia = map.id === 'redcoast' && ry === 1020;
+          const rh = (isAscVia || isRcVia) ? 56 : getWorldHeight(WORLD_W / 2, ry);
+          if (isAscVia) {
             GL3D.box(1360, 54.5, ry, 560, 4, 24, 0, [0.22, 0.27, 0.34, 1]);
-            for (let px = 1140; px <= 1580; px += 110) {
-              GL3D.box(px, 27, ry, 14, 54, 18, 0, [0.18, 0.22, 0.29, 1]);
-            }
+            for (let px = 1140; px <= 1580; px += 110) GL3D.box(px, 27, ry, 14, 54, 18, 0, [0.18, 0.22, 0.29, 1]);
+          } else if (isRcVia) {
+            GL3D.box(820, 54.5, ry, 520, 4, 24, 0, [0.26, 0.22, 0.28, 1]);
+            for (let px = 630; px <= 1010; px += 95) GL3D.box(px, 27, ry, 14, 54, 18, 0, [0.20, 0.17, 0.22, 1]);
           }
           GL3D.beam(30, rh + 1.4, ry - 9, WORLD_W - 30, rh + 1.4, ry - 9, 2.0, [0.64, 0.72, 0.82, 0.9]);
           GL3D.beam(30, rh + 1.4, ry + 9, WORLD_W - 30, rh + 1.4, ry + 9, 2.0, [0.64, 0.72, 0.82, 0.9]);
@@ -5554,7 +6426,7 @@
       // 3. Real Sloped 3D Paved Ramps + Sector Out-of-Bounds Line!
       const activeMinY = getActiveSectorMinY();
       if (activeMinY > 0) {
-        const lh = activeMinY === 1690 ? 58 : 120;
+        const lh = (activeMinY === 1690 || activeMinY === 1560) ? 58 : 120;
         GL3D.quad(true, [0, lh + 26, activeMinY], [WORLD_W, lh + 26, activeMinY], [WORLD_W, 0, activeMinY], [0, 0, activeMinY], [0, 0, 0], [0.95, 0.24, 0.36, 0.18 + Math.sin(elapsed * 6) * 0.08]);
       }
       if (map.ramps) {
@@ -5564,13 +6436,14 @@
           const railCol = locked ? [0.95, 0.24, 0.36, 1] : [0.98, 0.75, 0.14, 1];
           let hNW, hNE, hSE, hSW;
           if (rm.dir === 'h') {
-            hNW = 56; hSW = 56; hNE = 0; hSE = 0;
+            if (rm.highSide === 'east') { hNW = 0; hSW = 0; hNE = 56; hSE = 56; }
+            else { hNW = 56; hSW = 56; hNE = 0; hSE = 0; }
           } else if (rm.downNorth) {
             hNW = 0; hNE = 0; hSW = 118; hSE = 118;
           } else if (rm.highTier === 1) {
             hNW = 56; hNE = 56; hSW = 0; hSE = 0;
           } else {
-            const lo = rm.x < 1080 ? 56 : 0;
+            const lo = rm.lowH !== undefined ? rm.lowH : (rm.x < 1080 ? 56 : 0);
             hNW = 118; hNE = 118; hSW = lo; hSE = lo;
           }
           const x0 = rm.x, x1 = rm.x + rm.w, z0 = rm.y, z1 = rm.y + rm.h;
@@ -5613,16 +6486,48 @@
         GL3D.ring(dp.x, y + 2.5, dp.y, dp.r - 5, dp.r, 24, activeCol);
       }
 
-      // 6. 3D Obstacles (Bunkers, Brick Walls, Explosive Barrels, Cliff Trim)
+      // 6. 3D Breached Rubble Gaps & Obstacles (Fortress High Walls, Bunkers, Brick Walls, Barrels, Cliffs)
+      for (const rd of rubbleDecals) {
+        const gy = getWorldHeight(rd.x + rd.w / 2, rd.y + rd.h / 2);
+        GL3D.quad(false, [rd.x, gy + 1.2, rd.y], [rd.x + rd.w, gy + 1.2, rd.y], [rd.x + rd.w, gy + 1.2, rd.y + rd.h], [rd.x, gy + 1.2, rd.y + rd.h], [0, 1, 0], [0.16, 0.14, 0.15, 1]);
+        GL3D.box(rd.x + 12, gy + 5, rd.y + rd.h / 2, 18, 9, rd.h * 0.72, 0.25, [0.28, 0.27, 0.30, 1]);
+        GL3D.box(rd.x + rd.w - 12, gy + 5, rd.y + rd.h / 2, 18, 9, rd.h * 0.72, -0.3, [0.28, 0.27, 0.30, 1]);
+        if (breachState.assaultTimer > 0) {
+          GL3D.ring(rd.x + rd.w / 2, gy + 2.4, rd.y + rd.h / 2, 26 + Math.sin(elapsed * 8) * 4, 34 + Math.sin(elapsed * 8) * 4, 16, [0.98, 0.80, 0.08, 0.72]);
+        }
+      }
       for (const o of obstacles) {
         const cx = o.x + o.w / 2, cz = o.y + o.h / 2;
         if (o.type === 'cliff') {
           const topH = getCliffHighTier(o) === 2 ? 118 : 56;
           GL3D.box(cx, topH * 0.5, cz, o.w, topH + 4, o.h, 0, [0.19, 0.25, 0.35, 1], [0.32, 0.39, 0.49, 1]);
           // Subtle teal-green low-ground cliff-base dead-zone defilade shelter strip!
-          if (o.orient === 'h' && o.y >= 900) {
+          if (o.orient === 'h' && o.y >= 700) {
             const loH = getWorldHeight(cx, o.y + o.h + 45) + 1.2;
             GL3D.quad(true, [o.x, loH, o.y + o.h], [o.x + o.w, loH, o.y + o.h], [o.x + o.w, loH, o.y + o.h + 102], [o.x, loH, o.y + o.h + 102], [0, 0, 0], [0.08, 0.68, 0.58, 0.14]);
+          }
+        } else if (o.type === 'highwall') {
+          // Towering Destructible Red Coast Fortress Curtain High Wall / Armored Blast Gate!
+          const gy = getWorldHeight(cx, cz);
+          const hpFrac = clamp(o.hp / Math.max(1, o.maxHp), 0.12, 1);
+          const h = 30 + 36 * hpFrac;
+          const bodyCol = o.isGate ? [0.22, 0.24, 0.30, 1] : [0.28, 0.31, 0.38, 1];
+          const topCol = o.isGate ? [0.68, 0.18, 0.24, 1] : [0.40, 0.44, 0.52, 1];
+          GL3D.box(cx, gy + h * 0.5, cz, o.w, h, o.h, 0, bodyCol, topCol);
+          // Reinforced vertical armored buttress ribs & glowing warning strips
+          const ribs = Math.max(3, Math.floor(o.w / 62));
+          for (let k = 0; k < ribs; k++) {
+            const rx = o.x + ((k + 0.5) / ribs) * o.w;
+            GL3D.box(rx, gy + h * 0.52, cz, 12, h + 4, o.h + 6, 0, [0.16, 0.19, 0.24, 1], [0.95, 0.62, 0.14, 1]);
+          }
+          // Glowing crimson-amber blast-door core bars (or fracture glow when damaged!)
+          const stripeCol = hpFrac < 0.45
+            ? [0.98, 0.32, 0.16, 1]
+            : (o.isGate ? [0.95, 0.22, 0.32, 1] : [0.96, 0.72, 0.16, 1]);
+          GL3D.box(cx, gy + h * 0.55, cz + o.h * 0.5 + 1.5, o.w * 0.86, 5.5, 3, 0, stripeCol);
+          if (hpFrac < 0.65) {
+            GL3D.box(cx - o.w * 0.18, gy + h * 0.38, cz + o.h * 0.5 + 2.2, o.w * 0.28, 4, 2.5, 0.22, [0.99, 0.45, 0.12, 1]);
+            GL3D.box(cx + o.w * 0.15, gy + h * 0.68, cz + o.h * 0.5 + 2.2, o.w * 0.24, 4, 2.5, -0.25, [0.99, 0.45, 0.12, 1]);
           }
         } else if (o.type === 'barrel') {
           const gy = getWorldHeight(cx, cz);
@@ -5653,7 +6558,23 @@
         GL3D.cyl(sh.x, gy, sh.y, sh.radius, h, 8, sh.isSpire ? [0.42, 0.08, 0.12, 1] : [0.35, 0.16, 0.18, 1]);
         GL3D.box(sh.x, gy + h + 8, sh.y, sh.radius * 0.9, 16, sh.radius * 0.9, sh.turretAngle, [0.16, 0.21, 0.29, 1]);
         GL3D.box(sh.x + Math.cos(sh.turretAngle) * 26, gy + h + 9, sh.y + Math.sin(sh.turretAngle) * 26, 36, 7, 7, sh.turretAngle, [0.99, 0.64, 0.69, 1]);
-        if (sh.isSpire) {
+        if (sh.isRedCoastDish) {
+          // Monumental 3D Red Coast Giant Parabolic Radio Telescope Dish + Cosmic Crimson Transmission Beam!
+          GL3D.cyl(sh.x, gy + h + 14, sh.y, 12, 34, 8, [0.22, 0.26, 0.34, 1]);
+          // Stepped concave giant steel parabolic dish bowl
+          const dRot = elapsed * 0.55;
+          GL3D.cyl(sh.x, gy + h + 46, sh.y, 56, 7, 14, [0.74, 0.78, 0.84, 1]);
+          GL3D.cyl(sh.x, gy + h + 52, sh.y, 44, 5, 14, [0.84, 0.87, 0.92, 1]);
+          GL3D.cyl(sh.x, gy + h + 57, sh.y, 26, 4, 12, [0.68, 0.16, 0.22, 1]);
+          // Rotating crimson steel dish truss struts + central microwave feed horn
+          GL3D.box(sh.x, gy + h + 66, sh.y, 76, 3.5, 4, dRot, [0.85, 0.22, 0.28, 1]);
+          GL3D.box(sh.x, gy + h + 66, sh.y, 4, 3.5, 76, dRot, [0.85, 0.22, 0.28, 1]);
+          GL3D.cyl(sh.x, gy + h + 60, sh.y, 6, 26, 8, [0.95, 0.24, 0.34, 1]);
+          // Skyward crimson transmission beam shooting into space!
+          const pulseA = 0.28 + Math.sin(elapsed * 6) * 0.14;
+          GL3D.cyl(sh.x, gy + h + 82, sh.y, 9, 260, 10, [0.96, 0.20, 0.32, pulseA], true);
+          GL3D.ring(sh.x, gy + h + 95 + (elapsed * 42) % 90, sh.y, 14, 24, 16, [0.98, 0.38, 0.48, 0.58]);
+        } else if (sh.isSpire) {
           GL3D.cyl(sh.x, gy + h + 16, sh.y, 6, 58, 6, [0.85, 0.22, 0.30, 1]);
           GL3D.box(sh.x, gy + h + 76, sh.y, 44, 5, 5, elapsed * 2.2, [0.99, 0.45, 0.55, 1]);
           GL3D.ring(sh.x, gy + h + 76, sh.y, 14 + Math.sin(elapsed * 5) * 6, 18 + Math.sin(elapsed * 5) * 6, 16, [0.96, 0.25, 0.37, 0.72]);
@@ -5738,6 +6659,60 @@
             GL3D.box(g.tx, 23 + wy, u.y, 20, 11, 16, g.ang, [0.36, 0.43, 0.52, 1], redT);
             GL3D.box(g.tx + Math.cos(g.ang) * 19, 24 + wy, u.y + Math.sin(g.ang) * 19, 28, 4, 4, g.ang, [0.95, 0.72, 0.76, 1]);
           });
+        } else if (u.kind === 'redcoast_boss') {
+          // CUSTOM FINAL BOSS: Red Coast-0 Electromagnetic Railgun Titan (Quad-Legged Spider Fortress!)
+          const ca = Math.cos(u.hullAngle), sa = Math.sin(u.hullAngle);
+          const tc = Math.cos(u.turretAngle), ts = Math.sin(u.turretAngle);
+          const p3 = u.bossPhase === 3, p2 = u.bossPhase === 2;
+          const coreGlow = p3 ? [1.0, 0.38, 0.12, 1] : (p2 ? [0.76, 0.32, 0.98, 1] : [0.22, 0.82, 0.99, 1]);
+          const obsCol = [0.12, 0.13, 0.18, 1];
+          const crimCol = [0.68, 0.10, 0.18, 1];
+          const bob = Math.sin(elapsed * 4.5) * 1.6;
+          // 4 Splayed Outrigger Walker-Track Spider Pods at 45-degree corners!
+          for (const [fx, fz] of [[42, -38], [42, 38], [-42, -38], [-42, 38]]) {
+            const wx = u.x + ca * fx - sa * fz, wz = u.y + sa * fx + ca * fz;
+            GL3D.box(wx, gy + 8, wz, 40, 14, 16, u.hullAngle, [0.08, 0.09, 0.13, 1], crimCol);
+            // Hydraulic strut arm linking pod to central armored hull
+            GL3D.beam(u.x, gy + 20 + bob, u.y, wx, gy + 12, wz, 5.5, [0.32, 0.36, 0.44, 1]);
+          }
+          // Colossal Armored Octagonal Main Fortress Chassis
+          GL3D.box(u.x, gy + 24 + bob, u.y, 92, 24, 68, u.hullAngle, obsCol, [0.22, 0.24, 0.32, 1]);
+          GL3D.box(u.x + ca * 34, gy + 22 + bob, u.y + sa * 34, 24, 20, 56, u.hullAngle, crimCol, [0.88, 0.22, 0.32, 1]);
+          // Exposed Glowing Rear Reactor Core Weakpoint (2.25x~2.5x Crit Target!)
+          const rx = u.x - ca * 44, rz = u.y - sa * 44;
+          GL3D.cyl(rx, gy + 16 + bob, rz, 14, 18, 10, coreGlow);
+          GL3D.box(rx - ca * 6, gy + 26 + bob, rz - sa * 6, 8, 12, 38, u.hullAngle, [0.18, 0.20, 0.28, 1], coreGlow);
+          // Towering Twin Split-Rail Electromagnetic Railgun Turret!
+          const rec = u.recoil || 0;
+          GL3D.box(u.x, gy + 44 + bob, u.y, 44, 18, 38, u.turretAngle, [0.16, 0.18, 0.25, 1], crimCol);
+          for (const lat of [-11, 11]) {
+            const bx = u.x + tc * (38 - rec) - ts * lat, bz = u.y + ts * (38 - rec) + tc * lat;
+            GL3D.box(bx, gy + 45 + bob, bz, 64, 7, 6.5, u.turretAngle, [0.22, 0.26, 0.34, 1], coreGlow);
+            // Glowing electromagnetic accelerator coils down the rail barrel
+            GL3D.box(u.x + tc * (42 - rec) - ts * lat, gy + 45 + bob, u.y + ts * (42 - rec) + tc * lat, 48, 3.2, 8.2, u.turretAngle, coreGlow);
+          }
+          // Rotating Top Red Coast Radar Halo Crown
+          GL3D.cyl(u.x, gy + 54 + bob, u.y, 8, 14, 8, [0.26, 0.30, 0.38, 1]);
+          GL3D.box(u.x, gy + 70 + bob, u.y, 44, 4, 5, elapsed * 3.2, [0.96, 0.26, 0.38, 1]);
+          // Fortress Lock Shield OR Active Aegis Shield Dome Ring
+          if (!breachState.citadelBreached && getMap().id === 'redcoast') {
+            GL3D.ring(u.x, gy + 30, u.y, 62, 70, 24, [0.98, 0.72, 0.14, 0.72]);
+          } else if (u.armor > 0) {
+            GL3D.ring(u.x, gy + 24, u.y, 56, 62, 22, [coreGlow[0], coreGlow[1], coreGlow[2], 0.45]);
+          }
+          // Telegraphed 3D Railgun Aim Laser Beam!
+          if (u.railCharge > 0) {
+            const rPct = 1 - u.railCharge / Math.max(0.1, u.railChargeMax);
+            const sx = u.x + Math.cos(u.railAngle) * 46, sz = u.y + Math.sin(u.railAngle) * 46;
+            const ex = sx + Math.cos(u.railAngle) * 640, ez = sz + Math.sin(u.railAngle) * 640;
+            GL3D.beam(sx, gy + 45, sz, ex, gy + 22, ez, 2.5 + rPct * 4.5, [coreGlow[0], coreGlow[1], coreGlow[2], 0.55 + rPct * 0.4]);
+          }
+          // Telegraphed 3D Expanding EMP Shockwave Ring!
+          if (u.empCharge > 0) {
+            const ePct = 1 - u.empCharge / Math.max(0.1, u.empChargeMax);
+            GL3D.ring(u.x, gy + 4, u.y, u.empRadius - 8, u.empRadius, 32, [0.78, 0.24, 0.96, 0.78]);
+            GL3D.ring(u.x, gy + 5, u.y, Math.max(8, u.empRadius * ePct - 8), u.empRadius * ePct, 28, [0.98, 0.30, 0.52, 0.85]);
+          }
         } else if (u.kind === 'behemoth' || u.kind === 'enemy_behemoth') {
           const isF = u.side === 'friendly';
           const hc = isF ? [0.22, 0.28, 0.36, 1] : [0.42, 0.08, 0.14, 1];
@@ -5819,10 +6794,30 @@
           GL3D.ring(st.x, gy, st.y, st.r - 6, st.r, 28, isE ? [0.96, 0.25, 0.37, 0.82] : [0.98, 0.75, 0.14, 0.75]);
         }
       }
+      // Realistic 3D Multi-Puff Volumetric Smoke Clouds + Glowing Smoke Grenade Canisters!
       for (const s of smokes) {
         const gy = getWorldHeight(s.x, s.y);
-        const alpha = Math.min(0.68, (s.life / s.maxLife) * 1.15);
-        GL3D.cyl(s.x, gy + 2, s.y, s.r * 0.85, 44, 12, [0.80, 0.84, 0.90, alpha], true);
+        const age = s.maxLife - s.life;
+        const fadeIn = clamp(age / 0.45, 0.15, 1);
+        const fadeOut = clamp(s.life / 2.2, 0, 1);
+        const envAlpha = fadeIn * fadeOut;
+        // Metal smoke canister resting on ground + warm burning flare while active
+        GL3D.cyl(s.x, gy + 0.5, s.y, 3.2, 6.5, 6, [0.22, 0.26, 0.31, 1]);
+        if (s.life > 2.6) {
+          GL3D.box(s.x, gy + 7.5, s.y, 4.5, 4.5, 4.5, elapsed * 6, [0.99, 0.62, 0.22, 0.85], null, true);
+        }
+        const puffs = s.puffs || [];
+        for (let k = 0; k < puffs.length; k++) {
+          const pf = puffs[k];
+          const swirl = pf.ang + elapsed * pf.spin * 0.32;
+          const px = s.x + Math.cos(swirl) * s.r * pf.distF;
+          const pz = s.y + Math.sin(swirl) * s.r * pf.distF;
+          const py = gy + 10 + pf.altF * 34 + Math.min(18, age * 2.4);
+          const pr = s.r * pf.radF * (0.92 + Math.sin(elapsed * 1.6 + k) * 0.08);
+          const t = pf.tone;
+          const a = envAlpha * (k === 0 ? 0.56 : 0.40);
+          GL3D.puff(px, py, pz, pr * 1.12, swirl, [t * 0.97, t * 0.98, 1.0, a], [t * 0.54, t * 0.60, t * 0.68, a * 0.92]);
+        }
       }
       for (const p of particles) {
         const gy = getWorldHeight(p.x, p.y) + 18 + (1 - p.life / Math.max(0.05, p.maxLife)) * 28;
@@ -5888,6 +6883,14 @@
       for (const sh of strongholds) {
         if (sh.hp > 0) drawProjectedBar(sh, sh.isSpire ? 96 : 56, `${sh.label} [可摧毁]`, '#fda4af');
       }
+      for (const o of obstacles) {
+        if (o.type === 'highwall' && o.hp > 0) {
+          const cx = o.x + o.w / 2, cy = o.y + o.h / 2;
+          if (!player || dist(player.x, player.y, cx, cy) <= 680 || o.hp < o.maxHp) {
+            drawProjectedBar({ x: cx, y: cy, hp: o.hp, maxHp: o.maxHp, armor: 0, maxArmor: 0, side: 'enemy', kind: 'stronghold', isAir: false }, 66, `🧱 ${o.isGate ? '防爆闸门' : '高墙'} [破壁]`, '#fde047');
+          }
+        }
+      }
       for (const a of allies) {
         if (a.hp <= 0) continue;
         const alt = a.kind === 'behemoth' ? 52 : (a.kind === 'ally_train' ? ((isBreakthrough() && a.railY === 1115 ? 56 : 0) - getWorldHeight(a.x, a.y) + 48) : (a.isAir ? 26 : 36));
@@ -5896,9 +6899,11 @@
       }
       for (const e of enemies) {
         if (e.hp <= 0) continue;
-        const alt = e.kind === 'enemy_destroyer' ? 76 : (e.kind === 'enemy_train' ? ((isBreakthrough() && e.railY === 1115 ? 56 : 0) - getWorldHeight(e.x, e.y) + 48) : (e.kind === 'enemy_behemoth' ? 54 : (e.isAir ? 26 : 36)));
-        const lbl = e.kind === 'enemy_destroyer' ? '⚓ 敌 055型 导弹驱逐舰 [建5岸防击沉]' : (e.kind === 'enemy_train' ? '🚂 敌方装甲列车' : (e.kind === 'enemy_behemoth' ? '☠ 敌方战争巨兽' : (e.isAir ? (e.arch.isKamikaze ? '无人机' : '敌武直') : null)));
-        drawProjectedBar(e, alt, lbl, e.kind === 'enemy_destroyer' ? '#38bdf8' : '#fda4af');
+        const alt = e.kind === 'redcoast_boss' ? 88 : (e.kind === 'enemy_destroyer' ? 76 : (e.kind === 'enemy_train' ? ((isBreakthrough() && e.railY === 1115 ? 56 : 0) - getWorldHeight(e.x, e.y) + 48) : (e.kind === 'enemy_behemoth' ? 54 : (e.isAir ? 26 : 36))));
+        const lbl = e.kind === 'redcoast_boss'
+          ? `☠ 最终Boss·红岸零号 [P${e.bossPhase || 1}]`
+          : (e.kind === 'enemy_destroyer' ? '⚓ 敌 055型 导弹驱逐舰 [建5岸防击沉]' : (e.kind === 'enemy_train' ? '🚂 敌方装甲列车' : (e.kind === 'enemy_behemoth' ? '☠ 敌方战争巨兽' : (e.isAir ? (e.arch.isKamikaze ? '无人机' : '敌武直') : null))));
+        drawProjectedBar(e, alt, lbl, e.kind === 'redcoast_boss' ? '#f43f5e' : (e.kind === 'enemy_destroyer' ? '#38bdf8' : '#fda4af'));
       }
       // Coastal Build Pad Labels in Sector 4
       if (getMap().coastalPads && stageNum === 4) {
@@ -6021,10 +7026,19 @@
     // ==================== RENDERING ====================
     function draw() {
       if (state === 'hangar') { drawHangarPreview(); return; }
-      if (renderMode === '3d' && GL3D.ready) {
-        draw3DScene();
-        draw3DOverlay();
-        return;
+      if (renderMode === '3d' && GL3D.ready && GL3D.gl && !(GL3D.gl.isContextLost && GL3D.gl.isContextLost())) {
+        try {
+          draw3DScene();
+          draw3DOverlay();
+          return;
+        } catch (err) {
+          console.error('3D render fallback to 2D:', err);
+          GL3D.ready = false;
+          renderMode = '2d';
+          glCanvas.classList.add('hidden');
+          glCanvas.style.display = 'none';
+          updateHUD();
+        }
       }
       const map = getMap();
 
@@ -6164,7 +7178,15 @@
       for (const dp of repairDepots) drawRepairDepot(dp);
       for (const sh of strongholds) drawStronghold(sh);
 
-      // 3. Obstacles & Pickups
+      // 3. Breached Rubble Gaps, Obstacles & Pickups
+      for (const rd of rubbleDecals) {
+        ctx.fillStyle = 'rgba(15,23,42,0.72)'; ctx.fillRect(rd.x, rd.y, rd.w, rd.h);
+        ctx.strokeStyle = breachState.assaultTimer > 0 ? '#facc15' : '#64748b';
+        ctx.lineWidth = 2; ctx.setLineDash([8, 6]); ctx.strokeRect(rd.x + 2, rd.y + 2, rd.w - 4, rd.h - 4); ctx.setLineDash([]);
+        ctx.fillStyle = breachState.assaultTimer > 0 ? '#fde047' : 'rgba(203,213,225,0.72)';
+        ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('▲ 破壁突破口 · 可直接突入 ▲', rd.x + rd.w / 2, rd.y + rd.h / 2 + 4);
+      }
       for (const o of obstacles) drawObstacle(o);
       for (const c of ammoCrates) drawAmmoCrate(c);
       for (const mk of medkits) drawMedkit(mk);
@@ -6183,15 +7205,34 @@
       }
       for (const st of strikes) drawStrategicStrike(st);
 
-      // 6. Smoke Clouds
+      // 6. Realistic Multi-Puff Volumetric Smoke Clouds + Burning Canisters (2D)
       for (const s of smokes) {
-        const alpha = Math.min(0.84, (s.life / s.maxLife) * 1.45);
-        const grad = ctx.createRadialGradient(s.x, s.y, s.r * 0.2, s.x, s.y, s.r);
-        grad.addColorStop(0, `rgba(226,232,240,${alpha})`);
-        grad.addColorStop(0.65, `rgba(148,163,184,${alpha * 0.85})`);
-        grad.addColorStop(1, 'rgba(100,116,139,0)');
-        ctx.fillStyle = grad;
-        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+        const age = s.maxLife - s.life;
+        const envAlpha = clamp(age / 0.45, 0.2, 1) * clamp(s.life / 2.2, 0, 1);
+        // Subtle ground shadow + metal smoke grenade canister
+        ctx.fillStyle = `rgba(2,6,23,${0.26 * envAlpha})`;
+        ctx.beginPath(); ctx.arc(s.x + 6, s.y + 8, s.r * 0.86, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#334155'; ctx.fillRect(s.x - 4, s.y - 2, 8, 4);
+        if (s.life > 2.6) {
+          ctx.fillStyle = 'rgba(251,146,60,0.8)';
+          ctx.beginPath(); ctx.arc(s.x, s.y, 4.5 + Math.sin(elapsed * 18) * 1.5, 0, Math.PI * 2); ctx.fill();
+        }
+        const puffs = s.puffs || [];
+        for (let k = 0; k < puffs.length; k++) {
+          const pf = puffs[k];
+          const swirl = pf.ang + elapsed * pf.spin * 0.35;
+          const px = s.x + Math.cos(swirl) * s.r * pf.distF;
+          const py = s.y + Math.sin(swirl) * s.r * pf.distF;
+          const pr = s.r * pf.radF * (0.95 + Math.sin(elapsed * 1.8 + k) * 0.08);
+          const a = envAlpha * (k === 0 ? 0.62 : 0.46);
+          const hi = Math.round(212 + pf.tone * 36);
+          const grad = ctx.createRadialGradient(px - pr * 0.22, py - pr * 0.22, pr * 0.1, px, py, pr);
+          grad.addColorStop(0, `rgba(${hi},${hi + 4},252,${a})`);
+          grad.addColorStop(0.58, `rgba(148,163,184,${a * 0.78})`);
+          grad.addColorStop(1, 'rgba(71,85,105,0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2); ctx.fill();
+        }
       }
 
       // 7. Air Units (above walls & smoke!)
@@ -6388,7 +7429,20 @@
       ctx.fillStyle = '#fda4af'; ctx.fillRect(4, -4, r * 0.85, 8);
       ctx.restore();
 
-      if (sh.isSpire) {
+      if (sh.isRedCoastDish) {
+        // 2D Giant Red Coast Parabolic Radio Telescope Dish + Crimson Signal Pulse!
+        ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.arc(0, 0, r * 0.92, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 2.6; ctx.stroke();
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.arc(0, 0, r * 0.60, 0, Math.PI * 2); ctx.stroke();
+        ctx.save(); ctx.rotate(elapsed * 0.65);
+        ctx.strokeStyle = '#b91c1c'; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(-r * 0.88, 0); ctx.lineTo(r * 0.88, 0); ctx.moveTo(0, -r * 0.88); ctx.lineTo(0, r * 0.88); ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(0, 0, 9, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(244,63,94,0.68)'; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.arc(0, 0, r + 12 + (elapsed * 26) % 24, 0, Math.PI * 2); ctx.stroke();
+      } else if (sh.isSpire) {
         // Pulsing Radar Beacon on Summit Spire!
         ctx.strokeStyle = 'rgba(244,63,94,0.55)'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.arc(0, 0, r + 10 + Math.sin(elapsed * 5) * 5, 0, Math.PI * 2); ctx.stroke();
@@ -6457,7 +7511,7 @@
         // Drop shadow + Low-Ground Cliff-Base Safe Defilade Zone!
         ctx.fillStyle = 'rgba(2,6,23,0.52)';
         ctx.fillRect(o.x, o.y + o.h, o.w, 16);
-        if (o.y >= 900) {
+        if (o.y >= 700) {
           ctx.fillStyle = 'rgba(20,184,166,0.09)';
           ctx.fillRect(o.x, o.y + o.h, o.w, 102);
           ctx.strokeStyle = 'rgba(45,212,191,0.32)'; ctx.lineWidth = 1.4; ctx.setLineDash([6, 6]);
@@ -6485,6 +7539,32 @@
           ctx.textAlign = 'center';
           ctx.fillText('▼ 高地崖壁 · 仅限由高俯射 ▼', o.x + o.w / 2, o.y + 27);
         }
+      } else if (o.type === 'highwall') {
+        const hpFrac = clamp(o.hp / Math.max(1, o.maxHp), 0, 1);
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(o.x - 2, o.y - 2, o.w + 4, o.h + 4);
+        ctx.fillStyle = o.isGate ? '#3f1d28' : '#334155'; ctx.fillRect(o.x, o.y, o.w, o.h);
+        ctx.strokeStyle = o.isGate ? '#fb7185' : '#f59e0b'; ctx.lineWidth = 2.2; ctx.strokeRect(o.x + 1, o.y + 1, o.w - 2, o.h - 2);
+        // Armor buttress segments & hazard stripes
+        ctx.fillStyle = 'rgba(250,204,21,0.42)';
+        for (let sx = o.x + 18; sx < o.x + o.w - 18; sx += 44) {
+          ctx.fillRect(sx, o.y + 3, 12, o.h - 6);
+        }
+        // Damage fractures
+        if (hpFrac < 0.7) {
+          ctx.strokeStyle = '#fb923c'; ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(o.x + o.w * 0.28, o.y + 4); ctx.lineTo(o.x + o.w * 0.36, o.y + o.h * 0.55); ctx.lineTo(o.x + o.w * 0.31, o.y + o.h - 4);
+          if (hpFrac < 0.4) {
+            ctx.moveTo(o.x + o.w * 0.68, o.y + 4); ctx.lineTo(o.x + o.w * 0.62, o.y + o.h * 0.6); ctx.lineTo(o.x + o.w * 0.72, o.y + o.h - 4);
+          }
+          ctx.stroke();
+        }
+        // Inline Wall HP Bar & Tag
+        ctx.fillStyle = 'rgba(2,6,23,0.9)'; ctx.fillRect(o.x + 10, o.y + o.h - 8, o.w - 20, 5);
+        ctx.fillStyle = hpFrac > 0.5 ? '#f59e0b' : '#f43f5e';
+        ctx.fillRect(o.x + 10, o.y + o.h - 8, (o.w - 20) * hpFrac, 5);
+        ctx.fillStyle = '#fef08a'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(`🧱 ${o.wallTag || '可摧毁高墙'} (${Math.ceil(o.hp)})`, o.x + o.w / 2, o.y - 6);
       } else if (o.type === 'barrel') {
         const cx = o.x + o.w / 2, cy = o.y + o.h / 2;
         ctx.fillStyle = '#450a0a'; ctx.beginPath(); ctx.arc(cx, cy, o.w * 0.48, 0, Math.PI * 2); ctx.fill();
@@ -6538,8 +7618,81 @@
       else if (u.kind === 'fort_turret') drawFortificationTurret(u);
       else if (u.kind === 'ally_train' || u.kind === 'enemy_train') drawArmoredTrain2D(u);
       else if (u.kind === 'enemy_destroyer') drawDestroyer2D(u);
+      else if (u.kind === 'redcoast_boss') drawRedCoastBoss2D(u);
       else if (u.kind === 'behemoth' || u.kind === 'enemy_behemoth') drawBehemoth(u);
       else drawTankBody(ctx, u, true);
+    }
+
+    function drawRedCoastBoss2D(u) {
+      const p3 = u.bossPhase === 3, p2 = u.bossPhase === 2;
+      const coreCol = p3 ? '#fb923c' : (p2 ? '#c084fc' : '#38bdf8');
+      ctx.save(); ctx.translate(u.x, u.y);
+
+      // Telegraphed EMP Ring (Phase 2+)
+      if (u.empCharge > 0) {
+        const pct = 1 - u.empCharge / Math.max(0.1, u.empChargeMax);
+        ctx.strokeStyle = 'rgba(192,132,252,0.85)'; ctx.lineWidth = 3; ctx.setLineDash([10, 6]);
+        ctx.beginPath(); ctx.arc(0, 0, u.empRadius, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = `rgba(244,63,94,${0.12 + pct * 0.22})`;
+        ctx.beginPath(); ctx.arc(0, 0, u.empRadius * pct, 0, Math.PI * 2); ctx.fill();
+      }
+      // Telegraphed Railgun Laser Sightline
+      if (u.railCharge > 0) {
+        const rPct = 1 - u.railCharge / Math.max(0.1, u.railChargeMax);
+        ctx.save(); ctx.rotate(u.railAngle);
+        ctx.strokeStyle = coreCol; ctx.lineWidth = 2 + rPct * 4.5; ctx.globalAlpha = 0.55 + rPct * 0.45;
+        ctx.setLineDash([16, 8]);
+        ctx.beginPath(); ctx.moveTo(46, 0); ctx.lineTo(660, 0); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+      }
+      // Fortress Lock Shield Halo OR Aegis Shield
+      if (!breachState.citadelBreached && getMap().id === 'redcoast') {
+        ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3.2; ctx.setLineDash([8, 5]);
+        ctx.beginPath(); ctx.arc(0, 0, 68, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+      } else if (u.armor > 0) {
+        ctx.strokeStyle = coreCol; ctx.lineWidth = 2.2; ctx.globalAlpha = 0.55;
+        ctx.beginPath(); ctx.arc(0, 0, 60, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1;
+      }
+
+      // Quad-Legged Spider-Track Outriggers + Armored Octagonal Core
+      ctx.save(); ctx.rotate(u.hullAngle);
+      for (const [fx, fy] of [[40, -36], [40, 36], [-40, -36], [-40, 36]]) {
+        ctx.strokeStyle = '#475569'; ctx.lineWidth = 7;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(fx, fy); ctx.stroke();
+        ctx.fillStyle = '#090d16'; ctx.fillRect(fx - 18, fy - 8, 36, 16);
+        ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 1.6; ctx.strokeRect(fx - 18, fy - 8, 36, 16);
+      }
+      ctx.fillStyle = '#181426';
+      ctx.beginPath();
+      ctx.moveTo(48, -22); ctx.lineTo(48, 22); ctx.lineTo(24, 36); ctx.lineTo(-34, 36);
+      ctx.lineTo(-48, 22); ctx.lineTo(-48, -22); ctx.lineTo(-34, -36); ctx.lineTo(24, -36);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 2.4; ctx.stroke();
+      // Glowing Rear Molten Reactor Core Weakpoint!
+      ctx.fillStyle = coreCol; ctx.beginPath(); ctx.arc(-42, 0, 12 + Math.sin(elapsed * 10) * 2, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      // Twin Split-Rail Electromagnetic Turret
+      ctx.save(); ctx.rotate(u.turretAngle);
+      const rec = u.recoil || 0;
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(8 - rec, -15, 58, 7); ctx.fillRect(8 - rec, 8, 58, 7);
+      ctx.fillStyle = coreCol; ctx.fillRect(14 - rec, -13, 46, 3); ctx.fillRect(14 - rec, 10, 46, 3);
+      ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.roundRect(-22, -19, 44, 38, 6); ctx.fill();
+      ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 2.2; ctx.stroke();
+      // Spinning Top Radar Bar
+      ctx.save(); ctx.rotate(elapsed * 3.2);
+      ctx.fillStyle = '#f43f5e'; ctx.fillRect(-20, -2.5, 40, 5);
+      ctx.restore();
+      ctx.restore();
+
+      const bw = 114, bx = -bw / 2, by = -62;
+      ctx.fillStyle = 'rgba(15,23,42,0.94)'; ctx.fillRect(bx - 1, by - 1, bw + 2, 14);
+      ctx.fillStyle = coreCol; ctx.fillRect(bx, by, bw * clamp(u.armor / Math.max(1, u.maxArmor), 0, 1), 4.5);
+      ctx.fillStyle = '#f43f5e'; ctx.fillRect(bx, by + 5.5, bw * clamp(u.hp / u.maxHp, 0, 1), 6);
+      ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#fde047';
+      ctx.fillText(`☠ 红岸零号·电磁磁轨泰坦 [P${u.bossPhase || 1}]`, 0, by - 6);
+      ctx.restore();
     }
 
     function drawArmoredTrain2D(u) {
@@ -7099,6 +8252,12 @@
         if (!sh.active || sh.hp <= 0) continue;
         ctx.fillStyle = '#fb7185'; ctx.fillRect(mx + sh.x * sx - 3.5, my + sh.y * sy - 3.5, 7, 7);
       }
+      for (const o of obstacles) {
+        if (o.type === 'highwall') {
+          ctx.fillStyle = o.isGate ? '#f43f5e' : '#f59e0b';
+          ctx.fillRect(mx + o.x * sx, my + o.y * sy - 1, Math.max(4, o.w * sx), Math.max(3, o.h * sy + 1));
+        }
+      }
       for (const c of ammoCrates) { ctx.fillStyle = c.def.color; ctx.fillRect(mx + c.x * sx - 2, my + c.y * sy - 2, 4, 4); }
       for (const a of allies) {
         ctx.fillStyle = a.kind === 'behemoth' ? '#facc15' : (a.kind === 'ally_train' ? '#22d3ee' : (a.isAir ? '#6ee7b7' : '#38bdf8'));
@@ -7108,6 +8267,11 @@
         if (e.kind === 'enemy_destroyer') {
           ctx.fillStyle = '#38bdf8';
           ctx.fillRect(mx + e.x * sx - 8, my + e.y * sy - 2.5, 16, 5);
+        } else if (e.kind === 'redcoast_boss') {
+          ctx.fillStyle = '#facc15';
+          ctx.beginPath(); ctx.arc(mx + e.x * sx, my + e.y * sy, 6.2, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#f43f5e';
+          ctx.beginPath(); ctx.arc(mx + e.x * sx, my + e.y * sy, 4.2, 0, Math.PI * 2); ctx.fill();
         } else {
           ctx.fillStyle = (e.kind === 'enemy_behemoth' || e.kind === 'enemy_train') ? '#fb7185' : (e.isAir ? '#f472b6' : '#f43f5e');
           ctx.beginPath(); ctx.arc(mx + e.x * sx, my + e.y * sy, (e.kind === 'enemy_behemoth' || e.kind === 'enemy_train') ? 4.6 : (e.isAir ? 3.2 : 2.5), 0, Math.PI * 2); ctx.fill();
@@ -7130,6 +8294,14 @@
           const shipPct = ship ? Math.ceil((ship.hp / Math.max(1, ship.maxHp)) * 100) : 0;
           const forts = allies.filter(a => a.kind === 'fort_turret' && a.isAntiShip).length;
           badges.push({ text: `⚓ 终极海战：击沉 055 驱逐舰（剩余血量 ${shipPct}% · 已建岸防 ${forts}/4 · 按[5]建岸防）`, bg: 'rgba(12,74,110,0.92)', fg: '#fde047' });
+        } else if (secDef && secDef.isRedCoastFinale) {
+          const cap = capturePoints.find(c => c.sector === secIdx);
+          const sh = strongholds.find(s => s.sector === secIdx);
+          const boss = enemies.find(e => e.kind === 'redcoast_boss');
+          const objA = cap && cap.owner === 'friendly' ? '✔ R5' : '◎ 占领R5';
+          const objB = sh && sh.hp <= 0 ? '✔ R6天线' : '✖ 毁R6天线';
+          const objC = !boss ? '✔ 零号Boss' : `☠ 斩杀零号(${Math.ceil(boss.hp / Math.max(1, boss.maxHp) * 100)}%)`;
+          badges.push({ text: `红岸终局目标：${objA} | ${objB} | ${objC}`, bg: 'rgba(69,10,26,0.92)', fg: '#fde047' });
         } else {
           const cap = capturePoints.find(c => c.sector === secIdx);
           const sh = strongholds.find(s => s.sector === secIdx);
@@ -7140,11 +8312,12 @@
         if (player.hp > 0) {
           const pt = getGroundTier(player.x, player.y);
           const ter = getTerrainAt(player.x, player.y);
-          const terTag = ter === 'road' ? ' · 柏油路加速' : (ter === 'mud' ? ' · 泥沼减速' : (ter === 'bush' ? ' · 林带隐蔽' : ''));
-          if (player.y < 440) badges.push({ text: `⚓ 海拔 +0m 北岸海港码头 · 按 [5] 建造岸防反舰工事重创海上驱逐舰!`, bg: 'rgba(12,74,110,0.88)', fg: '#7dd3fc' });
-          else if (pt === 0) badges.push({ text: `海拔 +0m 平原/东谷${terTag} · 禁仰射高台（可走东谷平推或沿坡登高）`, bg: 'rgba(69,26,3,0.86)', fg: '#fcd34d' });
-          else if (pt === 1) badges.push({ text: `海拔 +40m 盘山高台${terTag} · 可俯射A区与东谷(+12%) / 禁仰射峰顶`, bg: 'rgba(6,78,59,0.86)', fg: '#6ee7b7' });
-          else badges.push({ text: `海拔 +90m 峰顶制高点${terTag} · 全域高地俯射 (+12%)`, bg: 'rgba(113,63,18,0.88)', fg: '#fde047' });
+          const isRC = getMap().id === 'redcoast';
+          const terTag = ter === 'road' ? ' · 战备路加速' : (ter === 'mud' ? (isRC ? ' · 深雪减速' : ' · 泥沼减速') : (ter === 'bush' ? ' · 林带隐蔽' : ''));
+          if (!isRC && player.y < 440) badges.push({ text: `⚓ 海拔 +0m 北岸海港码头 · 按 [5] 建造岸防反舰工事重创海上驱逐舰!`, bg: 'rgba(12,74,110,0.88)', fg: '#7dd3fc' });
+          else if (pt === 0) badges.push({ text: isRC ? `海拔 +0m 雪林/冰峡谷${terTag} · 禁仰射山脊（贴崖底死角或进松林避险）` : `海拔 +0m 平原/东谷${terTag} · 禁仰射高台（可走东谷平推或沿坡登高）`, bg: 'rgba(69,26,3,0.86)', fg: '#fcd34d' });
+          else if (pt === 1) badges.push({ text: isRC ? `海拔 +48m 红岸雷达山脊${terTag} · 俯射冰峡与山脚(+12%) / 禁仰射主峰` : `海拔 +40m 盘山高台${terTag} · 可俯射A区与东谷(+12%) / 禁仰射峰顶`, bg: 'rgba(6,78,59,0.86)', fg: '#6ee7b7' });
+          else badges.push({ text: isRC ? `📡 海拔 +105m 红岸雷达主峰${terTag} · 全域高地俯射 (+12%)` : `海拔 +90m 峰顶制高点${terTag} · 全域高地俯射 (+12%)`, bg: 'rgba(113,63,18,0.88)', fg: '#fde047' });
         }
       }
       if (player.hp > 0 && isOutOfCombatZone(player)) {
@@ -7164,8 +8337,11 @@
         ctx.fillText(cheatMode ? '武器已锁定 · 请退回当前激活战区继续作战' : '越界持续扣除 50 血/秒 · 武器已锁定 · 请立即向南撤回!', VIEW_W / 2, by + 44);
         ctx.restore();
       }
+      if (breachState.assaultTimer > 0) {
+        badges.push({ text: `⚡ 【${breachState.label || '堡垒突入'}】全军 +22%移速 / +20%火力 (${breachState.assaultTimer.toFixed(1)}s)`, bg: 'rgba(146,64,14,0.94)', fg: '#fef08a' });
+      }
       if (cheatMode) {
-        badges.push({ text: '⚡ 作弊模式开启 · 无限血甲 · 无限弹药(R换弹) · 最高射速', bg: 'rgba(113,63,18,0.92)', fg: '#fef08a' });
+        badges.push({ text: `⚡ 作弊模式：0秒冷却/免费支援 · 5秒防崩溃额度 ${getCheatQuotaLeft()}/${CHEAT_WINDOW_MAX}`, bg: 'rgba(113,63,18,0.92)', fg: '#fef08a' });
       }
       if (player.hp > 0 && player.mods && !cheatMode) {
         const dmgList = [];
@@ -7214,6 +8390,39 @@
         ctx.fillStyle = b.fg; ctx.fillText(b.text, 18, y + 14);
       });
       ctx.restore();
+
+      // Dedicated Top-Center Final Boss Health & Phase HUD Bar (Red Coast-0 Titan!)
+      const rcBoss = enemies.find(e => e.kind === 'redcoast_boss' && e.hp > 0);
+      if (rcBoss) {
+        ctx.save();
+        const bw = Math.min(410, VIEW_W - 220), bh = 52;
+        const bx = VIEW_W >= 960 ? Math.min(VIEW_W - 170 - bw, Math.max(418, (VIEW_W - bw) / 2 + 85)) : (VIEW_W - bw) / 2;
+        const by = document.fullscreenElement ? 50 : 10;
+        const pCol = rcBoss.bossPhase === 3 ? '#fb923c' : (rcBoss.bossPhase === 2 ? '#c084fc' : '#38bdf8');
+        const pName = rcBoss.bossPhase === 3 ? '三阶段 · 熔核暴走' : (rcBoss.bossPhase === 2 ? '二阶段 · EMP蜂群' : '一阶段 · 磁轨警戒');
+        ctx.fillStyle = 'rgba(15,10,24,0.92)'; ctx.fillRect(bx, by, bw, bh);
+        ctx.strokeStyle = pCol; ctx.lineWidth = 2; ctx.strokeRect(bx, by, bw, bh);
+        ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left'; ctx.fillStyle = '#fde047';
+        ctx.fillText(`☠ 红岸零号 · 电磁磁轨泰坦`, bx + 10, by + 15);
+        ctx.textAlign = 'right'; ctx.fillStyle = pCol;
+        ctx.fillText(`${pName}  ${Math.ceil(rcBoss.hp)}/${rcBoss.maxHp}`, bx + bw - 10, by + 15);
+        // Shield Bar + HP Bar with 65% & 30% Phase Threshold Notches
+        const barX = bx + 10, barW = bw - 20;
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(barX, by + 20, barW, 5);
+        ctx.fillStyle = pCol; ctx.fillRect(barX, by + 20, barW * clamp(rcBoss.armor / Math.max(1, rcBoss.maxArmor), 0, 1), 5);
+        ctx.fillStyle = '#1e1b2e'; ctx.fillRect(barX, by + 27, barW, 10);
+        ctx.fillStyle = '#f43f5e'; ctx.fillRect(barX, by + 27, barW * clamp(rcBoss.hp / Math.max(1, rcBoss.maxHp), 0, 1), 10);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(barX + barW * 0.65, by + 26, 2, 12);
+        ctx.fillRect(barX + barW * 0.30, by + 26, 2, 12);
+        ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillStyle = (!breachState.citadelBreached && getMap().id === 'redcoast') ? '#fde047' : '#cbd5e1';
+        const hint = (!breachState.citadelBreached && getMap().id === 'redcoast')
+          ? '🔒 要塞高墙封锁中（Boss 减伤 55%）— 摧毁高墙触发【堡垒突入】破盾！'
+          : '⚡ 绕背猛攻发光熔核享 2.25×~2.5× 暴击 · 注意躲避磁轨激光与 EMP 红紫圈！';
+        ctx.fillText(hint, bx + bw / 2, by + 48);
+        ctx.restore();
+      }
     }
 
     // ==================== HUD & DEPLOY BAR SYNC ====================
@@ -7242,6 +8451,11 @@
         if (secDef && secDef.isNavalFinale) {
           const ship = enemies.find(e => e.kind === 'enemy_destroyer');
           hudCaps.textContent = ship ? `舰${Math.ceil((ship.hp / Math.max(1, ship.maxHp)) * 100)}%` : '已击沉';
+        } else if (secDef && secDef.isRedCoastFinale) {
+          const capOk = capturePoints.some(c => c.sector === secIdx && c.owner === 'friendly') ? 1 : 0;
+          const shOk = strongholds.some(s => s.sector === secIdx && s.hp <= 0) ? 1 : 0;
+          const bossOk = !enemies.some(e => e.kind === 'redcoast_boss' && e.hp > 0) ? 1 : 0;
+          hudCaps.textContent = `${capOk + shOk + bossOk}/3`;
         } else {
           const capOk = capturePoints.some(c => c.sector === secIdx && c.owner === 'friendly') ? 1 : 0;
           const shOk = strongholds.some(s => s.sector === secIdx && s.hp <= 0) ? 1 : 0;
@@ -7302,12 +8516,12 @@
     function updateDeployButtonStates() {
       for (const k of Object.keys(SUPPORT_DEFS)) {
         const el = depEls[k];
-        const cd = supportCds[k];
-        const maxCd = getSupportCd(k);
+        const cd = cheatMode ? 0 : supportCds[k];
+        const maxCd = Math.max(0.1, getSupportCd(k));
         const cost = getSupportCost(k);
         const atCap = getSupportCount(k) >= getSupportCap(k);
         el.cd.style.height = cd > 0 ? `${clamp((cd / maxCd) * 100, 0, 100)}%` : '0%';
-        el.cost.textContent = cd > 0 ? `${cd.toFixed(0)}s` : (atCap ? '满' : `${cost}`);
+        el.cost.textContent = cd > 0 ? `${cd.toFixed(0)}s` : (atCap ? '满' : (cheatMode ? '免费' : `${cost}`));
         el.btn.style.opacity = (points >= cost && cd <= 0 && !atCap) ? '1' : '0.52';
       }
     }
@@ -7427,6 +8641,12 @@
           const bx = o.x + o.w / 2, by = o.y + o.h / 2;
           if (dist(wx, wy, bx, by) <= 26) {
             return { x: bx, y: by, target: { x: bx, y: by, hp: o.hp, isBarrel: true, name: '油罐[爆]' }, name: '油罐[爆]' };
+          }
+        } else if (o.type === 'highwall') {
+          if (wx >= o.x - 10 && wx <= o.x + o.w + 10 && wy >= o.y - 10 && wy <= o.y + o.h + 10) {
+            const bx = clamp(wx, o.x + 12, o.x + o.w - 12), by = o.y + o.h / 2;
+            const nm = `🧱 ${o.wallTag || '可摧毁高墙'}`;
+            return { x: bx, y: by, target: { x: bx, y: by, hp: o.hp, isWall: true, name: nm }, name: nm };
           }
         }
       }
@@ -7611,7 +8831,7 @@
         glCanvas.width = VIEW_W; glCanvas.height = VIEW_H;
         if (player) {
           const ph = getWorldHeight(player.x, player.y);
-          if (isBreakthrough() && player.y < 440) {
+          if (isBreakthrough() && getMap().id === 'ascension' && player.y < 440) {
             cam3dPos.x = player.x; cam3dPos.y = 328 * cam3dZoom; cam3dPos.z = 515;
             cam3dTarget.x = player.x; cam3dTarget.y = 12; cam3dTarget.z = 195;
           } else {
@@ -7643,11 +8863,13 @@
           player.hp = player.maxHp;
           player.armor = player.maxArmor;
           player.repairCd = 0; player.smokeCd = 0; player.missileCd = 0; player.apsCd = 0;
+          for (const k in supportCds) supportCds[k] = 0;
+          cheatTriggerLog = [];
           if (!player.specialAmmo) {
             cheatAmmoIdx = 0;
             player.specialAmmo = { def: SPECIAL_AMMO[0], count: 999 };
           }
-          addPopup(player.x, player.y - 42, '⚡ 作弊模式开启：无限血甲 · 无限弹药 · 最高射速!', '#facc15');
+          addPopup(player.x, player.y - 42, '⚡ 作弊模式开启：0秒冷却(5秒限10次) · 无限血弹 · 免费支援!', '#facc15');
         } else {
           if (player.specialAmmo && player.specialAmmo.count > 12) {
             player.specialAmmo.count = player.specialAmmo.def.count;
