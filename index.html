@@ -442,6 +442,13 @@
 .border-amber-400\/70 { border-color: rgba(251, 191, 36, 0.70); }
 .bg-amber-600\/90 { background-color: rgba(217, 119, 6, 0.90); }
 .hover\:bg-amber-500:hover { background-color: #f59e0b; }
+.border-cyan-400\/50 { border-color: rgba(34, 211, 238, 0.50); }
+.border-cyan-300 { border-color: #67e8f9; }
+.bg-cyan-600\/95 { background-color: rgba(8, 145, 178, 0.95); }
+.hover\:bg-cyan-500:hover { background-color: #06b6d4; }
+.bg-rose-600\/95 { background-color: rgba(225, 29, 72, 0.95); }
+.border-rose-300 { border-color: #fda4af; }
+.bottom-12 { bottom: 3.25rem; }
 
   </style>
   <style>
@@ -629,7 +636,7 @@
         <span class="inline-flex items-center gap-1.5 font-semibold text-[var(--foreground)]">
           <span class="inline-block w-2.5 h-2.5 rounded-sm bg-[var(--primary)]"></span>
           <span id="hud-wave">战前整备车库</span>
-          <span id="hud-ver-badge" class="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-mono text-[10px]">v1.3</span>
+          <span id="hud-ver-badge" class="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-mono text-[10px]">v1.4</span>
         </span>
         <span class="text-[var(--muted-foreground)]">兵力 <strong id="hud-tickets" class="text-[var(--success)] font-mono">16票</strong></span>
         <span class="text-[var(--muted-foreground)]">积分 <strong id="hud-pts" class="text-[var(--warning)] font-mono">150</strong></span>
@@ -661,6 +668,10 @@
         <button id="btn-touch-toggle" type="button" title="开关触屏虚拟摇杆（平板/触屏电脑可用）"
           class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-[var(--foreground)] text-xs cursor-pointer transition-colors">
           触控盘
+        </button>
+        <button id="btn-unstuck" type="button" title="脱离卡死 [L]：连续 5 秒无法移动时可传回当前战区默认出生点（60秒冷却；本图累计第3次起清空全部友军与积分）"
+          class="px-2 py-0.5 rounded border border-cyan-400/50 bg-[var(--card)] hover:bg-[var(--secondary)] text-cyan-300 text-xs cursor-pointer transition-colors">
+          脱离卡死 [L]
         </button>
         <button id="btn-hangar" type="button" title="返回车库改装载具、炮塔与主炮 (H)"
           class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-[var(--foreground)] text-xs cursor-pointer transition-colors">
@@ -799,12 +810,12 @@
       <!-- Version Stamp & Update Notes Strip (Always Visible in Hangar!) -->
       <div class="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-md border border-emerald-500/35 bg-emerald-950/30 text-[11px] leading-snug">
         <div class="flex items-center gap-2 flex-wrap">
-          <span class="px-1.5 py-0.5 rounded bg-emerald-500/25 border border-emerald-400/60 text-emerald-300 font-mono font-bold">当前版本 v1.3</span>
-          <span class="text-slate-200 font-semibold">联合战役 · 跨海大桥接地校准版</span>
+          <span class="px-1.5 py-0.5 rounded bg-emerald-500/25 border border-emerald-400/60 text-emerald-300 font-mono font-bold">当前版本 v1.4</span>
+          <span class="text-slate-200 font-semibold">联合战役 · 防卡死脱障与天启平衡版</span>
           <span class="text-slate-400 font-mono">2026.12.29</span>
         </div>
         <div class="text-slate-300">
-          更新：① 彻底修复跨海大桥中段 3D 悬浮/穿模与高度断层，新增南北桥头平滑引桥斜坡与高架钢桥面 ② 统一 BRIDGE_GEO 视觉与碰撞边界，断栏警示带与坠海判定像素级对齐 ③ 补齐爆破车六轮底盘、车辆接地阴影、深海桥墩及 055-II 驱逐舰真实海面吃水！
+          更新：① 修复复活卡进障碍物与圆心嵌入死锁，新增安全复活环形选点 ② 新增「脱离卡死 [L]」：原地无法移动满 5 秒可传回战区出生点（60秒冷却；前 2 次友军位置与积分不变，本图第 3 次起清空全部友军与积分）③ 天启坦克升阶门槛提至 1000 分且无额外赠品，常规图第 3 阶段+/跨海大桥爆破车被毁警戒后解锁，进入新图第 1 阶段自动清除并恢复 99A 主坦；小幅强化烈焰双管重坦衔接梯队！
         </div>
       </div>
     </div>
@@ -827,7 +838,7 @@
         <!-- Pause Overlay -->
         <div id="overlay-pause" class="hidden absolute inset-0 z-30 flex flex-col items-center justify-center p-4 text-center bg-black/65 backdrop-blur-[1px]">
           <div class="text-lg font-bold text-white tracking-widest mb-2">战斗暂停</div>
-          <p class="text-xs text-slate-300 mb-3">WASD驾驶 · 鼠标点击瞄准开火 · Q修/E烟/F导弹/空APS · 5~8部署 · T巡航/G炮兵/B巨兽/X列车 · V切2D/3D</p>
+          <p class="text-xs text-slate-300 mb-3">WASD驾驶 · 鼠标点击瞄准开火 · Q修/E烟/F导弹/空APS · 5~8部署 · T巡航/G炮兵/B巨兽/X列车 · V切2D/3D · L脱离卡死</p>
           <div class="flex items-center gap-2">
             <button id="btn-resume" type="button"
               class="px-5 py-1.5 rounded-md font-semibold text-xs bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
@@ -869,6 +880,12 @@
         <button id="btn-field-refit" type="button"
           class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-30 px-4 py-1.5 rounded-full bg-emerald-600/95 hover:bg-emerald-500 border border-emerald-300 text-white font-semibold text-xs shadow-lg cursor-pointer transition-all">
           🔧 战地维修改装 [U]（每次改装 -100分）
+        </button>
+
+        <!-- Floating Unstuck Prompt (visible only after 5s stuck and cooldown ready) -->
+        <button id="btn-stuck-float" type="button"
+          class="hidden absolute bottom-12 left-1/2 -translate-x-1/2 z-30 px-4 py-1.5 rounded-full bg-cyan-600/95 hover:bg-cyan-500 border border-cyan-300 text-white font-semibold text-xs shadow-lg cursor-pointer transition-all">
+          🧭 检测到卡死 · 点击脱离卡死 [L]（传回出生点）
         </button>
 
         <!-- In-Match Field Refit Overlay (Preserves Sector/Wave Progress!) -->
@@ -1194,16 +1211,16 @@
       },
       {
         id: 'twin_heavy', name: '烈焰 双管重坦', short: '双管重坦', role: '积分360', unlockCost: 360,
-        desc: '【积分升级】主炮双管齐射(每次2发并行重弹!) · 1780血/680甲',
-        hp: 1780, armor: 680, speed: 138, turnSpeed: 2.15,
-        hullW: 58, hullH: 40, frontRed: 0.72, sideRed: 0.42, rearMult: 1.42,
-        dmgMult: 0.84, penBonus: 0.08, reloadMult: 1.02, capBonus: 1.1,
-        apsCharges: 5, skillCdMult: 0.96, twinShot: true, airDmgMult: 1.0, stealthLock: 1.0, subCdMult: 0.90,
+        desc: '【积分升级】主炮双管齐射(伤害提升/穿深+12%) · 2150血/820甲/75%正减/6发APS，稳接天启前线重坦',
+        hp: 2150, armor: 820, speed: 148, turnSpeed: 2.25,
+        hullW: 58, hullH: 40, frontRed: 0.75, sideRed: 0.46, rearMult: 1.38,
+        dmgMult: 0.94, penBonus: 0.12, reloadMult: 0.96, capBonus: 1.2,
+        apsCharges: 6, skillCdMult: 0.92, twinShot: true, airDmgMult: 1.0, stealthLock: 1.0, subCdMult: 0.85,
         color: '#991b1b', dark: '#450a0a', accent: '#fb923c', wheeled: false,
       },
       {
-        id: 'apocalypse', name: '天启坦克 · 终极战神', short: '天启坦克', role: '后期900', unlockCost: 900, minStage: 2,
-        desc: '【900分终极晋升 · 2区+】3400血/1450甲 · 双管152mm+肩部自动导弹 · 左右反导+纳米自修 · 晋升赠友坦/武直/+4票!',
+        id: 'apocalypse', name: '天启坦克 · 终极战神', short: '天启坦克', role: '终极1000', unlockCost: 1000, minStage: 3,
+        desc: '【1000分终极晋升 · 第3阶段+/跨海爆破车被毁警戒后】3400血/1450甲 · 双管152mm+肩部导弹 · 左右反导+纳米自修（无额外赠品 · 换图第1阶段重置）',
         hp: 3400, armor: 1450, speed: 128, turnSpeed: 1.95,
         hullW: 74, hullH: 48, frontRed: 0.80, sideRed: 0.56, rearMult: 1.32,
         dmgMult: 1.18, penBonus: 0.16, reloadMult: 0.92, capBonus: 2.0,
@@ -1950,6 +1967,8 @@
     const btnAutoAim = document.getElementById('btn-auto-aim');
     const btnDriveMode = document.getElementById('btn-drive-mode');
     const btnTouchToggle = document.getElementById('btn-touch-toggle');
+    const btnUnstuck = document.getElementById('btn-unstuck');
+    const btnStuckFloat = document.getElementById('btn-stuck-float');
     const btnHangar = document.getElementById('btn-hangar');
     const btnPause = document.getElementById('btn-pause');
     const btnSound = document.getElementById('btn-sound');
@@ -2059,6 +2078,12 @@
     let cheatTriggerLog = [];
     const CHEAT_WINDOW_SEC = 5.0;
     const CHEAT_WINDOW_MAX = 10;
+    const UNSTUCK_STUCK_SEC = 5.0;
+    const UNSTUCK_CD_SEC = 60.0;
+    const UNSTUCK_PENALTY_USES = 3;
+    let unstuckCd = 0;
+    let mapUnstuckUses = 0;
+    let lastUnstuckUiKey = '';
 
     let weatherIdx = 0;
     let weatherDrops = [];
@@ -2627,6 +2652,39 @@
     }
 
     // ==================== HANGAR UI & LIVE PREVIEW ====================
+    function getVehicleStageGate(v) {
+      if (!v) return null;
+      if (v.id === 'apocalypse' || v.isPlayerBehemoth) {
+        if (getMap().id === 'bridge_assault') {
+          if (!bridgeState.demoFailed) {
+            return {
+              badge: '🔒警戒后解锁',
+              shortBtn: '爆破车被毁警戒后',
+              reason: '跨海大桥无分阶段：需友军【爆破工程车】被摧毁并进入警戒阶段后，方可切换天启坦克！',
+            };
+          }
+          return null;
+        }
+        const needStage = v.minStage || 3;
+        if (stageNum < needStage) {
+          return {
+            badge: `🔒第${needStage}阶段+`,
+            shortBtn: `第${needStage}阶段/波解锁`,
+            reason: `「${v.name}」为终极载具：当前地图需推进至第 ${needStage} 阶段/波次后方可解锁！`,
+          };
+        }
+        return null;
+      }
+      if (v.minStage && stageNum < v.minStage) {
+        return {
+          badge: `🔒第${v.minStage}阶段+`,
+          shortBtn: `第${v.minStage}阶段/波解锁`,
+          reason: `「${v.name}」需推进至第 ${v.minStage} 阶段/波次后解锁！`,
+        };
+      }
+      return null;
+    }
+
     function renderHangarUI() {
       const veh = VEHICLES[selectedVehIdx];
       const turret = TURRETS[selectedTurretIdx];
@@ -2634,7 +2692,7 @@
 
       previewTitle.textContent = `${veh.short} · ${turret.short} · ${gun.short}`;
       hangarVehDesc.textContent = (veh.unlockCost > 0 && !cheatMode)
-        ? `🔒 ${veh.desc}（${veh.minStage ? `推进至第${veh.minStage}区/波后` : '局内'}进维修站 [U] 攒 ${veh.unlockCost} 分升阶；开作弊可直接试驾）`
+        ? `🔒 ${veh.desc}（${veh.isPlayerBehemoth ? '常规图第3阶段+/跨海爆破车被毁警戒后' : (veh.minStage ? `第${veh.minStage}阶段+` : '局内')}进维修站 [U] 消耗 ${veh.unlockCost} 分升阶；开作弊可直接试驾）`
         : veh.desc;
       hangarTurretDesc.textContent = turret.desc;
       hangarGunDesc.textContent = gun.desc;
@@ -2642,7 +2700,7 @@
       vehicleGrid.innerHTML = VEHICLES.map((v, i) => {
         const sel = i === selectedVehIdx;
         const locked = v.unlockCost > 0 && !cheatMode;
-        const badgeText = locked ? (v.minStage ? `🔒后期${v.unlockCost}` : `🔒${v.unlockCost}分`) : (v.unlockCost > 0 ? '⚡已解锁' : v.role);
+        const badgeText = locked ? (v.isPlayerBehemoth ? `🔒终极${v.unlockCost}` : (v.minStage ? `🔒第${v.minStage}段+${v.unlockCost}` : `🔒${v.unlockCost}分`)) : (v.unlockCost > 0 ? '⚡已解锁' : v.role);
         return `
           <button type="button" data-veh="${i}" class="veh-card text-left px-2 py-1 rounded-md border transition-colors cursor-pointer ${
             sel
@@ -2797,9 +2855,12 @@
       overlayRespawn.classList.add('hidden');
       overlayRefit.classList.add('hidden');
       btnFieldRefit.classList.add('hidden');
+      btnStuckFloat.classList.add('hidden');
+      lastUnstuckUiKey = '';
       hudWave.textContent = '战前整备车库';
       applyDockMode();
       renderHangarUI();
+      updateUnstuckUI();
     }
 
     // ==================== IN-MATCH FIELD REFIT STATION MODAL ====================
@@ -2846,17 +2907,19 @@
     function renderRefitModal() {
       const changed = isRefitChanged();
       const targetVeh = VEHICLES[refitDraft.veh];
-      const stageLocked = !!(targetVeh && targetVeh.minStage && stageNum < targetVeh.minStage && !cheatMode && !unlockedVehs.has(targetVeh.id));
+      const stageGate = (!cheatMode && targetVeh && !unlockedVehs.has(targetVeh.id)) ? getVehicleStageGate(targetVeh) : null;
+      const stageLocked = !!stageGate;
       const needsUnlock = targetVeh && targetVeh.unlockCost > 0 && !unlockedVehs.has(targetVeh.id);
       const cost = getRefitCost();
       const canAfford = !stageLocked && points >= cost;
       refitPtsBadge.textContent = `当前积分: ${points} · ${cheatMode ? '作弊免扣分' : (needsUnlock ? `升阶解锁 ${cost}分` : `常规改装 ${REFIT_COST}分`)}`;
 
       refitVehGrid.innerHTML = VEHICLES.map((v, i) => {
-        const isStageBlk = !!(v.minStage && stageNum < v.minStage && !cheatMode && !unlockedVehs.has(v.id));
+        const vGate = (!cheatMode && !unlockedVehs.has(v.id)) ? getVehicleStageGate(v) : null;
+        const isStageBlk = !!vGate;
         const isLocked = v.unlockCost > 0 && !unlockedVehs.has(v.id) && !cheatMode;
         const isSel = i === refitDraft.veh;
-        const subLbl = isStageBlk ? `🔒 后期(第${v.minStage}区+)` : (isLocked ? `🔒 ${v.unlockCost}分升阶` : (v.unlockCost > 0 ? '★ 已解锁' : v.role));
+        const subLbl = isStageBlk ? vGate.badge : (isLocked ? `🔒 ${v.unlockCost}分升阶` : (v.unlockCost > 0 ? '★ 已解锁' : v.role));
         return `
         <button type="button" data-rveh="${i}" class="px-2 py-1 rounded border text-left cursor-pointer ${
           isSel
@@ -2899,9 +2962,9 @@
         btnRefitConfirm.disabled = false;
         btnRefitConfirm.style.opacity = '1';
       } else if (stageLocked) {
-        refitStatus.textContent = `🔒 「${targetVeh.name}」为后期终极载具，需推进至第 ${targetVeh.minStage} 战区/波次后解锁！`;
+        refitStatus.textContent = `🔒 ${stageGate.reason}`;
         refitStatus.className = 'text-rose-400 font-mono font-semibold';
-        btnRefitConfirm.textContent = `第${targetVeh.minStage}区/波解锁`;
+        btnRefitConfirm.textContent = stageGate.shortBtn;
         btnRefitConfirm.disabled = true;
         btnRefitConfirm.style.opacity = '0.45';
       } else if (!canAfford) {
@@ -2916,7 +2979,7 @@
         refitStatus.textContent = cheatMode
           ? `作弊模式免费换装「${targetVeh.name}」并回满血甲!`
           : (needsUnlock && targetVeh.isPlayerBehemoth
-            ? `消耗 900 分晋升天启战神：解锁左右反导+肩部追踪导弹+纳米自修，并免费附赠友坦+武直护航 & 兵力+4票!`
+            ? `消耗 1000 分晋升天启坦克：双管152mm+左右反导+肩部导弹+纳米自修（无额外赠品，换图重置）!`
             : (needsUnlock ? `消耗 ${cost} 积分解锁并立即换驾「${targetVeh.name}」!` : `确认改装将消耗 ${cost} 积分，并补满血甲与弹匣`));
         refitStatus.className = needsUnlock ? 'text-amber-300 font-mono font-semibold' : 'text-emerald-300 font-mono';
         btnRefitConfirm.textContent = cost > 0 ? (needsUnlock ? `升阶换装 (-${cost}分)` : `确认改装 (-${cost}分)`) : '确认改装 (免费)';
@@ -2934,7 +2997,7 @@
       const changed = isRefitChanged();
       if (!changed) { closeFieldRefit(); return; }
       const targetVeh = VEHICLES[refitDraft.veh];
-      if (targetVeh && targetVeh.minStage && stageNum < targetVeh.minStage && !cheatMode && !unlockedVehs.has(targetVeh.id)) {
+      if (!cheatMode && targetVeh && !unlockedVehs.has(targetVeh.id) && getVehicleStageGate(targetVeh)) {
         renderRefitModal();
         return;
       }
@@ -2980,11 +3043,7 @@
         shake = Math.max(shake, 0.55);
         spawnSparks(player.x, player.y, '#facc15', 34, 240);
         if (!wasApocUnlocked) {
-          // 900-Point Apex Promotion Bonus Package: +4 Force Tickets + Free Escort MBT + Free WZ-10 Air Escort!
-          changeTickets(4, player.x, player.y - 72, '★ 天启晋升礼包：兵力 +4票!');
-          spawnAllyTank(clamp(player.x - 86, 80, WORLD_W - 80), clamp(player.y + 34, 270, WORLD_H - 80));
-          spawnAllyHeli(clamp(player.x + 70, 120, WORLD_W - 120), Math.min(WORLD_H - 40, player.y + 180));
-          addPopup(player.x, player.y - 48, `★ 900分终极晋升：天启战神 + 友坦&武直护航入场! ★`, '#facc15');
+          addPopup(player.x, player.y - 48, `★ 1000分晋升天启坦克（无额外赠品）! ★`, '#facc15');
         } else {
           addPopup(player.x, player.y - 48, `★ 换驾「${veh.name}」! ★`, '#facc15');
         }
@@ -3146,7 +3205,7 @@
       audio.siren();
       audio.horn();
       shake = Math.max(shake, 0.95);
-      addPopup(x, y - 54, '🚨 爆破车已被炸毁！只能靠主炮/战略支援强拆重型峡谷石门！', '#f43f5e');
+      addPopup(x, y - 54, '🚨 爆破车已被炸毁！进入警戒阶段：天启坦克已开放 1000 分升阶！需强拆重型峡谷石门！', '#f43f5e');
       spawnEnemyDestroyer(true);
       spawnEnemyBehemoth(820, 560);
       ['heavy', 'atgm', 'heli', 'mbt'].forEach(k => { if (enemies.length < 20) spawnEnemy(k); });
@@ -3611,6 +3670,7 @@
         autoApsCdL: 0, autoApsCdR: 0, shoulderPodCd: 1.5,
         armorDisabledTimer: 0, regenSuppressTimer: 0,
         spawnShield: 2.5,
+        stuckTimer: 0, stuckGraceTimer: 0, stuckAnchorX: x, stuckAnchorY: y,
         lockTarget: null, lockProgress: 0, lockBeeped: false,
         treadPhase: 0, isPlayer: true, side: 'friendly', isAir: false,
       };
@@ -3634,9 +3694,11 @@
       }
       allies = [];
       for (const k in supportCds) supportCds[k] = 0;
+      unstuckCd = 0;
+      mapUnstuckUses = 0;
       startStage(1, true);
       if (fallbackMsg && player) {
-        addPopup(player.x, player.y - 44, `已驾驶 99A 出击 · 攒够积分进维修站 [U] 升阶「${pickedVeh.short}」!`, '#fde047');
+        addPopup(player.x, player.y - 44, `已驾驶 99A 出击 · 满足条件后进维修站 [U] 消耗 ${pickedVeh.unlockCost} 分升阶「${pickedVeh.short}」!`, '#fde047');
       }
     }
 
@@ -3666,6 +3728,18 @@
       stageNum = num;
       const map = getMap();
       const diff = getDiff();
+      let apocResetNotice = false;
+      if (fullReset || num === 1) {
+        unstuckCd = 0;
+        mapUnstuckUses = 0;
+        if (!cheatMode) {
+          unlockedVehs.delete('apocalypse');
+          if (VEHICLES[selectedVehIdx] && VEHICLES[selectedVehIdx].isPlayerBehemoth) {
+            selectedVehIdx = 0;
+            apocResetNotice = true;
+          }
+        }
+      }
 
       if (fullReset) {
         obstacles = map.obstacles.map(o => ({ ...o, maxHp: o.hp || 999 }));
@@ -3764,8 +3838,13 @@
         const cdScale = veh.skillCdMult * diff.playerCdMult;
         player.veh = veh; player.turret = turret; player.gun = gun;
         player.maxHp = veh.hp; player.maxArmor = totalArmor;
-        player.hp = Math.min(player.maxHp, Math.max(player.hp, 1) + Math.round(player.maxHp * diff.waveHeal));
+        player.radius = veh.isPlayerBehemoth ? 24 : (Math.max(veh.hullW, veh.hullH) * 0.44);
+        player.hp = apocResetNotice ? player.maxHp : Math.min(player.maxHp, Math.max(player.hp, 1) + Math.round(player.maxHp * diff.waveHeal));
         player.armor = player.maxArmor;
+        player.stuckTimer = 0;
+        player.stuckGraceTimer = 0;
+        player.stuckAnchorX = player.x;
+        player.stuckAnchorY = player.y;
         player.maxAmmo = gun.magSize;
         player.ammo = gun.magSize;
         player.magReloading = false;
@@ -3845,7 +3924,11 @@
             spawnRedCoastBoss(820, 285, true);
             if (difficultyKey !== 'easy') spawnEnemyTrain(135);
             // Bring lagging player/allies up to D-Sector Core staging gate
-            if (player && player.y > 760) { player.x = WORLD_W / 2; player.y = 690; }
+            if (player && player.y > 760) {
+              player.x = WORLD_W / 2; player.y = 690;
+              player.stuckAnchorX = player.x; player.stuckAnchorY = player.y;
+              player.stuckTimer = 0; player.stuckGraceTimer = 0;
+            }
             for (const a of allies) {
               if (!a.isAir && a.kind !== 'fort_turret' && a.kind !== 'ally_train' && a.y > 820) {
                 a.x = clamp(WORLD_W / 2 + (Math.random() - 0.5) * 260, 260, WORLD_W - 260);
@@ -3864,7 +3947,11 @@
         } else if (stageNum === 4) {
           spawnEnemyDestroyer();
           // Bring player & lagging ground allies near the North Coast staging ridge if far south
-          if (player && player.y > 540) { player.x = WORLD_W / 2; player.y = 375; }
+          if (player && player.y > 540) {
+            player.x = WORLD_W / 2; player.y = 375;
+            player.stuckAnchorX = player.x; player.stuckAnchorY = player.y;
+            player.stuckTimer = 0; player.stuckGraceTimer = 0;
+          }
           for (const a of allies) {
             if (!a.isAir && a.kind !== 'fort_turret' && a.kind !== 'ally_train' && a.y > 680) {
               a.x = clamp(WORLD_W / 2 + (Math.random() - 0.5) * 260, 260, WORLD_W - 260);
@@ -3893,24 +3980,19 @@
       overlayResult.classList.add('hidden');
       overlayRefit.classList.add('hidden');
       btnFieldRefit.classList.add('hidden');
+      btnStuckFloat.classList.add('hidden');
+      lastUnstuckUiKey = '';
       dockVehName.textContent = `${player.veh.short} · ${player.turret.short} · ${player.gun.short}`;
       glCanvas.style.display = (renderMode === '3d' && GL3D.ready) ? 'block' : 'none';
       glCanvas.classList.toggle('hidden', renderMode !== '3d' || !GL3D.ready);
       applyDockMode();
       syncCanvasViewport();
-      updateCamera(1);
-      // Immediately snap 3D camera onto the player so there is zero camera lag or drift!
-      if (player) {
-        const ph = getWorldHeight(player.x, player.y);
-        if (isBreakthrough() && map.id === 'ascension' && player.y < 440) {
-          cam3dPos.x = player.x; cam3dPos.y = 325 * cam3dZoom; cam3dPos.z = 515;
-          cam3dTarget.x = player.x; cam3dTarget.y = 12; cam3dTarget.z = 195;
-        } else {
-          cam3dPos.x = player.x; cam3dPos.y = ph + 265 * cam3dZoom; cam3dPos.z = player.y + 315 * cam3dZoom;
-          cam3dTarget.x = player.x; cam3dTarget.y = ph + 12; cam3dTarget.z = player.y - 80;
-        }
+      snapCameraToPlayer();
+      if (apocResetNotice && player) {
+        addPopup(player.x, player.y - 62, '⚠ 进入新地图第1阶段：天启坦克已清除，恢复初始载具「99A 主坦」!', '#fbbf24');
       }
       updateHUD();
+      updateUnstuckUI();
       draw();
       canvas.focus();
     }
@@ -4097,6 +4179,86 @@
       addPopup(player.x, player.y - 34, cheatMode ? '主动防御 APS 启动 (∞发/0s冷却)' : `主动防御 APS 启动 (${player.apsCharges}发)`, '#38bdf8');
     }
 
+    function snapCameraToPlayer() {
+      updateCamera(1);
+      if (player) {
+        const map = getMap();
+        const ph = getWorldHeight(player.x, player.y);
+        if (isBreakthrough() && map.id === 'ascension' && player.y < 440) {
+          cam3dPos.x = player.x; cam3dPos.y = 325 * cam3dZoom; cam3dPos.z = 515;
+          cam3dTarget.x = player.x; cam3dTarget.y = 12; cam3dTarget.z = 195;
+        } else {
+          cam3dPos.x = player.x; cam3dPos.y = ph + 265 * cam3dZoom; cam3dPos.z = player.y + 315 * cam3dZoom;
+          cam3dTarget.x = player.x; cam3dTarget.y = ph + 12; cam3dTarget.z = player.y - 80;
+        }
+      }
+    }
+
+    function triggerUnstuck() {
+      if (state !== 'playing' || !player || player.hp <= 0) return;
+      if (unstuckCd > 0) {
+        audio.warnBeep();
+        addPopup(player.x, player.y - 42, `⏳ 脱离卡死冷却中：还剩 ${Math.ceil(unstuckCd)} 秒`, '#fbbf24');
+        return;
+      }
+      if ((player.stuckTimer || 0) < UNSTUCK_STUCK_SEC) {
+        audio.warnBeep();
+        const msg = (player.stuckTimer || 0) > 0.2
+          ? `⚠ 卡死检测中 (${player.stuckTimer.toFixed(1)}s / ${UNSTUCK_STUCK_SEC.toFixed(1)}s)，请持续尝试移动满 5 秒`
+          : '⚠ 需连续 5 秒无法移动方可脱离卡死（防止前线滥用）';
+        addPopup(player.x, player.y - 42, msg, '#fbbf24');
+        return;
+      }
+      const oldX = player.x, oldY = player.y;
+      const dst = getCurrentSectorDefaultSpawn(player.radius, player);
+      mapUnstuckUses += 1;
+      unstuckCd = UNSTUCK_CD_SEC;
+      player.x = dst.x;
+      player.y = dst.y;
+      player.hullAngle = -Math.PI / 2;
+      player.turretAngle = -Math.PI / 2;
+      player.stuckTimer = 0;
+      player.stuckGraceTimer = 0;
+      player.stuckAnchorX = dst.x;
+      player.stuckAnchorY = dst.y;
+      player.spawnShield = Math.max(player.spawnShield || 0, 1.5);
+      resolveGroundMove(player, dst.x, dst.y);
+      player.stuckAnchorX = player.x;
+      player.stuckAnchorY = player.y;
+      snapCameraToPlayer();
+      spawnSparks(oldX, oldY, '#38bdf8', 16, 150);
+      spawnSparks(player.x, player.y, '#4ade80', 22, 175);
+
+      if (mapUnstuckUses >= UNSTUCK_PENALTY_USES) {
+        const removedDemo = (getMap().id === 'bridge_assault' && !bridgeState.demoFailed)
+          ? allies.find(a => a.kind === 'demo_truck' && a.hp > 0)
+          : null;
+        for (const a of allies) spawnSparks(a.x, a.y, '#fb7185', 8, 130);
+        allies = [];
+        if (removedDemo) {
+          triggerDemoTruckFailedBlockade(removedDemo.x, removedDemo.y);
+        }
+        points = 0;
+        lastPtsShown = -1;
+        audio.siren();
+        shake = Math.max(shake, 0.55);
+        addPopup(player.x, player.y - 46, `🚨 本图第 ${mapUnstuckUses} 次脱离卡死触发惩罚：已删除全部友方单位并扣除全部积分！(冷却60s)`, '#fb7185');
+      } else {
+        audio.deploy();
+        const remainSafe = UNSTUCK_PENALTY_USES - 1 - mapUnstuckUses;
+        addPopup(
+          player.x,
+          player.y - 44,
+          remainSafe > 0
+            ? `🧭 脱离卡死成功 · 已传回战区出生点（本图还可安全使用 ${remainSafe} 次 · 冷却60s）`
+            : '🧭 脱离卡死成功 · 已传回战区出生点（⚠ 本图下次使用将清空全部友军与积分 · 冷却60s）',
+          '#38bdf8'
+        );
+      }
+      updateHUD();
+      updateUnstuckUI();
+    }
+
     // ==================== DAMAGE & DIRECTIONAL ARMOR ENGINE ====================
     function applyDamage(target, proj, isSplash = false) {
       if (!target || target.hp <= 0) return;
@@ -4162,7 +4324,7 @@
         } else if (proj.isStrategic) {
           mult *= 1.35;
         } else if (proj.fromPlayer && player && player.veh && player.veh.isPlayerBehemoth) {
-          mult *= 0.85; // 900-pt Apocalypse Tank heavy cannons penetrate naval armor far better than standard tanks!
+          mult *= 0.85; // 1000-pt Apocalypse Tank heavy cannons penetrate naval armor far better than standard tanks!
         } else {
           mult *= 0.36;
           if (proj.fromPlayer && navalWarnCd <= 0) {
@@ -4418,6 +4580,7 @@
     }
 
     function handlePlayerDestroyed() {
+      btnStuckFloat.classList.add('hidden');
       const anchors = getAliveRespawnAnchors();
       if (anchors.length > 0) {
         respawnTimer = 2.6;
@@ -4427,6 +4590,7 @@
         triggerGameOver();
       }
       updateHUD();
+      updateUnstuckUI();
     }
 
     function spawnSparks(x, y, color, count = 10, spd = 150) {
@@ -4461,7 +4625,105 @@
       popups.push({ x, y, text, color, life: 1.1, maxLife: 1.1 });
     }
 
-    // ==================== MOVEMENT & FIRING ====================
+    // ==================== MOVEMENT, SAFE SPAWN & FIRING ====================
+    function pushOutOfRect(nx, ny, r, o) {
+      const cx = clamp(nx, o.x, o.x + o.w);
+      const cy = clamp(ny, o.y, o.y + o.h);
+      const dx = nx - cx, dy = ny - cy;
+      const d = Math.hypot(dx, dy);
+      if (d > 0.001) {
+        return { x: nx + (dx / d) * (r - d), y: ny + (dy / d) * (r - d) };
+      }
+      // Center embedded inside obstacle rectangle: push out via nearest edge to eliminate permanent lockup!
+      const left = nx - o.x;
+      const right = (o.x + o.w) - nx;
+      const top = ny - o.y;
+      const bottom = (o.y + o.h) - ny;
+      const m = Math.min(left, right, top, bottom);
+      if (m === top) return { x: nx, y: o.y - r - 1.5 };
+      if (m === bottom) return { x: nx, y: o.y + o.h + r + 1.5 };
+      if (m === left) return { x: o.x - r - 1.5, y: ny };
+      return { x: o.x + o.w + r + 1.5, y: ny };
+    }
+
+    function isPointFreeForGround(x, y, r, checkUnits = true, ignoreUnit = null) {
+      const seaFloor = (isBreakthrough() && getMap().seaY) ? (getMap().seaY + r + 12) : (r + 12);
+      const aiMinY = isBreakthrough() ? getActiveSectorMinY() : 0;
+      const minYBound = Math.max(seaFloor, aiMinY > 0 ? aiMinY + r + 12 : 0);
+      if (x < r + 12 || x > WORLD_W - r - 12 || y < minYBound || y > WORLD_H - r - 12) return false;
+      if (getMap().id === 'bridge_assault' && isBridgeSpanY(y)) {
+        if (x < BRIDGE_GEO.xMin + r + 12 || x > BRIDGE_GEO.xMax - r - 12) return false;
+      }
+      if (obstacles.some(o => circleRectHit(x, y, r + 3, o))) return false;
+      if (strongholds.some(sh => sh.hp > 0 && dist(x, y, sh.x, sh.y) < r + sh.radius + 6)) return false;
+      if (checkUnits) {
+        const uElev = getGroundTier(x, y);
+        const others = [player, ...allies, ...enemies];
+        for (const other of others) {
+          if (!other || other === ignoreUnit || other.hp <= 0 || other.isAir || other.isNaval) continue;
+          if (other.kind === 'ally_train') continue;
+          if (other.kind === 'enemy_train' && getUnitElevation(other) !== uElev) continue;
+          if (dist(x, y, other.x, other.y) < r + (other.radius || 20) + 6) return false;
+        }
+      }
+      return true;
+    }
+
+    function getCurrentSectorDefaultSpawn(radius = 24, ignoreUnit = null) {
+      const map = getMap();
+      const defX = WORLD_W / 2;
+      const defY = isBreakthrough()
+        ? map.sectors[Math.min(stageNum - 1, map.sectors.length - 1)].spawnY
+        : (WORLD_H - 135);
+      return findSafeGroundPoint(defX, defY, radius, { checkUnits: true, ignoreUnit, isDefaultFallback: true });
+    }
+
+    function findSafeGroundPoint(prefX, prefY, radius = 24, opts = {}) {
+      const seaFloor = (isBreakthrough() && getMap().seaY) ? (getMap().seaY + radius + 14) : (radius + 14);
+      const aiMinY = isBreakthrough() ? getActiveSectorMinY() : 0;
+      const minYBound = Math.max(seaFloor, aiMinY > 0 ? aiMinY + radius + 14 : 0);
+      let bx = clamp(prefX, radius + 14, WORLD_W - radius - 14);
+      const by = clamp(prefY, minYBound, WORLD_H - radius - 14);
+      if (getMap().id === 'bridge_assault' && isBridgeSpanY(by)) {
+        bx = clamp(bx, BRIDGE_GEO.xMin + radius + 14, BRIDGE_GEO.xMax - radius - 14);
+      }
+      const scan = (checkUnits) => {
+        if (isPointFreeForGround(bx, by, radius, checkUnits, opts.ignoreUnit || null)) {
+          return { x: bx, y: by };
+        }
+        const rings = [38, 68, 102, 140, 185];
+        for (const ringR of rings) {
+          for (let i = 0; i < 16; i++) {
+            const ang = Math.PI / 2 + (i / 16) * Math.PI * 2;
+            const tx = bx + Math.cos(ang) * ringR;
+            const ty = by + Math.sin(ang) * ringR;
+            if (isPointFreeForGround(tx, ty, radius, checkUnits, opts.ignoreUnit || null)) {
+              return { x: tx, y: ty };
+            }
+          }
+        }
+        return null;
+      };
+      const strict = scan(opts.checkUnits !== false);
+      if (strict) return strict;
+      if (opts.checkUnits !== false) {
+        const relaxed = scan(false);
+        if (relaxed) return relaxed;
+      }
+      if (!opts.isDefaultFallback) {
+        return getCurrentSectorDefaultSpawn(radius, opts.ignoreUnit || null);
+      }
+      return { x: bx, y: by };
+    }
+
+    function isUnitPhysicallyTrapped(u) {
+      if (!u || u.isAir || u.isNaval) return false;
+      const r = Math.max(4, (u.radius || 20) - 1);
+      if (obstacles.some(o => circleRectHit(u.x, u.y, r, o))) return true;
+      if (strongholds.some(sh => sh.hp > 0 && dist(u.x, u.y, sh.x, sh.y) < u.radius + sh.radius - 1)) return true;
+      return false;
+    }
+
     function resolveGroundMove(unit, nx, ny) {
       const r = unit.radius;
       const seaFloor = (isBreakthrough() && getMap().seaY) ? (getMap().seaY + r + 10) : (r + 10);
@@ -4479,16 +4741,9 @@
             obstacles.splice(obstacles.indexOf(o), 1);
             continue;
           }
-          const cx = clamp(nx, o.x, o.x + o.w);
-          const cy = clamp(ny, o.y, o.y + o.h);
-          const dx = nx - cx, dy = ny - cy;
-          const d = Math.hypot(dx, dy);
-          if (d > 0.001) {
-            nx += (dx / d) * (r - d);
-            ny += (dy / d) * (r - d);
-          } else {
-            nx = unit.x; ny = unit.y;
-          }
+          const pushed = pushOutOfRect(nx, ny, r, o);
+          nx = pushed.x;
+          ny = pushed.y;
         }
       }
 
@@ -4497,9 +4752,13 @@
         if (sh.hp <= 0) continue;
         const dx = nx - sh.x, dy = ny - sh.y, d = Math.hypot(dx, dy);
         const minD = r + sh.radius + 2;
-        if (d < minD && d > 0.001) {
-          nx += (dx / d) * (minD - d);
-          ny += (dy / d) * (minD - d);
+        if (d < minD) {
+          if (d > 0.001) {
+            nx += (dx / d) * (minD - d);
+            ny += (dy / d) * (minD - d);
+          } else {
+            ny = sh.y + minD;
+          }
         }
       }
 
@@ -4538,16 +4797,9 @@
       if (pushedByUnit) {
         for (const o of obstacles) {
           if (circleRectHit(nx, ny, r, o)) {
-            const cx = clamp(nx, o.x, o.x + o.w);
-            const cy = clamp(ny, o.y, o.y + o.h);
-            const dx = nx - cx, dy = ny - cy;
-            const d = Math.hypot(dx, dy);
-            if (d > 0.001) {
-              nx += (dx / d) * (r - d);
-              ny += (dy / d) * (r - d);
-            } else {
-              nx = unit.x; ny = unit.y;
-            }
+            const pushed = pushOutOfRect(nx, ny, r, o);
+            nx = pushed.x;
+            ny = pushed.y;
           }
         }
       }
@@ -4683,10 +4935,11 @@
 
       const diff = getDiff();
 
-      // Tick support deployment cooldowns
+      // Tick support deployment & unstuck cooldowns
       for (const k in supportCds) {
         if (supportCds[k] > 0) supportCds[k] = Math.max(0, supportCds[k] - dt);
       }
+      if (unstuckCd > 0) unstuckCd = Math.max(0, unstuckCd - dt);
 
       // 1. Player Respawn Handling
       if (player.hp <= 0) {
@@ -4696,17 +4949,22 @@
           triggerGameOver();
           return;
         }
+        const preferredAnchor = anchors.find(a => a.kind !== 'ally_train') || anchors[0];
         respawnTimer -= dt;
-        respawnCountdownEl.textContent = `依托 ${anchors[0].name} 空投新载具：${Math.max(0, respawnTimer).toFixed(1)}s`;
-        cam.x += (clamp(anchors[0].x - VIEW_W / 2, 0, WORLD_W - VIEW_W) - cam.x) * Math.min(1, dt * 6);
-        cam.y += (clamp(anchors[0].y - VIEW_H / 2, 0, WORLD_H - VIEW_H) - cam.y) * Math.min(1, dt * 6);
+        respawnCountdownEl.textContent = `依托 ${preferredAnchor.name} 空投新载具：${Math.max(0, respawnTimer).toFixed(1)}s`;
+        cam.x += (clamp(preferredAnchor.x - VIEW_W / 2, 0, WORLD_W - VIEW_W) - cam.x) * Math.min(1, dt * 6);
+        cam.y += (clamp(preferredAnchor.y - VIEW_H / 2, 0, WORLD_H - VIEW_H) - cam.y) * Math.min(1, dt * 6);
         if (respawnTimer <= 0) {
-          const anchor = anchors[0];
-          const minY = Math.max(getActiveSectorMinY() + 45, (isBreakthrough() && getMap().seaY) ? getMap().seaY + 45 : 80);
-          const rx = clamp(anchor.x + 56, 80, WORLD_W - 80);
-          const ry = clamp(anchor.y + 44, minY, WORLD_H - 80);
-          player = createPlayerEntity(rx, ry, player.specialAmmo);
-          resolveGroundMove(player, rx, ry);
+          const pVeh = VEHICLES[selectedVehIdx];
+          const pRad = pVeh.isPlayerBehemoth ? 24 : (Math.max(pVeh.hullW, pVeh.hullH) * 0.44);
+          const safePos = findSafeGroundPoint(preferredAnchor.x + 56, preferredAnchor.y + 44, pRad, { checkUnits: true });
+          player = createPlayerEntity(safePos.x, safePos.y, player.specialAmmo);
+          resolveGroundMove(player, safePos.x, safePos.y);
+          player.stuckAnchorX = player.x;
+          player.stuckAnchorY = player.y;
+          player.stuckTimer = 0;
+          player.stuckGraceTimer = 0;
+          snapCameraToPlayer();
           overlayRespawn.classList.add('hidden');
           audio.deploy();
           changeTickets(-2, player.x, player.y - 38, '战地复活 · 兵力 -2票');
@@ -4837,6 +5095,7 @@
       if (player.hp > 0) updateCamera(dt);
       updateEffects(dt);
       updateSkillBarUI();
+      updateUnstuckUI();
       updateVitalsUI();
       updateHUDLight();
     }
@@ -5244,6 +5503,27 @@
       }
       player.treadPhase += Math.abs(moveDist) * 0.25;
       tickUnitMods(player, dt);
+
+      // 5-second stuck detection for anti-abuse Unstuck button (only counts when trying to move or physically trapped)
+      const hasMoveInput = Boolean(up || down || left || right);
+      const trappedNow = isUnitPhysicallyTrapped(player);
+      const movedFromAnchor = dist(player.x, player.y, player.stuckAnchorX || player.x, player.stuckAnchorY || player.y);
+      if (movedFromAnchor > 14) {
+        player.stuckTimer = 0;
+        player.stuckGraceTimer = 0;
+        player.stuckAnchorX = player.x;
+        player.stuckAnchorY = player.y;
+      } else if (hasMoveInput || trappedNow) {
+        player.stuckTimer = Math.min(UNSTUCK_STUCK_SEC, (player.stuckTimer || 0) + dt);
+        player.stuckGraceTimer = 1.6;
+      } else if ((player.stuckTimer || 0) >= UNSTUCK_STUCK_SEC) {
+        // Keep ready state until player actually moves >14px so releasing keys to click button works smoothly
+        player.stuckTimer = UNSTUCK_STUCK_SEC;
+      } else if ((player.stuckGraceTimer || 0) > 0) {
+        player.stuckGraceTimer = Math.max(0, player.stuckGraceTimer - dt);
+      } else {
+        player.stuckTimer = Math.max(0, (player.stuckTimer || 0) - dt * 2.5);
+      }
 
       const manualLeft = keys['KeyZ'] || keys['Comma'] || touchKeys.tleft;
       const manualRight = keys['KeyC'] || keys['Period'] || touchKeys.tright;
@@ -9761,6 +10041,54 @@
       setSk('aps', player.apsCd, player.apsCdMax, player.apsTimer > 0 ? `剩${player.apsCharges}` : '就绪');
     }
 
+    function updateUnstuckUI() {
+      if (!btnUnstuck || !btnStuckFloat) return;
+      const inPlay = state === 'playing' && player && player.hp > 0;
+      const nextIsPenalty = (mapUnstuckUses + 1) >= UNSTUCK_PENALTY_USES;
+      const cdCeil = Math.ceil(unstuckCd);
+      const st = inPlay ? (player.stuckTimer || 0) : 0;
+      const ready = inPlay && unstuckCd <= 0 && st >= UNSTUCK_STUCK_SEC;
+      const detecting = inPlay && unstuckCd <= 0 && !ready && st >= 0.25;
+      const uiKey = `${state}|${cdCeil > 0 ? cdCeil : 0}|${ready ? 1 : 0}|${detecting ? st.toFixed(1) : 0}|${mapUnstuckUses}`;
+      if (uiKey === lastUnstuckUiKey) return;
+      lastUnstuckUiKey = uiKey;
+
+      if (!inPlay) {
+        btnUnstuck.textContent = '脱离卡死 [L]';
+        btnUnstuck.className = 'px-2 py-0.5 rounded border border-cyan-400/50 bg-[var(--card)] hover:bg-[var(--secondary)] text-cyan-300 text-xs cursor-pointer transition-colors';
+        btnStuckFloat.classList.add('hidden');
+        return;
+      }
+
+      if (unstuckCd > 0) {
+        btnUnstuck.textContent = `脱障 ${cdCeil}s`;
+        btnUnstuck.className = 'px-2 py-0.5 rounded border border-slate-600 bg-[var(--card)] text-slate-400 text-xs cursor-pointer transition-colors';
+        btnStuckFloat.classList.add('hidden');
+      } else if (ready) {
+        btnUnstuck.textContent = nextIsPenalty ? '脱离卡死⚠惩罚' : '脱离卡死[L]就绪';
+        btnUnstuck.className = nextIsPenalty
+          ? 'px-2 py-0.5 rounded border border-rose-400 bg-rose-600/90 hover:bg-rose-500 text-white font-semibold text-xs cursor-pointer transition-colors'
+          : 'px-2 py-0.5 rounded border border-cyan-300 bg-cyan-600/95 hover:bg-cyan-500 text-white font-semibold text-xs cursor-pointer transition-colors';
+        btnStuckFloat.textContent = nextIsPenalty
+          ? `🚨 脱离卡死 [L]（本图第 ${mapUnstuckUses + 1} 次 · ⚠ 将清空全部友军与积分!）`
+          : `🧭 检测到卡死 · 点击脱离卡死 [L]（传回出生点 · 友军不变 · 冷却60s）`;
+        btnStuckFloat.className = nextIsPenalty
+          ? 'absolute bottom-12 left-1/2 -translate-x-1/2 z-30 px-4 py-1.5 rounded-full bg-rose-600/95 hover:bg-rose-500 border border-rose-300 text-white font-semibold text-xs shadow-lg cursor-pointer transition-all'
+          : 'absolute bottom-12 left-1/2 -translate-x-1/2 z-30 px-4 py-1.5 rounded-full bg-cyan-600/95 hover:bg-cyan-500 border border-cyan-300 text-white font-semibold text-xs shadow-lg cursor-pointer transition-all';
+      } else if (detecting) {
+        btnUnstuck.textContent = `卡死 ${st.toFixed(1)}/5s`;
+        btnUnstuck.className = 'px-2 py-0.5 rounded border border-amber-400 bg-amber-500/25 text-amber-300 text-xs cursor-pointer transition-colors';
+        btnStuckFloat.classList.add('hidden');
+      } else {
+        btnUnstuck.textContent = `脱离卡死 [L] (${mapUnstuckUses}/2)`;
+        btnUnstuck.className = nextIsPenalty
+          ? 'px-2 py-0.5 rounded border border-rose-400/70 bg-[var(--card)] hover:bg-[var(--secondary)] text-rose-300 text-xs cursor-pointer transition-colors'
+          : 'px-2 py-0.5 rounded border border-cyan-400/50 bg-[var(--card)] hover:bg-[var(--secondary)] text-cyan-300 text-xs cursor-pointer transition-colors';
+        btnStuckFloat.classList.add('hidden');
+      }
+      btnUnstuck.title = `脱离卡死 [L]：连续 5 秒无法移动可传回当前战区默认出生点（60秒冷却；本图已用 ${mapUnstuckUses} 次，第 3 次起清空全部友军与积分）`;
+    }
+
     // ==================== INPUT BINDINGS ====================
     window.addEventListener('keydown', (e) => {
       audio.unlock();
@@ -9809,6 +10137,7 @@
         else if (e.code === 'KeyG') deploySupport('artillery');
         else if (e.code === 'KeyB') deploySupport('behemoth');
         else if (e.code === 'KeyX') deploySupport('train');
+        else if (e.code === 'KeyL') triggerUnstuck();
       }
     });
 
@@ -9959,6 +10288,8 @@
       forceTouchUI = !forceTouchUI;
       touchControlsEl.classList.toggle('touch-visible', forceTouchUI);
     });
+    btnUnstuck.addEventListener('click', () => { audio.unlock(); triggerUnstuck(); });
+    btnStuckFloat.addEventListener('click', () => { audio.unlock(); triggerUnstuck(); });
     btnDeploy.addEventListener('click', () => { audio.unlock(); startCampaign(); });
     btnHangar.addEventListener('click', () => openHangar());
     btnPauseHangar.addEventListener('click', () => openHangar());
