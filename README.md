@@ -1,10 +1,17 @@
-# 现代合成装甲战 · 攀升×红岸联合战役 (`v1.2` · Armored Warfare)
+# 现代合成装甲战 · 攀升×红岸联合战役 (`v1.3` · Armored Warfare)
 
-> **当前版本：`v1.2（攀升×红岸联合战役合并版 · 2026.12.28）`**
-> 零外部依赖（**纯单文件 HTML5 + 自研零依赖 WebGL 3D / Canvas 2D 双渲染引擎 + 内联零 CDN 样式**），车库界面与顶栏均带有醒目 `v1.2` 版本标识与更新说明，手机与电脑直开无黑屏。
+> **当前版本：`v1.3（跨海大桥接地校准版 · 2026.12.29）`**
+> 零外部依赖（**纯单文件 HTML5 + 自研零依赖 WebGL 3D / Canvas 2D 双渲染引擎 + 内联零 CDN 样式**），车库界面与顶栏均带有醒目 `v1.3` 版本标识与更新说明，手机与电脑直开无黑屏。
 
 🎮 **在线试玩（手机 / 电脑直开，零外部 CDN 秒开）**：
-[https://wenasen-pixel.github.io/armored-warfare-ascension/?v=1.2](https://wenasen-pixel.github.io/armored-warfare-ascension/?v=1.2)
+- **防缓存 `v1.3` 专属入口**：[https://wenasen-pixel.github.io/armored-warfare-ascension/v1.3.html](https://wenasen-pixel.github.io/armored-warfare-ascension/v1.3.html)
+- **主站入口**：[https://wenasen-pixel.github.io/armored-warfare-ascension/?v=1.3](https://wenasen-pixel.github.io/armored-warfare-ascension/?v=1.3)
+
+### v1.3 跨海大桥中段 3D 接地与边界同源专项修复
+- **统一 `BRIDGE_GEO` 高度与南北引桥平滑斜坡**：彻底修复 `getGroundTier` 漏判跨海大桥导致的桥中段 56/118 高度跳变与隐形高低断层；新增南北桥头平滑引桥斜坡（`0 → +22 → 0`），战备主桥道与两侧混凝土护栏沿坡面严密贴合，彻底消除高低断层与中段误挡射界问题。
+- **3D 战车/爆破车严密接地贴合**：为主坦、天启、战争巨兽及爆破车补齐实时接地阴影与履带/车轮零间隙着地校准（爆破车新增 6 轮重卡底盘），消除桥面悬浮或车身穿模。
+- **桥面视觉与碰撞边界像素级对齐**：桥面宽度（`x = 560..1080`）、混凝土护栏内缘、两处断栏警示带、防坠海判定与边缘预警全部共享 `BRIDGE_GEO` 同源常量，做到所见即所行。
+- **深海桥墩透视与 055-II 真实吃水**：下沉基础地面层释放 `-28` 深海通道，完整呈现两岸海堤悬崖、入海混凝土桥墩与东侧航道中南北巡航的第 2 艘 055-II 导弹驱逐舰及真实水面尾迹。
 
 ### v1.2 史诗联合战役合并（攀升 → 修整 → 跨海铁桥 → 红岸基地）
 - **三幕无缝联合战役（`★ 联合战役 (攀升→大桥→红岸)` & 独立 `🌉 跨海大桥 · 石门爆破`）**：
