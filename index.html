@@ -629,7 +629,7 @@
         <span class="inline-flex items-center gap-1.5 font-semibold text-[var(--foreground)]">
           <span class="inline-block w-2.5 h-2.5 rounded-sm bg-[var(--primary)]"></span>
           <span id="hud-wave">战前整备车库</span>
-          <span id="hud-ver-badge" class="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-mono text-[10px]">v1.2</span>
+          <span id="hud-ver-badge" class="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-mono text-[10px]">v1.3</span>
         </span>
         <span class="text-[var(--muted-foreground)]">兵力 <strong id="hud-tickets" class="text-[var(--success)] font-mono">16票</strong></span>
         <span class="text-[var(--muted-foreground)]">积分 <strong id="hud-pts" class="text-[var(--warning)] font-mono">150</strong></span>
@@ -799,12 +799,12 @@
       <!-- Version Stamp & Update Notes Strip (Always Visible in Hangar!) -->
       <div class="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-md border border-emerald-500/35 bg-emerald-950/30 text-[11px] leading-snug">
         <div class="flex items-center gap-2 flex-wrap">
-          <span class="px-1.5 py-0.5 rounded bg-emerald-500/25 border border-emerald-400/60 text-emerald-300 font-mono font-bold">当前版本 v1.2</span>
-          <span class="text-slate-200 font-semibold">攀升×红岸联合战役合并版</span>
-          <span class="text-slate-400 font-mono">2026.12.28</span>
+          <span class="px-1.5 py-0.5 rounded bg-emerald-500/25 border border-emerald-400/60 text-emerald-300 font-mono font-bold">当前版本 v1.3</span>
+          <span class="text-slate-200 font-semibold">联合战役 · 跨海大桥接地校准版</span>
+          <span class="text-slate-400 font-mono">2026.12.29</span>
         </div>
         <div class="text-slate-300">
-          更新：① 新增【联合战役：攀升→跨海大桥→红岸】与独立【跨海大桥·石门爆破】 ② 击沉055后享战间修整期 ③ 跨海铁桥防坠海 + 护送友军爆破车炸毁重型峡谷石门 ④ 爆破车若被毁将遇第2艘055驱逐舰近海阻挠与强拆阻碍，破门后无缝转战红岸冰峡谷！
+          更新：① 彻底修复跨海大桥中段 3D 悬浮/穿模与高度断层，新增南北桥头平滑引桥斜坡与高架钢桥面 ② 统一 BRIDGE_GEO 视觉与碰撞边界，断栏警示带与坠海判定像素级对齐 ③ 补齐爆破车六轮底盘、车辆接地阴影、深海桥墩及 055-II 驱逐舰真实海面吃水！
         </div>
       </div>
     </div>
@@ -1739,16 +1739,20 @@
         obstacles: [
           { x: 0,    y: 428, w: 590, h: 62, dest: false, type: 'cliff', highTier: 2, orient: 'h' },
           { x: 1050, y: 428, w: 590, h: 62, dest: false, type: 'cliff', highTier: 2, orient: 'h' },
-          { x: 0,    y: 676, w: 562, h: 28, dest: false, type: 'bunker' },
-          { x: 1078, y: 676, w: 562, h: 28, dest: false, type: 'bunker' },
-          { x: 0,    y: 1776, w: 562, h: 28, dest: false, type: 'bunker' },
-          { x: 1078, y: 1776, w: 562, h: 28, dest: false, type: 'bunker' },
-          { x: 544,  y: 704,  w: 18, h: 216, dest: false, type: 'concrete' },
-          { x: 544,  y: 1080, w: 18, h: 250, dest: false, type: 'concrete' },
-          { x: 544,  y: 1490, w: 18, h: 286, dest: false, type: 'concrete' },
-          { x: 1078, y: 704,  w: 18, h: 216, dest: false, type: 'concrete' },
-          { x: 1078, y: 1080, w: 18, h: 250, dest: false, type: 'concrete' },
-          { x: 1078, y: 1490, w: 18, h: 286, dest: false, type: 'concrete' },
+          { x: 0,    y: 676, w: 560, h: 24, dest: false, type: 'bunker' },
+          { x: 1080, y: 676, w: 560, h: 24, dest: false, type: 'bunker' },
+          { x: 0,    y: 1780, w: 560, h: 24, dest: false, type: 'bunker' },
+          { x: 1080, y: 1780, w: 560, h: 24, dest: false, type: 'bunker' },
+          { x: 542,  y: 700,  w: 18, h: 120, dest: false, type: 'concrete', isBridgeRampRail: true, slopeDir: 'north' },
+          { x: 542,  y: 820,  w: 18, h: 100, dest: false, type: 'concrete' },
+          { x: 542,  y: 1080, w: 18, h: 250, dest: false, type: 'concrete' },
+          { x: 542,  y: 1490, w: 18, h: 170, dest: false, type: 'concrete' },
+          { x: 542,  y: 1660, w: 18, h: 120, dest: false, type: 'concrete', isBridgeRampRail: true, slopeDir: 'south' },
+          { x: 1080, y: 700,  w: 18, h: 120, dest: false, type: 'concrete', isBridgeRampRail: true, slopeDir: 'north' },
+          { x: 1080, y: 820,  w: 18, h: 100, dest: false, type: 'concrete' },
+          { x: 1080, y: 1080, w: 18, h: 250, dest: false, type: 'concrete' },
+          { x: 1080, y: 1490, w: 18, h: 170, dest: false, type: 'concrete' },
+          { x: 1080, y: 1660, w: 18, h: 120, dest: false, type: 'concrete', isBridgeRampRail: true, slopeDir: 'south' },
           { x: 615,  y: 1560, w: 96, h: 30, dest: true, hp: 180, type: 'brick' },
           { x: 930,  y: 1560, w: 96, h: 30, dest: true, hp: 180, type: 'brick' },
           { x: 630,  y: 1230, w: 88, h: 30, dest: false, type: 'concrete' },
@@ -2127,9 +2131,42 @@
       return Math.max(0, CHEAT_WINDOW_MAX - cheatTriggerLog.length);
     }
 
+    const BRIDGE_GEO = {
+      xMin: 560,          // Exact left edge of cross-sea bridge deck (flush with left guardrails [542..560])
+      xMax: 1080,         // Exact right edge of cross-sea bridge deck (flush with right guardrails [1080..1098])
+      railThick: 18,
+      yNorth: 700,        // North seawall edge
+      ySouth: 1780,       // South seawall edge
+      rampLen: 120,       // Smooth bridgehead approach ramps: North [700..820], South [1660..1780]
+      ySpanNorth: 820,
+      ySpanSouth: 1660,
+      deckH: 22,          // Elevated mid-bridge steel deck height above shore (0) and +50 above deep sea (-28)
+      seaH: -28,          // Deep sea channel water level
+      gaps: [[920, 1080], [1330, 1490]], // 2 broken-guardrail fall-hazard gaps in middle span
+      dropMargin: 4,      // Overhang past visual deck edge triggers sea drop / winch pullback
+    };
+    function isBridgeSpanY(y) {
+      return y > BRIDGE_GEO.yNorth && y < BRIDGE_GEO.ySouth;
+    }
+    function isInBridgeGapY(y, pad = 0) {
+      return BRIDGE_GEO.gaps.some(([g1, g2]) => y >= g1 - pad && y <= g2 + pad);
+    }
+    function getBridgeHeight(x, y) {
+      if (y <= BRIDGE_GEO.yNorth || y >= BRIDGE_GEO.ySouth) return 0;
+      if (x < BRIDGE_GEO.xMin - BRIDGE_GEO.railThick || x > BRIDGE_GEO.xMax + BRIDGE_GEO.railThick) return BRIDGE_GEO.seaH;
+      if (y < BRIDGE_GEO.ySpanNorth) {
+        return BRIDGE_GEO.deckH * clamp((y - BRIDGE_GEO.yNorth) / BRIDGE_GEO.rampLen, 0, 1);
+      }
+      if (y > BRIDGE_GEO.ySpanSouth) {
+        return BRIDGE_GEO.deckH * clamp((BRIDGE_GEO.ySouth - y) / BRIDGE_GEO.rampLen, 0, 1);
+      }
+      return BRIDGE_GEO.deckH;
+    }
+
     function getGroundTier(x, y) {
       if (!isBreakthrough()) return 0;
       const map = getMap();
+      if (map.id === 'bridge_assault') return 0; // Unified combat tier across bridge & shores (smooth 3D elevation via getBridgeHeight!)
       if (map.id === 'redcoast') {
         if (y < 1240) return 2; // Red Coast C-Peak & D-Core Summit (+105m)
         if (y < 1940) return (x < 560 || x >= 1080) ? 1 : 0; // West & East Ridges (+48m); Central Gorge is FLAT (+0m)!
@@ -2143,6 +2180,7 @@
     function getWorldHeight(x, y) {
       if (!isBreakthrough()) return 0;
       const map = getMap();
+      if (map.id === 'bridge_assault') return getBridgeHeight(x, y);
       if (map.ramps) {
         for (const rm of map.ramps) {
           if (x >= rm.x && x <= rm.x + rm.w && y >= rm.y && y <= rm.y + rm.h) {
@@ -3973,7 +4011,7 @@
       const fixed = repairAllMods(player);
       audio.repair();
       if (getMap().id === 'bridge_assault') {
-        const dtUnit = allies.find(a => a.kind === 'demo_truck' && a.hp > 0);
+        const dtUnit = !bridgeState.demoFailed ? allies.find(a => a.kind === 'demo_truck' && a.hp > 0) : null;
         if (dtUnit && dist(player.x, player.y, dtUnit.x, dtUnit.y) <= 280) {
           dtUnit.hp = Math.min(dtUnit.maxHp, dtUnit.hp + 280);
           dtUnit.armor = Math.min(dtUnit.maxArmor, dtUnit.armor + 160);
@@ -4516,12 +4554,12 @@
       unit.x = clamp(nx, r + 10, WORLD_W - r - 10);
       unit.y = clamp(ny, minYBound, WORLD_H - r - 10);
       if (getMap().id === 'bridge_assault' && !unit.isAir && !unit.isNaval && unit.kind !== 'ally_train' && unit.kind !== 'enemy_train') {
-        if (unit.y > 706 && unit.y < 1774) {
+        if (isBridgeSpanY(unit.y)) {
           if (unit.kind === 'demo_truck') {
             unit.x = clamp(unit.x, 760, 880);
-          } else if (unit.x < 562 || unit.x > 1078) {
+          } else if (unit.x < BRIDGE_GEO.xMin - BRIDGE_GEO.dropMargin || unit.x > BRIDGE_GEO.xMax + BRIDGE_GEO.dropMargin) {
             if (unit.isPlayer) {
-              unit.x = clamp(unit.x, 635, 1005);
+              unit.x = clamp(unit.x, BRIDGE_GEO.xMin + 56, BRIDGE_GEO.xMax - 56);
               if (!cheatMode) {
                 unit.hp = Math.max(1, unit.hp - 240);
                 if (unit.mods) unit.mods.track = Math.max(unit.mods.track, 8.0);
@@ -4684,7 +4722,7 @@
         }
       }
       if (bridgeState.edgeWarnCd > 0) bridgeState.edgeWarnCd -= dt;
-      if (getMap().id === 'bridge_assault' && player && player.hp > 0 && player.y > 706 && player.y < 1774 && (player.x < 612 || player.x > 1028) && bridgeState.edgeWarnCd <= 0) {
+      if (getMap().id === 'bridge_assault' && player && player.hp > 0 && isInBridgeGapY(player.y, 18) && (player.x < BRIDGE_GEO.xMin + 52 || player.x > BRIDGE_GEO.xMax - 52) && bridgeState.edgeWarnCd <= 0) {
         bridgeState.edgeWarnCd = 1.6;
         addPopup(player.x, player.y - 38, '⚠ 靠近桥缘断栏！小心坠海！', '#fbbf24');
       }
@@ -6907,7 +6945,9 @@
           if (e.isAir) {
             testSphere(e.x, gy + 112, e.y, 48, e, e.arch.name);
           } else if (e.kind === 'enemy_destroyer') {
-            for (const off of [-76, 0, 76]) testSphere(e.x + off, 24, e.y, 60, e, e.arch.name);
+            const seaBase = (e.isBridgeBlockade || getMap().id === 'bridge_assault') ? (BRIDGE_GEO.seaH + 3) : 0;
+            const ca = Math.cos(e.hullAngle || 0), sa = Math.sin(e.hullAngle || 0);
+            for (const off of [-76, 0, 76]) testSphere(e.x + ca * off, seaBase + 24, e.y + sa * off, 60, e, e.arch.name);
           } else if (e.kind === 'enemy_train') {
             const ty = (isBreakthrough() && (e.railY === 1115 || (getMap().id === 'redcoast' && e.railY === 1400))) ? 56 : gy;
             for (const off of [-56, 0, 56]) testSphere(e.x + off, ty + 22, e.y, 38, e, e.arch.name);
@@ -6983,6 +7023,9 @@
       const amberGlow = [0.96, 0.56, 0.10, 1];
       const ptH = (lx, lz) => [t.x + lx * ca - lz * sa, t.y + lx * sa + lz * ca];
       const ptT = (lx, lz) => [t.x + lx * tc - lz * ts, t.y + lx * ts + lz * tc];
+
+      // 0. Crisp Ground Contact Shadow (plants the 100-ton hull visually onto deck/ramps!)
+      GL3D.box(t.x, gy + 0.55, t.y, hw * 1.06, 0.25, hh * 1.24, t.hullAngle, [0, 0, 0, 0.44], [0, 0, 0, 0.44], true);
 
       // 1. Quad Massive Heavy Track Pontoons with Sloped Armored Skirts & Crimson Trim
       for (const side of [-1, 1]) {
@@ -7089,16 +7132,18 @@
         const accCol = hexToRgba(cfg.accent, 1);
         const hw = cfg.hullW, hh = cfg.hullH;
         const trackCol = [0.09, 0.11, 0.16, 1];
+        // Ground contact shadow directly beneath treads/wheels
+        GL3D.box(t.x, gy + 0.55, t.y, hw + 6, 0.25, hh + 6, t.hullAngle, [0, 0, 0, 0.42], [0, 0, 0, 0.42], true);
         for (const side of [-1, 1]) {
           const lat = side * (hh * 0.46);
           const tx = t.x - sa * lat, tz = t.y + ca * lat;
           if (cfg.wheeled) {
             for (let wi = -1.5; wi <= 1.5; wi += 1) {
               const wx = tx + ca * (wi * hw * 0.25), wz = tz + sa * (wi * hw * 0.25);
-              GL3D.box(wx, gy + 5, wz, 9, 9, 6, t.hullAngle, trackCol);
+              GL3D.box(wx, gy + 4.5, wz, 9, 9, 6, t.hullAngle, trackCol);
             }
           } else {
-            GL3D.box(tx, gy + 5.5, tz, hw + 2, 10, 7.5, t.hullAngle, trackCol, [0.16, 0.19, 0.25, 1]);
+            GL3D.box(tx, gy + 5.0, tz, hw + 2, 10, 7.5, t.hullAngle, trackCol, [0.16, 0.19, 0.25, 1]);
           }
         }
         const hy = gy + 11 + suspBob;
@@ -7218,34 +7263,72 @@
 
       // 1. Base Ground & Multi-Tiered 3D Mountain Plateaus!
       const baseCol = hexToRgba(isLightTheme ? map.groundLight : map.groundDark, 1);
-      GL3D.quad(false, [-300, -1, -300], [WORLD_W + 300, -1, -300], [WORLD_W + 300, -1, WORLD_H + 300], [-300, -1, WORLD_H + 300], [0, 1, 0], shadeRgba(baseCol, 0.72));
+      const baseY = map.id === 'bridge_assault' ? (BRIDGE_GEO.seaH - 2) : (map.seaY ? -6 : -1);
+      GL3D.quad(false, [-300, baseY, -300], [WORLD_W + 300, baseY, -300], [WORLD_W + 300, baseY, WORLD_H + 300], [-300, baseY, WORLD_H + 300], [0, 1, 0], shadeRgba(baseCol, 0.72));
 
       if (map.tiers && map.tiers.length > 0) {
         for (const tr of map.tiers) {
           const tx = tr.x || 0, tw = tr.w || WORLD_W;
-          const th = tr.isBridgeSea ? -28 : (tr.isSea ? -3 : (tr.tier === 2 ? 118 : (tr.tier === 1 ? 56 : 0)));
+          const th = tr.isBridgeSea ? BRIDGE_GEO.seaH : (tr.isSea ? -3 : (tr.tier === 2 ? 118 : (tr.tier === 1 ? 56 : 0)));
           const col = hexToRgba(isLightTheme ? tr.light : tr.dark, 1);
+          if (tr.isBridgeDeck) {
+            // Unified BRIDGE_GEO 3D Cross-Sea Steel Bridge: Sloped North/South Approach Ramps + Elevated Mid-Span Deck + Piers!
+            const bx0 = BRIDGE_GEO.xMin, bx1 = BRIDGE_GEO.xMax;
+            const yN = BRIDGE_GEO.yNorth, ySN = BRIDGE_GEO.ySpanNorth, ySS = BRIDGE_GEO.ySpanSouth, yS = BRIDGE_GEO.ySouth;
+            const dh = BRIDGE_GEO.deckH, shSea = BRIDGE_GEO.seaH;
+            const girderCol = [0.18, 0.22, 0.29, 1];
+            const abutCol = [0.22, 0.27, 0.34, 1];
+            const deckEdgeCol = [0.34, 0.41, 0.50, 1];
+            // Mid-span flat steel bridge deck at exact y = deckH (22)
+            GL3D.quad(false, [bx0, dh, ySN], [bx1, dh, ySN], [bx1, dh, ySS], [bx0, dh, ySS], [0, 1, 0], col);
+            // Mid-span heavy steel box-girder side skirts (y = 12..22)
+            GL3D.quad(false, [bx0, dh, ySN], [bx0, dh - 10, ySN], [bx0, dh - 10, ySS], [bx0, dh, ySS], [-1, 0, 0], girderCol);
+            GL3D.quad(false, [bx1, dh, ySN], [bx1, dh, ySS], [bx1, dh - 10, ySS], [bx1, dh - 10, ySN], [1, 0, 0], girderCol);
+            // North sloped approach ramp (y = 700 [0] -> y = 820 [22]) + solid concrete abutment walls down to sea
+            GL3D.quad(false, [bx0, 0, yN], [bx1, 0, yN], [bx1, dh, ySN], [bx0, dh, ySN], [0, 0.98, -0.18], shadeRgba(col, 1.05));
+            GL3D.quad(false, [bx0, 0, yN], [bx0, shSea, yN], [bx0, shSea, ySN], [bx0, dh, ySN], [-1, 0, 0], abutCol);
+            GL3D.quad(false, [bx1, 0, yN], [bx1, dh, ySN], [bx1, shSea, ySN], [bx1, shSea, yN], [1, 0, 0], abutCol);
+            // South sloped approach ramp (y = 1660 [22] -> y = 1780 [0]) + solid concrete abutment walls down to sea
+            GL3D.quad(false, [bx0, dh, ySS], [bx1, dh, ySS], [bx1, 0, yS], [bx0, 0, yS], [0, 0.98, 0.18], shadeRgba(col, 1.05));
+            GL3D.quad(false, [bx0, dh, ySS], [bx0, shSea, ySS], [bx0, shSea, yS], [bx0, 0, yS], [-1, 0, 0], abutCol);
+            GL3D.quad(false, [bx1, dh, ySS], [bx1, 0, yS], [bx1, shSea, yS], [bx1, shSea, ySS], [1, 0, 0], abutCol);
+            // Steel deck expansion joints at ramp hinges & mid-span bays
+            for (const jy of [ySN, 1080, 1330, ySS]) {
+              GL3D.beam(bx0 + 6, dh + 0.3, jy, bx1 - 6, dh + 0.3, jy, 4.5, deckEdgeCol);
+            }
+            // Twin heavy concrete piers + transverse steel cross-beams plunging into deep ocean (seaH..deckH-8)
+            for (const py of [900, 1120, 1340, 1560]) {
+              const pierH = (dh - 8) - shSea;
+              const pierMidY = shSea + pierH * 0.5;
+              GL3D.box(bx0 + 30, pierMidY, py, 30, pierH, 34, 0, abutCol, girderCol);
+              GL3D.box(bx1 - 30, pierMidY, py, 30, pierH, 34, 0, abutCol, girderCol);
+              GL3D.box((bx0 + bx1) * 0.5, dh - 11, py, (bx1 - bx0) - 28, 7, 16, 0, girderCol);
+            }
+            // Glowing crimson + amber edge hazard stripes right on the deck surface at exact broken-guardrail gaps!
+            for (const [gy1, gy2] of BRIDGE_GEO.gaps) {
+              GL3D.beam(bx0 + 3, dh + 0.7, gy1, bx0 + 3, dh + 0.7, gy2, 6, [0.96, 0.25, 0.32, 0.95]);
+              GL3D.beam(bx1 - 3, dh + 0.7, gy1, bx1 - 3, dh + 0.7, gy2, 6, [0.96, 0.25, 0.32, 0.95]);
+              GL3D.beam(bx0 + 13, dh + 0.55, gy1 + 4, bx0 + 13, dh + 0.55, gy2 - 4, 3, [0.98, 0.80, 0.08, 0.85]);
+              GL3D.beam(bx1 - 13, dh + 0.55, gy1 + 4, bx1 - 13, dh + 0.55, gy2 - 4, 3, [0.98, 0.80, 0.08, 0.85]);
+            }
+            continue;
+          }
           GL3D.quad(false, [tx, th, tr.y], [tx + tw, th, tr.y], [tx + tw, th, tr.y + tr.h], [tx, th, tr.y + tr.h], [0, 1, 0], col);
           if (tr.isSea) {
             for (let wz = 24; wz < tr.h - 14; wz += 44) {
               const drift = ((elapsed * 26 + wz * 3) % 240);
               for (let wx = tx - 40 + drift; wx < tx + tw; wx += 240) {
                 const x1 = clamp(wx, tx + 4, tx + tw - 8), x2 = clamp(wx + 95, tx + 4, tx + tw - 4);
-                if (x2 > x1 + 8) GL3D.beam(x1, th + 1.8, tr.y + wz, x2, th + 1.8, tr.y + wz, 2.4, [0.45, 0.82, 0.98, 0.28]);
+                if (x2 > x1 + 8) GL3D.beam(x1, th + 1.4, tr.y + wz, x2, th + 1.4, tr.y + wz, 2.4, [0.45, 0.82, 0.98, 0.30]);
               }
             }
-            if (!tr.isBridgeSea) {
+            if (tr.isBridgeSea) {
+              // Concrete north & south coastal seawall cliffs dropping from shore (0) down into deep ocean (seaH = -28)
+              const swCol = [0.20, 0.25, 0.32, 1];
+              GL3D.quad(false, [tx, 0, tr.y], [tx + tw, 0, tr.y], [tx + tw, th, tr.y], [tx, th, tr.y], [0, 0, 1], swCol);
+              GL3D.quad(false, [tx, 0, tr.y + tr.h], [tx, th, tr.y + tr.h], [tx + tw, th, tr.y + tr.h], [tx + tw, 0, tr.y + tr.h], [0, 0, -1], shadeRgba(swCol, 0.85));
+            } else {
               GL3D.box(WORLD_W / 2, 1.5, tr.y + tr.h, WORLD_W, 8, 12, 0, [0.32, 0.38, 0.46, 1], [0.46, 0.53, 0.62, 1]);
-            }
-          }
-          if (tr.isBridgeDeck) {
-            for (let py = tr.y + 120; py < tr.y + tr.h - 60; py += 220) {
-              GL3D.box(tx + 18, -14, py, 24, 28, 30, 0, [0.22, 0.27, 0.34, 1]);
-              GL3D.box(tx + tw - 18, -14, py, 24, 28, 30, 0, [0.22, 0.27, 0.34, 1]);
-            }
-            for (const [gy1, gy2] of [[920, 1080], [1330, 1490]]) {
-              GL3D.beam(tx + 4, 1.5, gy1, tx + 4, 1.5, gy2, 6, [0.96, 0.25, 0.32, 0.9]);
-              GL3D.beam(tx + tw - 4, 1.5, gy1, tx + tw - 4, 1.5, gy2, 6, [0.96, 0.25, 0.32, 0.9]);
             }
           }
           // 3D Vertical Cliff Skirt Drops beneath elevated tiers (South, North & East)!
@@ -7301,16 +7384,30 @@
       // 2. Tactical Terrain Zones (Roads, Mud, 3D Bushes!)
       if (map.terrainZones) {
         for (const z of map.terrainZones) {
-          const zh = getWorldHeight(z.x + z.w / 2, z.y + z.h / 2) + 0.8;
           if (z.type === 'road') {
-            GL3D.quad(false, [z.x, zh, z.y], [z.x + z.w, zh, z.y], [z.x + z.w, zh, z.y + z.h], [z.x, zh, z.y + z.h], [0, 1, 0], [0.17, 0.20, 0.26, 1]);
-            // Yellow dashed road center stripe
-            if (z.h >= z.w) {
-              GL3D.beam(z.x + z.w / 2, zh + 0.5, z.y + 10, z.x + z.w / 2, zh + 0.5, z.y + z.h - 10, 2.2, [0.98, 0.80, 0.08, 0.42]);
+            if (map.id === 'bridge_assault' && z.h >= z.w) {
+              // Subdivide road along BRIDGE_GEO ramp breakpoints so asphalt hugs shores, ramps & elevated deck seamlessly!
+              const midX = z.x + z.w * 0.5;
+              const rawPts = [z.y, BRIDGE_GEO.yNorth, BRIDGE_GEO.ySpanNorth, BRIDGE_GEO.ySpanSouth, BRIDGE_GEO.ySouth, z.y + z.h];
+              const pts = [...new Set(rawPts.map(v => clamp(v, z.y, z.y + z.h)))].sort((a, b) => a - b);
+              for (let k = 0; k < pts.length - 1; k++) {
+                const z0 = pts[k], z1 = pts[k + 1];
+                if (z1 - z0 < 1) continue;
+                const h0 = getWorldHeight(midX, z0) + 0.35, h1 = getWorldHeight(midX, z1) + 0.35;
+                GL3D.quad(false, [z.x, h0, z0], [z.x + z.w, h0, z0], [z.x + z.w, h1, z1], [z.x, h1, z1], [0, 1, 0], [0.17, 0.20, 0.26, 1]);
+                GL3D.beam(midX, h0 + 0.28, z0, midX, h1 + 0.28, z1, 2.2, [0.98, 0.80, 0.08, 0.45]);
+              }
             } else {
-              GL3D.beam(z.x + 10, zh + 0.5, z.y + z.h / 2, z.x + z.w - 10, zh + 0.5, z.y + z.h / 2, 2.2, [0.98, 0.80, 0.08, 0.42]);
+              const zh = getWorldHeight(z.x + z.w / 2, z.y + z.h / 2) + 0.5;
+              GL3D.quad(false, [z.x, zh, z.y], [z.x + z.w, zh, z.y], [z.x + z.w, zh, z.y + z.h], [z.x, zh, z.y + z.h], [0, 1, 0], [0.17, 0.20, 0.26, 1]);
+              if (z.h >= z.w) {
+                GL3D.beam(z.x + z.w / 2, zh + 0.4, z.y + 10, z.x + z.w / 2, zh + 0.4, z.y + z.h - 10, 2.2, [0.98, 0.80, 0.08, 0.42]);
+              } else {
+                GL3D.beam(z.x + 10, zh + 0.4, z.y + z.h / 2, z.x + z.w - 10, zh + 0.4, z.y + z.h / 2, 2.2, [0.98, 0.80, 0.08, 0.42]);
+              }
             }
           } else if (z.type === 'mud') {
+            const zh = getWorldHeight(z.x + z.w / 2, z.y + z.h / 2) + 0.6;
             GL3D.quad(true, [z.x, zh + 0.4, z.y], [z.x + z.w, zh + 0.4, z.y], [z.x + z.w, zh + 0.4, z.y + z.h], [z.x, zh + 0.4, z.y + z.h], [0, 1, 0], [0.47, 0.30, 0.15, 0.52]);
           } else if (z.type === 'bush') {
             for (let bx = z.x + 26; bx < z.x + z.w - 14; bx += 48) {
@@ -7441,9 +7538,25 @@
           const gy = getWorldHeight(cx, cz);
           GL3D.box(cx, gy + 20, cz, o.w, 40, o.h, 0, [0.27, 0.34, 0.43, 1], [0.38, 0.46, 0.56, 1]);
           GL3D.box(cx, gy + 42, cz, o.w + 6, 5, o.h + 6, 0, [0.42, 0.50, 0.60, 1]);
+        } else if (o.isBridgeRampRail) {
+          // Sloped concrete bridgehead parapet guardrail hugging north/south approach ramps & anchored to bridge girder!
+          const x0 = o.x, x1 = o.x + o.w, z0 = o.y, z1 = o.y + o.h;
+          const h0 = getWorldHeight(cx, z0), h1 = getWorldHeight(cx, z1), wh = 32;
+          const b0 = Math.min(h0, h0 - 10), b1 = Math.min(h1, h1 - 10);
+          const wallC = [0.36, 0.42, 0.50, 1], topC = [0.48, 0.55, 0.64, 1];
+          GL3D.quad(false, [x0, h0 + wh, z0], [x1, h0 + wh, z0], [x1, h1 + wh, z1], [x0, h1 + wh, z1], [0, 1, 0], topC);
+          GL3D.quad(false, [x0, h0 + wh, z0], [x0, b0, z0], [x0, b1, z1], [x0, h1 + wh, z1], [-1, 0, 0], wallC);
+          GL3D.quad(false, [x1, h0 + wh, z0], [x1, h1 + wh, z1], [x1, b1, z1], [x1, b0, z0], [1, 0, 0], wallC);
+          GL3D.quad(false, [x0, h0 + wh, z0], [x1, h0 + wh, z0], [x1, b0, z0], [x0, b0, z0], [0, 0, -1], shadeRgba(wallC, 0.85));
+          GL3D.quad(false, [x0, h1 + wh, z1], [x0, b1, z1], [x1, b1, z1], [x1, h1 + wh, z1], [0, 0, 1], shadeRgba(wallC, 0.9));
         } else {
           const gy = getWorldHeight(cx, cz);
-          GL3D.box(cx, gy + 16, cz, o.w, 32, o.h, 0, [0.36, 0.42, 0.50, 1], [0.48, 0.55, 0.64, 1]);
+          const isBridgeEdgeRail = map.id === 'bridge_assault' && (o.x === 542 || o.x === 1080) && o.w === 18;
+          if (isBridgeEdgeRail) {
+            GL3D.box(cx, gy + 11, cz, o.w, 42, o.h, 0, [0.36, 0.42, 0.50, 1], [0.48, 0.55, 0.64, 1]);
+          } else {
+            GL3D.box(cx, gy + 16, cz, o.w, 32, o.h, 0, [0.36, 0.42, 0.50, 1], [0.48, 0.55, 0.64, 1]);
+          }
         }
       }
 
@@ -7507,11 +7620,23 @@
         const gy = getWorldHeight(u.x, u.y);
         if (u.kind === 'demo_truck') {
           const ca = Math.cos(u.hullAngle), sa = Math.sin(u.hullAngle);
-          GL3D.box(u.x, gy + 10, u.y, 62, 15, 32, u.hullAngle, [0.85, 0.47, 0.04, 1], [0.98, 0.80, 0.08, 1]);
-          GL3D.box(u.x + ca * 18, gy + 19, u.y + sa * 18, 22, 12, 26, u.hullAngle, [0.22, 0.27, 0.34, 1], [0.98, 0.80, 0.08, 1]);
+          const ptD = (lx, lz) => [u.x + lx * ca - lz * sa, u.y + lx * sa + lz * ca];
+          // Ground contact shadow + 6 heavy armored truck tires planted cleanly on deck/ramp (gy + 0.0)!
+          GL3D.box(u.x, gy + 0.55, u.y, 68, 0.25, 38, u.hullAngle, [0, 0, 0, 0.44], [0, 0, 0, 0.44], true);
+          for (const side of [-1, 1]) {
+            for (const fore of [-19, 0, 19]) {
+              const [wx, wz] = ptD(fore, side * 15.5);
+              GL3D.box(wx, gy + 4.5, wz, 11, 9, 5.5, u.hullAngle, [0.08, 0.10, 0.14, 1], [0.16, 0.19, 0.24, 1]);
+            }
+          }
+          // Armored chassis seated squarely on wheel axles + cab + shaped-charge C4 bed
+          GL3D.box(u.x, gy + 11.5, u.y, 62, 13, 30, u.hullAngle, [0.85, 0.47, 0.04, 1], [0.98, 0.80, 0.08, 1]);
+          const [cabX, cabZ] = ptD(18, 0);
+          GL3D.box(cabX, gy + 21, cabZ, 22, 11, 26, u.hullAngle, [0.22, 0.27, 0.34, 1], [0.98, 0.80, 0.08, 1]);
           const pulse = bridgeState.detonateTimer > 0 ? (Math.floor(elapsed * 14) % 2 === 0 ? [1.0, 0.22, 0.18, 1] : [1.0, 0.92, 0.24, 1]) : [0.96, 0.26, 0.24, 1];
-          GL3D.box(u.x - ca * 14, gy + 21, u.y - sa * 14, 28, 12, 22, u.hullAngle, pulse);
-          GL3D.ring(u.x, gy + 2.5, u.y, 32, 38, 18, [0.98, 0.80, 0.08, 0.72]);
+          const [bedX, bedZ] = ptD(-14, 0);
+          GL3D.box(bedX, gy + 22, bedZ, 28, 11, 22, u.hullAngle, pulse);
+          GL3D.ring(u.x, gy + 1.4, u.y, 32, 38, 18, [0.98, 0.80, 0.08, 0.72]);
         } else if (u.kind === 'infantry' || u.kind === 'ally_infantry') {
           const isF = u.side === 'friendly';
           const bc = isF ? [0.10, 0.65, 0.42, 1] : [0.95, 0.48, 0.16, 1];
@@ -7550,32 +7675,40 @@
           // Rear Auto-Mortar Cupola
           GL3D.cyl(u.x - u.dir * 58, ty + 21, u.y, 10, 10, 8, [0.22, 0.26, 0.34, 1]);
         } else if (u.kind === 'enemy_destroyer') {
-          // 3D Stepped Aegis Guided-Missile Destroyer Warship on the North Sea!
-          const wy = Math.sin(elapsed * 2.2) * 1.6;
-          const d = u.dir;
+          // 3D Stepped Aegis Guided-Missile Destroyer Warship (aligned to hullAngle & seated at exact sea surface!)
+          const seaBase = (u.isBridgeBlockade || getMap().id === 'bridge_assault') ? (BRIDGE_GEO.seaH + 3) : 0;
+          const wy = seaBase + Math.sin(elapsed * 2.2) * 1.6;
+          const ha = u.hullAngle || 0;
+          const ca = Math.cos(ha), sa = Math.sin(ha);
+          const ptS = (lx, lz) => [u.x + lx * ca - lz * sa, u.y + lx * sa + lz * ca];
           const hullC = [0.24, 0.30, 0.38, 1];
           const deckC = [0.18, 0.23, 0.30, 1];
           const redT = [0.94, 0.25, 0.36, 1];
-          // Sea wake foam trail
-          GL3D.beam(u.x - d * 120, -0.5, u.y - 16, u.x - d * 210, -0.5, u.y - 26, 4, [0.85, 0.95, 1.0, 0.45]);
-          GL3D.beam(u.x - d * 120, -0.5, u.y + 16, u.x - d * 210, -0.5, u.y + 26, 4, [0.85, 0.95, 1.0, 0.45]);
+          // Sea wake foam trail right on the ocean surface
+          const [w1x, w1z] = ptS(-120, -16), [w2x, w2z] = ptS(-210, -26);
+          const [w3x, w3z] = ptS(-120, 16), [w4x, w4z] = ptS(-210, 26);
+          GL3D.beam(w1x, seaBase - 0.8, w1z, w2x, seaBase - 0.8, w2z, 4, [0.85, 0.95, 1.0, 0.48]);
+          GL3D.beam(w3x, seaBase - 0.8, w3z, w4x, seaBase - 0.8, w4z, 4, [0.85, 0.95, 1.0, 0.48]);
           // Main steel hull + sleek tapered bow & stern
-          GL3D.box(u.x, 9 + wy, u.y, 204, 18, 44, 0, hullC, deckC);
-          GL3D.box(u.x + d * 114, 10 + wy, u.y, 38, 17, 26, 0, hullC, deckC);
-          GL3D.box(u.x - d * 110, 8 + wy, u.y, 30, 15, 34, 0, hullC, deckC);
+          GL3D.box(u.x, 9 + wy, u.y, 204, 18, 44, ha, hullC, deckC);
+          const [bowX, bowZ] = ptS(114, 0), [stX, stZ] = ptS(-110, 0);
+          GL3D.box(bowX, 10 + wy, bowZ, 38, 17, 26, ha, hullC, deckC);
+          GL3D.box(stX, 8 + wy, stZ, 30, 15, 34, ha, hullC, deckC);
           // Crimson waterline stripe
-          GL3D.box(u.x, 1 + wy, u.y, 232, 3, 45, 0, [0.58, 0.12, 0.16, 1]);
+          GL3D.box(u.x, 1 + wy, u.y, 232, 3, 45, ha, [0.58, 0.12, 0.16, 1]);
           // Aegis Bridge Superstructure + Integrated Mast + Spinning Radar!
-          GL3D.box(u.x + d * 8, 28 + wy, u.y, 68, 22, 30, 0, [0.28, 0.35, 0.44, 1], [0.36, 0.44, 0.54, 1]);
-          GL3D.box(u.x - d * 28, 25 + wy, u.y, 36, 16, 26, 0, [0.24, 0.30, 0.38, 1]);
-          GL3D.box(u.x + d * 12, 48 + wy, u.y, 16, 22, 16, 0, [0.32, 0.39, 0.48, 1]);
-          GL3D.box(u.x + d * 12, 62 + wy, u.y, 32, 3.5, 4, elapsed * 3.4, redT);
+          const [b1x, b1z] = ptS(8, 0), [b2x, b2z] = ptS(-28, 0), [mX, mZ] = ptS(12, 0), [vX, vZ] = ptS(52, 0);
+          GL3D.box(b1x, 28 + wy, b1z, 68, 22, 30, ha, [0.28, 0.35, 0.44, 1], [0.36, 0.44, 0.54, 1]);
+          GL3D.box(b2x, 25 + wy, b2z, 36, 16, 26, ha, [0.24, 0.30, 0.38, 1]);
+          GL3D.box(mX, 48 + wy, mZ, 16, 22, 16, ha, [0.32, 0.39, 0.48, 1]);
+          GL3D.box(mX, 62 + wy, mZ, 32, 3.5, 4, elapsed * 3.4, redT);
           // Glowing VLS Missile Deck Cells
-          GL3D.box(u.x + d * 52, 20 + wy, u.y, 24, 4, 22, 0, u.vlsTimer < 1.5 ? redT : [0.14, 0.18, 0.24, 1]);
+          GL3D.box(vX, 20 + wy, vZ, 24, 4, 22, ha, u.vlsTimer < 1.5 ? redT : [0.14, 0.18, 0.24, 1]);
           // Bow & Stern 130mm Naval Gun Turrets
-          [{ tx: u.x + d * 82, ang: u.turretAngle }, { tx: u.x - d * 80, ang: u.rearTurretAngle }].forEach(g => {
-            GL3D.box(g.tx, 23 + wy, u.y, 20, 11, 16, g.ang, [0.36, 0.43, 0.52, 1], redT);
-            GL3D.box(g.tx + Math.cos(g.ang) * 19, 24 + wy, u.y + Math.sin(g.ang) * 19, 28, 4, 4, g.ang, [0.95, 0.72, 0.76, 1]);
+          const [g1x, g1z] = ptS(82, 0), [g2x, g2z] = ptS(-80, 0);
+          [{ tx: g1x, tz: g1z, ang: u.turretAngle }, { tx: g2x, tz: g2z, ang: u.rearTurretAngle }].forEach(g => {
+            GL3D.box(g.tx, 23 + wy, g.tz, 20, 11, 16, g.ang, [0.36, 0.43, 0.52, 1], redT);
+            GL3D.box(g.tx + Math.cos(g.ang) * 19, 24 + wy, g.tz + Math.sin(g.ang) * 19, 28, 4, 4, g.ang, [0.95, 0.72, 0.76, 1]);
           });
         } else if (u.kind === 'redcoast_boss') {
           // CUSTOM DUAL-FORM FINAL BOSS: Form I (Heavy Railgun Titan) -> Form II (Molten Overdrive Annihilator!)
@@ -7646,8 +7779,9 @@
           const hc = isF ? [0.22, 0.28, 0.36, 1] : [0.42, 0.08, 0.14, 1];
           const trm = isF ? [0.98, 0.80, 0.08, 1] : [0.98, 0.44, 0.52, 1];
           const ca = Math.cos(u.hullAngle), sa = Math.sin(u.hullAngle);
+          GL3D.box(u.x, gy + 0.55, u.y, 104, 0.25, 68, u.hullAngle, [0, 0, 0, 0.46], [0, 0, 0, 0.46], true);
           GL3D.box(u.x, gy + 14, u.y, 96, 20, 48, u.hullAngle, hc);
-          for (const sd of [-1, 1]) GL3D.box(u.x - sa * sd * 27, gy + 8, u.y + ca * sd * 27, 98, 14, 10, u.hullAngle, [0.08, 0.10, 0.14, 1]);
+          for (const sd of [-1, 1]) GL3D.box(u.x - sa * sd * 27, gy + 7.0, u.y + ca * sd * 27, 98, 14, 10, u.hullAngle, [0.08, 0.10, 0.14, 1]);
           // Twin 203mm Siege Turret
           const mx = u.x + ca * 12, mz = u.y + sa * 12;
           const tc = Math.cos(u.turretAngle), ts = Math.sin(u.turretAngle);
@@ -8011,10 +8145,18 @@
             }
           }
           if (tr.isBridgeDeck) {
+            // Approach ramp zone shading & steel expansion seams (matching BRIDGE_GEO!)
+            ctx.fillStyle = 'rgba(250,204,21,0.08)';
+            ctx.fillRect(BRIDGE_GEO.xMin, BRIDGE_GEO.yNorth, BRIDGE_GEO.xMax - BRIDGE_GEO.xMin, BRIDGE_GEO.rampLen);
+            ctx.fillRect(BRIDGE_GEO.xMin, BRIDGE_GEO.ySpanSouth, BRIDGE_GEO.xMax - BRIDGE_GEO.xMin, BRIDGE_GEO.rampLen);
+            ctx.strokeStyle = 'rgba(148,163,184,0.32)'; ctx.lineWidth = 2;
+            for (const jy of [BRIDGE_GEO.ySpanNorth, 1080, 1330, BRIDGE_GEO.ySpanSouth]) {
+              ctx.beginPath(); ctx.moveTo(BRIDGE_GEO.xMin, jy); ctx.lineTo(BRIDGE_GEO.xMax, jy); ctx.stroke();
+            }
             ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 5; ctx.setLineDash([12, 10]);
-            for (const [gy1, gy2] of [[920, 1080], [1330, 1490]]) {
-              ctx.beginPath(); ctx.moveTo(tx + 3, gy1); ctx.lineTo(tx + 3, gy2); ctx.stroke();
-              ctx.beginPath(); ctx.moveTo(tx + tw - 3, gy1); ctx.lineTo(tx + tw - 3, gy2); ctx.stroke();
+            for (const [gy1, gy2] of BRIDGE_GEO.gaps) {
+              ctx.beginPath(); ctx.moveTo(BRIDGE_GEO.xMin + 3, gy1); ctx.lineTo(BRIDGE_GEO.xMin + 3, gy2); ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(BRIDGE_GEO.xMax - 3, gy1); ctx.lineTo(BRIDGE_GEO.xMax - 3, gy2); ctx.stroke();
             }
             ctx.setLineDash([]);
           }
@@ -9265,11 +9407,11 @@
           badges.push({ text: `D区终极反扑：斩杀全新双形态「红岸极光·天罚歼灭者」(${bTag})`, bg: 'rgba(69,10,26,0.94)', fg: '#fde047' });
         } else if (getMap().id === 'bridge_assault') {
           const sh = strongholds.find(s => s.isStoneGate);
-          const gateTxt = !sh || sh.hp <= 0 ? '✔ G1 石门已破' : `✖ 摧毁 G1 红岸重型石门 (${Math.ceil((sh.hp + (sh.armor || 0)) / Math.max(1, sh.maxHp + (sh.maxArmor || 0)) * 100)}%)`;
+          const gateTxt = !sh || sh.hp <= 0 ? '✔ G1 已破' : `✖ G1 石门 ${Math.ceil((sh.hp + (sh.armor || 0)) / Math.max(1, sh.maxHp + (sh.maxArmor || 0)) * 100)}%`;
           const escortTxt = bridgeState.demoFailed
-            ? '🚨 爆破车已毁 · 055-II 近海阻挠中（桥北[5]造反舰工事）'
-            : (bridgeState.detonateTimer > 0 ? `💥 聚能装药爆破倒计时 ${bridgeState.detonateTimer.toFixed(1)}s` : '🚚 护送友军爆破车抵达石门');
-          badges.push({ text: `第二幕目标：${escortTxt}  |  ${gateTxt}`, bg: bridgeState.demoFailed ? 'rgba(153,27,27,0.9)' : 'rgba(15,23,42,0.86)', fg: bridgeState.demoFailed ? '#fde047' : '#7dd3fc' });
+            ? '🚨 爆破车已毁 · 055-II 阻挠中'
+            : (bridgeState.detonateTimer > 0 ? `💥 爆破倒计时 ${bridgeState.detonateTimer.toFixed(1)}s` : '🚚 护送爆破车');
+          badges.push({ text: `第二幕：${escortTxt} | ${gateTxt}`, bg: bridgeState.demoFailed ? 'rgba(153,27,27,0.9)' : 'rgba(15,23,42,0.86)', fg: bridgeState.demoFailed ? '#fde047' : '#7dd3fc' });
         } else {
           const sec = getMap().sectors[secIdx];
           const cap = capturePoints.find(c => c.sector === secIdx);
@@ -9295,9 +9437,9 @@
           const isBR = getMap().id === 'bridge_assault';
           const terTag = ter === 'road' ? ' · 战备路加速' : (ter === 'mud' ? (isRC ? ' · 深雪减速' : ' · 泥沼减速') : (ter === 'bush' ? ' · 林带隐蔽' : ''));
           if (isBR) {
-            if (player.y < 710) badges.push({ text: `🏔️ 桥北红岸峡谷岸防阵地${terTag} · 按 [5] 可建反舰工事 · 强攻重型石门`, bg: 'rgba(12,74,110,0.88)', fg: '#7dd3fc' });
-            else if (player.y < 1790) badges.push({ text: `🌉 跨海铁桥主桥面${terTag} · 护送爆破车北进 · 注意两侧红标断栏防坠海`, bg: 'rgba(6,78,59,0.86)', fg: '#6ee7b7' });
-            else badges.push({ text: `⚓ 南岸桥头堡集结地${terTag} · 免费维修改装 · 准备跨海突击`, bg: 'rgba(69,26,3,0.86)', fg: '#fcd34d' });
+            if (player.y < 710) badges.push({ text: `🏔️ 桥北岸防阵地${terTag} · [5]建反舰工事`, bg: 'rgba(12,74,110,0.88)', fg: '#7dd3fc' });
+            else if (player.y < 1790) badges.push({ text: `🌉 跨海钢桥面${terTag} · 防两侧红标断栏坠海`, bg: 'rgba(6,78,59,0.86)', fg: '#6ee7b7' });
+            else badges.push({ text: `⚓ 南岸桥头集结地${terTag} · 免费维修改装`, bg: 'rgba(69,26,3,0.86)', fg: '#fcd34d' });
           } else if (!isRC && player.y < 440) badges.push({ text: `⚓ 海拔 +0m 北岸海港码头 · 按 [5] 建造岸防反舰工事重创海上驱逐舰!`, bg: 'rgba(12,74,110,0.88)', fg: '#7dd3fc' });
           else if (pt === 0) badges.push({ text: isRC ? `海拔 +0m 雪林/冰峡谷${terTag} · 禁仰射山脊（贴崖底死角或进松林避险）` : `海拔 +0m 平原/东谷${terTag} · 禁仰射高台（可走东谷平推或沿坡登高）`, bg: 'rgba(69,26,3,0.86)', fg: '#fcd34d' });
           else if (pt === 1) badges.push({ text: isRC ? `海拔 +48m 红岸雷达山脊${terTag} · 俯射冰峡与山脚(+12%) / 禁仰射主峰` : `海拔 +40m 盘山高台${terTag} · 可俯射A区与东谷(+12%) / 禁仰射峰顶`, bg: 'rgba(6,78,59,0.86)', fg: '#6ee7b7' });
@@ -9407,7 +9549,7 @@
 
       // Bridge Escort Top-Center Status Banner (Rest Timer / Demo Truck Escort / 2nd 055 Destroyer Alert!)
       if (getMap().id === 'bridge_assault') {
-        const dtUnit = allies.find(a => a.kind === 'demo_truck' && a.hp > 0);
+        const dtUnit = !bridgeState.demoFailed ? allies.find(a => a.kind === 'demo_truck' && a.hp > 0) : null;
         const gate = strongholds.find(s => s.isStoneGate && s.hp > 0);
         ctx.save();
         const bw = Math.min(445, VIEW_W - 220), bh = 52;
