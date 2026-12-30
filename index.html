@@ -113,6 +113,7 @@
     .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     .h-14 { height: 3.5rem; }
     .h-2 { height: 0.5rem; }
     .h-2\.5 { height: 0.625rem; }
@@ -244,7 +245,7 @@
     @media (min-width: 640px) { .sm\:col-span-4 { grid-column: span 4 / span 4; } }
     @media (min-width: 640px) { .sm\:col-span-8 { grid-column: span 8 / span 8; } }
     @media (min-width: 640px) { .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-    @media (min-width: 640px) { .sm\:grid-cols-8 { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+    @media (min-width: 640px) { .sm\:grid-cols-8 { grid-template-columns: repeat(8, minmax(0, 1fr)); } .sm\:grid-cols-10 { grid-template-columns: repeat(10, minmax(0, 1fr)); } }
     @media (min-width: 640px) { .sm\:p-4 { padding: 1rem; } }
     @media (min-width: 768px) { .md\:col-span-5 { grid-column: span 5 / span 5; } }
     @media (min-width: 768px) { .md\:col-span-7 { grid-column: span 7 / span 7; } }
@@ -636,7 +637,7 @@
         <span class="inline-flex items-center gap-1.5 font-semibold text-[var(--foreground)]">
           <span class="inline-block w-2.5 h-2.5 rounded-sm bg-[var(--primary)]"></span>
           <span id="hud-wave">战前整备车库</span>
-          <span id="hud-ver-badge" class="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-mono text-[10px]">v1.6</span>
+          <span id="hud-ver-badge" class="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-mono text-[10px]">v1.7</span>
         </span>
         <span class="text-[var(--muted-foreground)]">兵力 <strong id="hud-tickets" class="text-[var(--success)] font-mono">16票</strong></span>
         <span class="text-[var(--muted-foreground)]">积分 <strong id="hud-pts" class="text-[var(--warning)] font-mono">150</strong></span>
@@ -810,12 +811,12 @@
       <!-- Version Stamp & Update Notes Strip (Always Visible in Hangar!) -->
       <div class="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-md border border-emerald-500/35 bg-emerald-950/30 text-[11px] leading-snug">
         <div class="flex items-center gap-2 flex-wrap">
-          <span class="px-1.5 py-0.5 rounded bg-emerald-500/25 border border-emerald-400/60 text-emerald-300 font-mono font-bold">当前版本 v1.6</span>
-          <span class="text-slate-200 font-semibold">联合战役 · 战地军费借贷与五车爆破车队版</span>
+          <span class="px-1.5 py-0.5 rounded bg-emerald-500/25 border border-emerald-400/60 text-emerald-300 font-mono font-bold">当前版本 v1.7</span>
+          <span class="text-slate-200 font-semibold">联合战役 · 长跨海大桥·双栖海战·炮艇核爆版</span>
           <span class="text-slate-400 font-mono">2026.12.30</span>
         </div>
         <div class="text-slate-300">
-          更新：① 新增战地军费借贷快捷键「Shift + +」（或点击顶栏积分）：正常状态下每次可预支 +100 积分，下一回合/战区自动 1.5 倍返还（-150分）；若结算后积分跌为负数，立即禁止继续借贷并触发【负分一等惩罚】（移速-15%、装填+25%、技能冷却恢复-25%），击敌/占点打回非负即自动解除 ② 完整包含 v1.5 五车爆破车队与 20m 正面抵门引爆、v1.4.1 瞬时脱卡防卡死及 v1.3 跨海大桥接地校准！
+          更新：① 彻底修复 G1 重型石门两侧穿模（升级全宽 460×54 实心碰撞体）② 跨海大桥长度加倍至 2100m 跨度（4段断栏+修整期桥头封闭防偷清+三段分波伏击+敌军优先猎杀爆破车队）③ 新增海上单位「敌方高速导弹炮艇」与敌我「海陆双栖坦克」（车库可选 05式 两栖突击战车，可直接下海游泳绕袭海上单位并登岸）④ 新增战略支援「AC-130 空中炮艇机 [C]」与震撼级大范围清场秒杀大招「战略战术核爆 [N]」！
         </div>
       </div>
     </div>
@@ -1020,8 +1021,8 @@
           </div>
         </div>
 
-        <!-- Row 2: Tactical Points Units [5~8] + Strategic Support Strikes [T/G/B/X] -->
-        <div class="grid grid-cols-4 sm:grid-cols-8 gap-1 text-xs">
+        <!-- Row 2: Tactical Points Units [5~8] + Strategic Support Strikes [T/G/B/X/C/N] -->
+        <div class="grid grid-cols-5 sm:grid-cols-10 gap-1 text-xs">
           <button id="dep-turret" type="button" title="部署防空反坦工事炮台（随数量递增费用与冷却）(5)"
             class="skill-btn dep-btn touch-btn px-1.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] flex items-center justify-between gap-0.5 cursor-pointer">
             <div class="skill-cd-fill" id="cd-turret" style="height:0%"></div>
@@ -1077,6 +1078,20 @@
             <span class="relative z-10 truncate"><strong class="font-mono text-cyan-300">X</strong>列车</span>
             <span id="cost-train" class="relative z-10 font-mono text-[var(--warning)] shrink-0">520</span>
           </button>
+
+          <button id="dep-gunship" type="button" title="呼叫「AC-130 幽灵空中炮艇机」：高空盘旋 28 秒，30mm 加特林清步兵/无人机 + 105mm 重炮轰击重甲与石门！(C)"
+            class="skill-btn dep-btn touch-btn px-1.5 py-1 rounded border border-sky-400/70 bg-[var(--card)] hover:bg-[var(--secondary)] flex items-center justify-between gap-0.5 cursor-pointer">
+            <div class="skill-cd-fill" id="cd-gunship" style="height:0%"></div>
+            <span class="relative z-10 truncate"><strong class="font-mono text-sky-300">C</strong>炮艇机</span>
+            <span id="cost-gunship" class="relative z-10 font-mono text-[var(--warning)] shrink-0">460</span>
+          </button>
+
+          <button id="dep-nuke" type="button" title="呼叫「战略战术核爆」：3.2秒制导倒计时后白光震屏蘑菇云降临，460m 超大范围全方位秒杀常规敌军与高墙，重创 Boss/石门/驱逐舰！(N)"
+            class="skill-btn dep-btn touch-btn px-1.5 py-1 rounded border border-rose-400 bg-rose-950/40 hover:bg-rose-900/50 flex items-center justify-between gap-0.5 cursor-pointer">
+            <div class="skill-cd-fill" id="cd-nuke" style="height:0%"></div>
+            <span class="relative z-10 truncate"><strong class="font-mono text-rose-400">N</strong>核爆</span>
+            <span id="cost-nuke" class="relative z-10 font-mono text-[var(--warning)] shrink-0">920</span>
+          </button>
         </div>
       </div><!-- /battle-bottom-hud -->
 
@@ -1123,6 +1138,8 @@
       artillery: { baseCost: 300, scale: 0,   cd: 28, cap: 99, hardCap: 99 },
       behemoth:  { baseCost: 560, scale: 0,   cd: 65, cap: 1, hardCap: 1 },
       train:     { baseCost: 520, scale: 0,   cd: 60, cap: 1, hardCap: 1 },
+      gunship:   { baseCost: 460, scale: 0,   cd: 42, cap: 1, hardCap: 1 },
+      nuke:      { baseCost: 920, scale: 0,   cd: 75, cap: 99, hardCap: 99 },
     };
 
     // High-Tension 3-Tier Difficulty + Attacker Force Tickets + Enemy Counter-Artillery
@@ -1190,6 +1207,16 @@
         dmgMult: 1.04, penBonus: 0.0, reloadMult: 1.08, capBonus: 1.0,
         apsCharges: 5, skillCdMult: 1.08, twinShot: false, airDmgMult: 1.0, stealthLock: 1.0, subCdMult: 1.0,
         color: '#475569', dark: '#1e293b', accent: '#cbd5e1', wheeled: false,
+      },
+      {
+        id: 'amphib', name: '05式 两栖突击战车', short: '05两栖', role: '海陆双栖', unlockCost: 0,
+        desc: '【海陆双栖】跨海落水不坠海，自带喷水推进可下海绕袭炮艇/驱逐舰并从岸边登岸！对海伤害+35%',
+        hp: 1120, armor: 360, speed: 186, turnSpeed: 3.1,
+        hullW: 50, hullH: 30, frontRed: 0.46, sideRed: 0.24, rearMult: 1.45,
+        dmgMult: 1.10, penBonus: 0.06, reloadMult: 0.90, capBonus: 1.35,
+        apsCharges: 4, skillCdMult: 0.85, twinShot: false, airDmgMult: 1.15, stealthLock: 1.0, subCdMult: 0.92,
+        isAmphibious: true, navalDmgMult: 1.35,
+        color: '#0d9488', dark: '#115e59', accent: '#5eead4', wheeled: false,
       },
       {
         id: 'spaa', name: '自行双联防空车', short: '双联防空', role: '积分240', unlockCost: 240,
@@ -1730,8 +1757,8 @@
         isBridgeAct: true,
         name: '跨海铁桥 · 石门爆破突击',
         worldW: 1640,
-        worldH: 2380,
-        railYs: [2000],
+        worldH: 3400,
+        railYs: [3020],
         coastalPads: [
           { id: 'BR-AA1', x: 340,  y: 635, label: '西岸反舰阵地[5]' },
           { id: 'BR-AA2', x: 1300, y: 635, label: '东岸反舰阵地[5]' },
@@ -1741,45 +1768,71 @@
         gridDark: 'rgba(56,189,248,0.05)',
         gridLight: 'rgba(255,255,255,0.06)',
         tiers: [
-          { name: '⛰ 红岸冰峡谷大门前哨（重型峡谷石门防线 · 破门直入红岸基地！）', x: 0, y: 0, w: 1640, h: 700, dark: '#1a202c', light: '#2b3546', tier: 0 },
-          { name: '🌊 西侧跨海深渊水域（防坠海！）', x: 0, y: 700, w: 560, h: 1080, dark: '#07223a', light: '#0c3b63', tier: 0, isSea: true, isBridgeSea: true },
-          { name: '🌉 跨海钢铁大桥桥面（护送爆破车北上 · 注意两侧断栏防坠落！）', x: 560, y: 700, w: 520, h: 1080, dark: '#1d2633', light: '#313f52', tier: 0, isBridgeDeck: true },
-          { name: '🌊 东侧近海航道（防坠海 · 爆破车若毁敌第2艘055驱逐舰将由此切入！）', x: 1080, y: 700, w: 560, h: 1080, dark: '#07223a', light: '#0c3b63', tier: 0, isSea: true, isBridgeSea: true },
-          { name: '⚓ 南岸登桥修整营地（战间免费修甲改装 · 准备护送爆破车发车！）', x: 0, y: 1780, w: 1640, h: 600, dark: '#13202a', light: '#223645', tier: 0 },
+          { name: '⛰ 红岸冰峡谷大门前哨（全宽实心重型峡谷石门防线 · 破门直入红岸基地！）', x: 0, y: 0, w: 1640, h: 700, dark: '#1a202c', light: '#2b3546', tier: 0 },
+          { name: '🌊 西侧跨海深渊航道（普通车坠海 · 05式两栖战车可下海突击敌炮艇！）', x: 0, y: 700, w: 560, h: 2100, dark: '#07223a', light: '#0c3b63', tier: 0, isSea: true, isBridgeSea: true },
+          { name: '🌉 2100m 跨海钢铁长桥（4段断栏 · 护送5车爆破车队北上 · 三段分波伏击！）', x: 560, y: 700, w: 520, h: 2100, dark: '#1d2633', light: '#313f52', tier: 0, isBridgeDeck: true },
+          { name: '🌊 东侧近海航道（敌导弹炮艇巡逻 · 车队失利后第2艘055-II驱逐舰切入！）', x: 1080, y: 700, w: 560, h: 2100, dark: '#07223a', light: '#0c3b63', tier: 0, isSea: true, isBridgeSea: true },
+          { name: '⚓ 南岸登桥修整营地（修整期桥头封闭防偷清 · 按Enter即刻发车 · 两侧设两栖下水滩涂！）', x: 0, y: 2800, w: 1640, h: 600, dark: '#13202a', light: '#223645', tier: 0 },
         ],
         terrainZones: [
-          { type: 'road', x: 745, y: 500, w: 150, h: 1780, label: '跨海战备主桥道 (+16%速)' },
-          { type: 'bush', x: 160, y: 1860, w: 190, h: 110, label: '南岸防风林(隐蔽)' },
-          { type: 'bush', x: 1290, y: 1860, w: 190, h: 110, label: '南岸防风林(隐蔽)' },
+          { type: 'road', x: 745, y: 500, w: 150, h: 2800, label: '跨海战备主桥道 (+16%速)' },
+          { type: 'bush', x: 140, y: 2900, w: 190, h: 110, label: '南岸防风林(隐蔽)' },
+          { type: 'bush', x: 1310, y: 2900, w: 190, h: 110, label: '南岸防风林(隐蔽)' },
         ],
         ramps: [],
         obstacles: [
+          // North canyon cliff shoulders flanking G1 Heavy Canyon Stone Gate (x=590..1050)
           { x: 0,    y: 428, w: 590, h: 62, dest: false, type: 'cliff', highTier: 2, orient: 'h' },
           { x: 1050, y: 428, w: 590, h: 62, dest: false, type: 'cliff', highTier: 2, orient: 'h' },
-          { x: 0,    y: 676, w: 560, h: 24, dest: false, type: 'bunker' },
-          { x: 1080, y: 676, w: 560, h: 24, dest: false, type: 'bunker' },
-          { x: 0,    y: 1780, w: 560, h: 24, dest: false, type: 'bunker' },
-          { x: 1080, y: 1780, w: 560, h: 24, dest: false, type: 'bunker' },
-          { x: 542,  y: 700,  w: 18, h: 120, dest: false, type: 'concrete', isBridgeRampRail: true, slopeDir: 'north' },
-          { x: 542,  y: 820,  w: 18, h: 100, dest: false, type: 'concrete' },
-          { x: 542,  y: 1080, w: 18, h: 250, dest: false, type: 'concrete' },
-          { x: 542,  y: 1490, w: 18, h: 170, dest: false, type: 'concrete' },
-          { x: 542,  y: 1660, w: 18, h: 120, dest: false, type: 'concrete', isBridgeRampRail: true, slopeDir: 'south' },
-          { x: 1080, y: 700,  w: 18, h: 120, dest: false, type: 'concrete', isBridgeRampRail: true, slopeDir: 'north' },
-          { x: 1080, y: 820,  w: 18, h: 100, dest: false, type: 'concrete' },
-          { x: 1080, y: 1080, w: 18, h: 250, dest: false, type: 'concrete' },
-          { x: 1080, y: 1490, w: 18, h: 170, dest: false, type: 'concrete' },
-          { x: 1080, y: 1660, w: 18, h: 120, dest: false, type: 'concrete', isBridgeRampRail: true, slopeDir: 'south' },
-          { x: 615,  y: 1560, w: 96, h: 30, dest: true, hp: 180, type: 'brick' },
-          { x: 930,  y: 1560, w: 96, h: 30, dest: true, hp: 180, type: 'brick' },
-          { x: 630,  y: 1230, w: 88, h: 30, dest: false, type: 'concrete' },
-          { x: 922,  y: 1230, w: 88, h: 30, dest: false, type: 'concrete' },
-          { x: 695,  y: 1395, w: 34, h: 34, dest: true, hp: 65, type: 'barrel' },
-          { x: 910,  y: 1395, w: 34, h: 34, dest: true, hp: 65, type: 'barrel' },
-          { x: 620,  y: 865,  w: 96, h: 30, dest: true, hp: 200, type: 'brick' },
-          { x: 925,  y: 865,  w: 96, h: 30, dest: true, hp: 200, type: 'brick' },
-          { x: 685,  y: 985,  w: 34, h: 34, dest: true, hp: 65, type: 'barrel' },
-          { x: 920,  y: 985,  w: 34, h: 34, dest: true, hp: 65, type: 'barrel' },
+          // North seawall bunkers with Amphibious Beach Slipways at x=180..360 & x=1280..1460!
+          { x: 0,    y: 676, w: 180, h: 24, dest: false, type: 'bunker' },
+          { x: 180,  y: 676, w: 180, h: 24, dest: false, type: 'bunker', isSeaSlipway: true },
+          { x: 360,  y: 676, w: 200, h: 24, dest: false, type: 'bunker' },
+          { x: 1080, y: 676, w: 200, h: 24, dest: false, type: 'bunker' },
+          { x: 1280, y: 676, w: 180, h: 24, dest: false, type: 'bunker', isSeaSlipway: true },
+          { x: 1460, y: 676, w: 180, h: 24, dest: false, type: 'bunker' },
+          // South seawall bunkers with Amphibious Beach Slipways at x=180..360 & x=1280..1460!
+          { x: 0,    y: 2800, w: 180, h: 24, dest: false, type: 'bunker' },
+          { x: 180,  y: 2800, w: 180, h: 24, dest: false, type: 'bunker', isSeaSlipway: true },
+          { x: 360,  y: 2800, w: 200, h: 24, dest: false, type: 'bunker' },
+          { x: 1080, y: 2800, w: 200, h: 24, dest: false, type: 'bunker' },
+          { x: 1280, y: 2800, w: 180, h: 24, dest: false, type: 'bunker', isSeaSlipway: true },
+          { x: 1460, y: 2800, w: 180, h: 24, dest: false, type: 'bunker' },
+          // Left bridge guardrails (4 broken-guardrail gaps: [980..1140], [1460..1620], [1940..2100], [2380..2540])
+          { x: 542,  y: 700,  w: 18, h: 130, dest: false, type: 'concrete', isBridgeRampRail: true, slopeDir: 'north' },
+          { x: 542,  y: 830,  w: 18, h: 150, dest: false, type: 'concrete' },
+          { x: 542,  y: 1140, w: 18, h: 320, dest: false, type: 'concrete' },
+          { x: 542,  y: 1620, w: 18, h: 320, dest: false, type: 'concrete' },
+          { x: 542,  y: 2100, w: 18, h: 280, dest: false, type: 'concrete' },
+          { x: 542,  y: 2540, w: 18, h: 130, dest: false, type: 'concrete' },
+          { x: 542,  y: 2670, w: 18, h: 130, dest: false, type: 'concrete', isBridgeRampRail: true, slopeDir: 'south' },
+          // Right bridge guardrails
+          { x: 1080, y: 700,  w: 18, h: 130, dest: false, type: 'concrete', isBridgeRampRail: true, slopeDir: 'north' },
+          { x: 1080, y: 830,  w: 18, h: 150, dest: false, type: 'concrete' },
+          { x: 1080, y: 1140, w: 18, h: 320, dest: false, type: 'concrete' },
+          { x: 1080, y: 1620, w: 18, h: 320, dest: false, type: 'concrete' },
+          { x: 1080, y: 2100, w: 18, h: 280, dest: false, type: 'concrete' },
+          { x: 1080, y: 2540, w: 18, h: 130, dest: false, type: 'concrete' },
+          { x: 1080, y: 2670, w: 18, h: 130, dest: false, type: 'concrete', isBridgeRampRail: true, slopeDir: 'south' },
+          // Elongated 2100m bridge deck tactical cover & explosive barrels (South / Mid / North bays!)
+          { x: 615,  y: 2550, w: 96, h: 30, dest: true, hp: 180, type: 'brick' },
+          { x: 930,  y: 2550, w: 96, h: 30, dest: true, hp: 180, type: 'brick' },
+          { x: 695,  y: 2420, w: 34, h: 34, dest: true, hp: 65, type: 'barrel' },
+          { x: 910,  y: 2420, w: 34, h: 34, dest: true, hp: 65, type: 'barrel' },
+          { x: 625,  y: 2210, w: 88, h: 30, dest: false, type: 'concrete' },
+          { x: 926,  y: 2210, w: 88, h: 30, dest: false, type: 'concrete' },
+          { x: 690,  y: 2010, w: 34, h: 34, dest: true, hp: 65, type: 'barrel' },
+          { x: 916,  y: 2010, w: 34, h: 34, dest: true, hp: 65, type: 'barrel' },
+          { x: 615,  y: 1760, w: 96, h: 30, dest: true, hp: 190, type: 'brick' },
+          { x: 930,  y: 1760, w: 96, h: 30, dest: true, hp: 190, type: 'brick' },
+          { x: 690,  y: 1530, w: 34, h: 34, dest: true, hp: 65, type: 'barrel' },
+          { x: 916,  y: 1530, w: 34, h: 34, dest: true, hp: 65, type: 'barrel' },
+          { x: 630,  y: 1270, w: 88, h: 30, dest: false, type: 'concrete' },
+          { x: 922,  y: 1270, w: 88, h: 30, dest: false, type: 'concrete' },
+          { x: 685,  y: 1050, w: 34, h: 34, dest: true, hp: 65, type: 'barrel' },
+          { x: 920,  y: 1050, w: 34, h: 34, dest: true, hp: 65, type: 'barrel' },
+          { x: 620,  y: 890,  w: 96, h: 30, dest: true, hp: 200, type: 'brick' },
+          { x: 925,  y: 890,  w: 96, h: 30, dest: true, hp: 200, type: 'brick' },
           { x: 540,  y: 575,  w: 95, h: 32, dest: false, type: 'concrete' },
           { x: 1005, y: 575,  w: 95, h: 32, dest: false, type: 'concrete' },
           { x: 670,  y: 560,  w: 34, h: 34, dest: true, hp: 65, type: 'barrel' },
@@ -1787,7 +1840,7 @@
         ],
         sectors: [
           {
-            id: 0, name: '第二幕 · 跨海铁桥护送 & 重型峡谷石门攻坚', spawnY: 2150, enemySpawnY: 575,
+            id: 0, name: '第二幕 · 2100m 跨海长桥护送 & 重型峡谷石门攻坚', spawnY: 3175, enemySpawnY: 575,
             isBridgeFinale: true,
             capture: null,
             destroy: { id: 'G1', label: 'G1 红岸重型峡谷石门', x: 820, y: 458, hp: 9200, armor: 3600, armed: true, isStoneGate: true, blastRadius: 270 },
@@ -1795,12 +1848,13 @@
           },
         ],
         ammoPads: [
-          { x: 820, y: 1920 },
-          { x: 820, y: 1320 },
+          { x: 820, y: 2940 },
+          { x: 820, y: 2280 },
+          { x: 820, y: 1580 },
           { x: 820, y: 635 },
         ],
         depots: [
-          { id: 'BR-S', label: '南岸修整改装站', x: 300, y: 2115, r: 68, sector: 0 },
+          { id: 'BR-S', label: '南岸修整改装站', x: 300, y: 3130, r: 68, sector: 0 },
           { id: 'BR-N', label: '桥北岸防改装站', x: 245, y: 635,  r: 64, sector: 0 },
         ],
       },
@@ -1854,6 +1908,22 @@
         damage: 48, pen: 0.34, reload: 0.78, shellSpeed: 520, range: 500,
         pts: 165, color: '#be123c', dark: '#4c0519', accent: '#fda4af',
         hasMissile: false, isAir: true, airMissileCd: 6.2,
+      },
+      gunboat: {
+        kind: 'enemy_gunboat', name: '敌高速导弹炮艇',
+        hp: 620, armor: 150, speed: 94, turnSpeed: 2.2,
+        hullW: 72, hullH: 26, frontRed: 0.25, sideRed: 0.14, rearMult: 1.35,
+        damage: 64, pen: 0.42, reload: 1.45, shellSpeed: 540, range: 640,
+        pts: 185, color: '#0369a1', dark: '#0c4a6e', accent: '#f43f5e',
+        hasMissile: true, isAir: false, isNaval: true,
+      },
+      amphib: {
+        kind: 'tank', name: '敌海陆两栖突击车',
+        hp: 580, armor: 175, speed: 112, turnSpeed: 2.3,
+        hullW: 50, hullH: 30, frontRed: 0.42, sideRed: 0.20, rearMult: 1.50,
+        damage: 94, pen: 0.46, reload: 2.05, shellSpeed: 500, range: 520,
+        pts: 145, color: '#0f766e', dark: '#134e4a', accent: '#fb7185',
+        hasMissile: false, isAir: false, isAmphibious: true,
       },
       heavy: {
         kind: 'tank', name: '重装首领坦',
@@ -2071,7 +2141,7 @@
     let lastShootSfx = -99;
     let capIncomeTimer = 0;
     let respawnTimer = 0;
-    let unlockedVehs = new Set(['mbt', 'ifv', 'td', 'heavy']);
+    let unlockedVehs = new Set(['mbt', 'ifv', 'td', 'heavy', 'amphib']);
     let pendingClickFire = 0;
     let clickMarker = null;
     let navalWarnCd = 0;
@@ -2102,7 +2172,9 @@
     let lastDebtShown = -1;
     const DEMO_CONVOY_TOTAL = 5;
     const DEMO_CONVOY_NEEDED = 3;
-    let bridgeState = { active: false, restTimer: 0, demoFailed: false, destroyer2Spawned: false, detonateTimer: 0, edgeWarnCd: 0, demoTotal: DEMO_CONVOY_TOTAL, demoNeeded: DEMO_CONVOY_NEEDED, demoDetonated: 0, demoLost: 0 };
+    let bridgeState = { active: false, restTimer: 0, demoFailed: false, destroyer2Spawned: false, detonateTimer: 0, edgeWarnCd: 0, demoTotal: DEMO_CONVOY_TOTAL, demoNeeded: DEMO_CONVOY_NEEDED, demoDetonated: 0, demoLost: 0, ambushStage: 0 };
+    let nukeFlash = 0;
+    let nukeClouds = []; // Persistent 3D/2D expanding glowing mushroom clouds after nuclear impact!
     let commsAlert = { active: false, timer: 0, maxTimer: 65, strikeCount: 0, targetId: '', targetLabel: '', javelinBolts: [] };
     let capturePoints = [];
     let strongholds = [];   // Destroyable Enemy Strongholds / Spire Objectives!
@@ -2119,7 +2191,7 @@
     let beams = [];
     let popups = [];
 
-    let supportCds = { turret: 0, infantry: 0, ally: 0, heli: 0, cruise: 0, artillery: 0, behemoth: 0, train: 0 };
+    let supportCds = { turret: 0, infantry: 0, ally: 0, heli: 0, cruise: 0, artillery: 0, behemoth: 0, train: 0, gunship: 0, nuke: 0 };
     let enemySpawnQueue = [];
     let enemySpawnTimer = 0;
     let ammoSpawnTimer = 2.0;
@@ -2169,15 +2241,24 @@
       xMax: 1080,         // Exact right edge of cross-sea bridge deck (flush with right guardrails [1080..1098])
       railThick: 18,
       yNorth: 700,        // North seawall edge
-      ySouth: 1780,       // South seawall edge
-      rampLen: 120,       // Smooth bridgehead approach ramps: North [700..820], South [1660..1780]
-      ySpanNorth: 820,
-      ySpanSouth: 1660,
+      ySouth: 2800,       // South seawall edge (2100m elongated cross-sea bridge span!)
+      rampLen: 130,       // Smooth bridgehead approach ramps: North [700..830], South [2670..2800]
+      ySpanNorth: 830,
+      ySpanSouth: 2670,
       deckH: 22,          // Elevated mid-bridge steel deck height above shore (0) and +50 above deep sea (-28)
       seaH: -28,          // Deep sea channel water level
-      gaps: [[920, 1080], [1330, 1490]], // 2 broken-guardrail fall-hazard gaps in middle span
-      dropMargin: 4,      // Overhang past visual deck edge triggers sea drop / winch pullback
+      gaps: [[980, 1140], [1460, 1620], [1940, 2100], [2380, 2540]], // 4 broken-guardrail fall-hazard gaps!
+      dropMargin: 4,      // Overhang past visual deck edge triggers sea drop / winch pullback (non-amphibious)
     };
+    function getStoneGateRect(sh) {
+      return { x: sh.x - 230, y: sh.y - 27, w: 460, h: 54 };
+    }
+    function isUnitAmphibious(u) {
+      return !!(u && ((u.isPlayer && u.veh && u.veh.isAmphibious) || (u.arch && u.arch.isAmphibious) || u.isAmphibious));
+    }
+    function isUnitInBridgeSea(u) {
+      return !!(u && getMap().id === 'bridge_assault' && isBridgeSpanY(u.y) && (u.x < BRIDGE_GEO.xMin - 4 || u.x > BRIDGE_GEO.xMax + 4));
+    }
     function isBridgeSpanY(y) {
       return y > BRIDGE_GEO.yNorth && y < BRIDGE_GEO.ySouth;
     }
@@ -2186,7 +2267,17 @@
     }
     function getBridgeHeight(x, y) {
       if (y <= BRIDGE_GEO.yNorth || y >= BRIDGE_GEO.ySouth) return 0;
-      if (x < BRIDGE_GEO.xMin - BRIDGE_GEO.railThick || x > BRIDGE_GEO.xMax + BRIDGE_GEO.railThick) return BRIDGE_GEO.seaH;
+      if (x < BRIDGE_GEO.xMin - BRIDGE_GEO.railThick || x > BRIDGE_GEO.xMax + BRIDGE_GEO.railThick) {
+        // Smooth coastal amphibious beach slipways at x=[170..370] and x=[1270..1470]
+        const inSlipX = (x >= 170 && x <= 370) || (x >= 1270 && x <= 1470);
+        if (inSlipX && y < BRIDGE_GEO.yNorth + 75) {
+          return BRIDGE_GEO.seaH * clamp((y - BRIDGE_GEO.yNorth) / 75, 0, 1);
+        }
+        if (inSlipX && y > BRIDGE_GEO.ySouth - 75) {
+          return BRIDGE_GEO.seaH * clamp((BRIDGE_GEO.ySouth - y) / 75, 0, 1);
+        }
+        return BRIDGE_GEO.seaH;
+      }
       if (y < BRIDGE_GEO.ySpanNorth) {
         return BRIDGE_GEO.deckH * clamp((y - BRIDGE_GEO.yNorth) / BRIDGE_GEO.rampLen, 0, 1);
       }
@@ -2442,6 +2533,8 @@
         const t = i / steps;
         const px = x1 + (x2 - x1) * t, py = y1 + (y2 - y1) * t;
         for (const o of obstacles) {
+          if (o.isSeaSlipway) continue;
+          if (getMap().id === 'bridge_assault' && (o.x === 542 || o.x === 1080)) continue;
           if (o.type === 'cliff' && originTier >= getCliffHighTier(o)) continue;
           if (px >= o.x && px <= o.x + o.w && py >= o.y && py <= o.y + o.h) return true;
         }
@@ -2641,7 +2734,7 @@
     }
 
     function getSupportCount(kind) {
-      const mapKind = { turret: 'fort_turret', infantry: 'ally_infantry', ally: 'ally_tank', heli: 'ally_heli', behemoth: 'behemoth', train: 'ally_train' };
+      const mapKind = { turret: 'fort_turret', infantry: 'ally_infantry', ally: 'ally_tank', heli: 'ally_heli', behemoth: 'behemoth', train: 'ally_train', gunship: 'ally_gunship' };
       const targetK = mapKind[kind];
       return targetK ? allies.filter(a => a.kind === targetK && a.hp > 0).length : 0;
     }
@@ -3246,23 +3339,23 @@
 
     function isDemoTruckAtStoneGate(truck, gate) {
       if (!truck || !gate || gate.hp <= 0) return false;
-      // Head-on 20m proximity trigger along the entire 460px-wide Heavy Canyon Stone Gate (no sideways ramming needed!)
+      // Head-on 20m proximity trigger against full-width 460px Heavy Canyon Stone Gate (front masonry face at y=485 -> trigger at y<=545!)
       const triggerPad = 36;
       const radialOk = dist(truck.x, truck.y, gate.x, gate.y) <= (gate.radius + (truck.radius || 24) + triggerPad);
-      const faceOk = Math.abs(truck.x - gate.x) <= 220 && truck.y <= (gate.y + gate.radius + (truck.radius || 24) + triggerPad);
+      const faceOk = Math.abs(truck.x - gate.x) <= 228 && truck.y <= (gate.y + 27 + (truck.radius || 24) + triggerPad);
       return radialOk || faceOk;
     }
 
     function spawnDemoTruck() {
-      // Spawn a 5-truck staggered Demolition Convoy with lower per-truck HP (3 successful detonations shatter G1 Stone Gate!)
+      // Spawn a 5-truck staggered Demolition Convoy on the South Shore staging yard (y = 2960..3140)
       const hpVal = Math.round(980 * (difficultyKey === 'easy' ? 1.25 : 1.0));
       const arVal = Math.round(360 * (difficultyKey === 'easy' ? 1.20 : 1.0));
       const formation = [
-        { idx: 1, x: 820, y: 1960, laneX: 820, spd: 62 },
-        { idx: 2, x: 745, y: 2045, laneX: 730, spd: 60 },
-        { idx: 3, x: 895, y: 2045, laneX: 910, spd: 60 },
-        { idx: 4, x: 745, y: 2135, laneX: 775, spd: 58 },
-        { idx: 5, x: 895, y: 2135, laneX: 865, spd: 58 },
+        { idx: 1, x: 820, y: 2965, laneX: 820, spd: 64 },
+        { idx: 2, x: 745, y: 3045, laneX: 730, spd: 62 },
+        { idx: 3, x: 895, y: 3045, laneX: 910, spd: 62 },
+        { idx: 4, x: 745, y: 3130, laneX: 775, spd: 60 },
+        { idx: 5, x: 895, y: 3130, laneX: 865, spd: 60 },
       ];
       bridgeState.demoTotal = formation.length;
       bridgeState.demoNeeded = DEMO_CONVOY_NEEDED;
@@ -3284,6 +3377,72 @@
           isAir: false, isPlayer: false, deployedSector: 0,
         });
       }
+    }
+
+    function spawnSeaGunboat(side = 'east', y = 1800) {
+      const arch = ENEMY_ARCHETYPES.gunboat;
+      const diff = getDiff();
+      const hpVal = Math.round(arch.hp * diff.enemyHp);
+      const arVal = Math.round(arch.armor * diff.enemyHp);
+      const sx = side === 'west' ? 280 : 1360;
+      enemies.push({
+        id: Math.random().toString(36).slice(2),
+        archKey: 'gunboat', arch, kind: 'enemy_gunboat', side: 'enemy',
+        isAir: false, isNaval: true, seaSide: side,
+        x: sx, y: clamp(y, BRIDGE_GEO.yNorth + 110, BRIDGE_GEO.ySouth - 110),
+        dir: Math.random() < 0.5 ? 1 : -1,
+        hullAngle: Math.PI / 2, turretAngle: side === 'west' ? 0 : Math.PI,
+        hp: hpVal, maxHp: hpVal, armor: arVal, maxArmor: arVal,
+        radius: 30, reloadTimer: 1.4, missileTimer: 4.5, recoil: 0,
+        dmgScale: diff.enemyDmg, aiTimer: 2.2, aiStrafeDir: 1, mods: makeMods(),
+      });
+    }
+
+    function spawnEnemyAmphib(side = 'east', y = 1750) {
+      const arch = ENEMY_ARCHETYPES.amphib;
+      const diff = getDiff();
+      const hpVal = Math.round(arch.hp * diff.enemyHp);
+      const arVal = Math.round(arch.armor * diff.enemyHp);
+      const sx = side === 'west' ? 260 : 1380;
+      enemies.push({
+        id: Math.random().toString(36).slice(2),
+        archKey: 'amphib', arch, kind: 'tank', side: 'enemy',
+        isAir: false, isAmphibious: true,
+        x: sx, y: clamp(y, BRIDGE_GEO.yNorth + 120, BRIDGE_GEO.ySouth - 120),
+        hullAngle: Math.PI / 2, turretAngle: side === 'west' ? 0 : Math.PI,
+        hp: hpVal, maxHp: hpVal, armor: arVal, maxArmor: arVal,
+        radius: 22, reloadTimer: 1.6, recoil: 0,
+        dmgScale: diff.enemyDmg, aiTimer: 2.0, aiStrafeDir: 1, mods: makeMods(),
+      });
+    }
+
+    function triggerBridgeAmbushWave(waveNum) {
+      if (getMap().id !== 'bridge_assault' || bridgeState.ambushStage >= waveNum) return;
+      bridgeState.ambushStage = waveNum;
+      if (waveNum === 1) {
+        enemySpawnQueue.push('infantry', 'scout', 'atgm', 'drone', 'mbt');
+        spawnSeaGunboat('east', 2180);
+        spawnSeaGunboat('west', 2020);
+        spawnEnemyAmphib('east', 2280);
+        addPopup(820, 2680, '🚨 南段伏击：敌方海上导弹炮艇与两栖突击车切入东西海道！保护爆破车队！', '#fb7185');
+      } else if (waveNum === 2) {
+        enemySpawnQueue.push('mbt', 'atgm', 'drone', 'heli', 'heavy');
+        spawnSeaGunboat('west', 1520);
+        spawnSeaGunboat('east', 1660);
+        spawnEnemyAmphib('west', 1680);
+        spawnEnemyAmphib('east', 1480);
+        audio.siren();
+        addPopup(820, 1980, '🚨 中段伏击：敌武直+反甲导弹+双侧海上炮艇包抄爆破车队！', '#fb7185');
+      } else if (waveNum === 3) {
+        enemySpawnQueue.push('heavy', 'atgm', 'drone', 'heli', 'mbt', 'drone');
+        spawnSeaGunboat('east', 1020);
+        spawnSeaGunboat('west', 1080);
+        spawnEnemyAmphib('west', 980);
+        spawnEnemyAmphib('east', 960);
+        audio.siren();
+        addPopup(820, 1240, '🚨 北段石门总决战：全海陆空守军拦截！掩护车队冲进 20m 引爆！', '#f43f5e');
+      }
+      updateHUD();
     }
 
     function checkDemoConvoyStatus(failX = 820, failY = 1200) {
@@ -3586,6 +3745,25 @@
       return true;
     }
 
+    function spawnAllyGunship(cx, cy) {
+      audio.horn();
+      allies.push({
+        id: Math.random().toString(36).slice(2),
+        kind: 'ally_gunship', side: 'friendly', name: 'AC-130 幽灵空中炮艇机',
+        x: clamp(cx - 220, 120, WORLD_W - 120), y: clamp(cy + 140, 120, WORLD_H - 120),
+        orbitX: clamp(cx, 260, WORLD_W - 260), orbitY: clamp(cy, 260, WORLD_H - 260),
+        orbitAng: 0, orbitR: 250,
+        hullAngle: 0, turretAngle: 0,
+        hp: 1400, maxHp: 1400, armor: 350, maxArmor: 350,
+        speed: 195, turnSpeed: 3.0, hullW: 94, hullH: 78,
+        frontRed: 0.30, sideRed: 0.25, rearMult: 1.1, radius: 34,
+        gatlingCd: 0.2, cannonCd: 1.4, recoil: 0,
+        damage: 240, pen: 0.80, shellSpeed: 760, range: 760,
+        color: '#475569', dark: '#1e293b', accent: '#38bdf8',
+        isAir: true, isPlayer: false, life: 28.0,
+      });
+    }
+
     function spawnAllyHeli(x, y) {
       allies.push({
         id: Math.random().toString(36).slice(2),
@@ -3665,7 +3843,7 @@
       }
       // Anti-crash protection for Cheat Mode spam (max 10 triggers / 5s + safe entity caps!)
       if (!consumeCheatAction()) return;
-      const isStrikeKind = (kind === 'cruise' || kind === 'artillery');
+      const isStrikeKind = (kind === 'cruise' || kind === 'artillery' || kind === 'nuke');
       if (isStrikeKind && strikes.length >= 12) {
         addPopup(player.x, player.y - 34, '⚡ 场上战略打击已达安全上限 (12)，稍候呼叫', '#fbbf24');
         return;
@@ -3737,6 +3915,17 @@
           : rails[0];
         spawnAllyTrain(ry);
         addPopup(320, ry - 48, '🚂 友军重型装甲列车呼啸入场（兼作复活锚点）!', '#22d3ee');
+      } else if (kind === 'gunship') {
+        const pt = pickStrategicTargetPoint();
+        spawnAllyGunship(pt.x, pt.y);
+        addPopup(pt.x, pt.y - 54, '✈ AC-130 幽灵空中炮艇机入场盘旋！30mm加特林 + 105mm重炮支援！', '#38bdf8');
+      } else if (kind === 'nuke') {
+        const pt = pickStrategicTargetPoint();
+        audio.siren();
+        audio.horn();
+        shake = Math.max(shake, 0.55);
+        strikes.push({ type: 'nuke', side: 'friendly', x: pt.x, y: pt.y, timer: 3.2, maxTimer: 3.2, r: 460 });
+        addPopup(pt.x, pt.y - 60, '☢ 战略战术核爆锁定发射！3.2秒后全覆盖毁灭打击！', '#f43f5e');
       }
       updateHUD();
     }
@@ -3785,7 +3974,7 @@
       points = getDiff().startPts;
       loanDebt = 0;
       tickets = getDiff().startTickets;
-      unlockedVehs = new Set(['mbt', 'ifv', 'td', 'heavy']);
+      unlockedVehs = new Set(['mbt', 'ifv', 'td', 'heavy', 'amphib']);
       const pickedVeh = VEHICLES[selectedVehIdx];
       let fallbackMsg = false;
       if (pickedVeh && pickedVeh.unlockCost > 0) {
@@ -3818,9 +4007,9 @@
       if (loanDebt > 0) settleLoanDebtForNextRound(WORLD_W / 2, player ? player.y : WORLD_H - 180);
       if (nextMapIdx === 4) {
         bridgeState.restTimer = isFromAscension ? 20.0 : 8.0;
-        addPopup(WORLD_W / 2, 2080, isFromAscension
-          ? '⚓ 击沉055后的战间修整期 (20s)！可去左侧免费改装/召友军，按 [Enter] 立刻发车护送爆破车！'
-          : '🌉 跨海大桥准备期 (8s)！护送爆破车炸毁重型峡谷石门，按 [Enter] 立刻发车！', '#6ee7b7');
+        addPopup(WORLD_W / 2, 3080, isFromAscension
+          ? '⚓ 击沉055后的战间修整期 (20s)！可去左侧免费换装「05式两栖战车」/召友军，按 [Enter] 立刻开闸护送！'
+          : '🌉 2100m 跨海长桥准备期 (8s)！桥头暂封防偷清，按 [Enter] 立刻发车护送5车爆破车队！', '#6ee7b7');
       } else if (nextMapIdx === 3) {
         addPopup(WORLD_W / 2, 2450, '🏔 已穿越重型峡谷石门正式踏入【红岸基地】！完整保留载具与积分继续突击！', '#fde047');
       }
@@ -3853,7 +4042,9 @@
         fortressAlert = false;
         redCoastDUnlocked = false;
         dSectorJavelinTimer = 0;
-        bridgeState = { active: map.id === 'bridge_assault', restTimer: map.id === 'bridge_assault' ? 8.0 : 0, demoFailed: false, destroyer2Spawned: false, detonateTimer: 0, edgeWarnCd: 0, demoTotal: DEMO_CONVOY_TOTAL, demoNeeded: DEMO_CONVOY_NEEDED, demoDetonated: 0, demoLost: 0 };
+        bridgeState = { active: map.id === 'bridge_assault', restTimer: map.id === 'bridge_assault' ? 8.0 : 0, demoFailed: false, destroyer2Spawned: false, detonateTimer: 0, edgeWarnCd: 0, demoTotal: DEMO_CONVOY_TOTAL, demoNeeded: DEMO_CONVOY_NEEDED, demoDetonated: 0, demoLost: 0, ambushStage: 0 };
+        nukeFlash = 0;
+        nukeClouds = [];
         commsAlert = { active: false, timer: 0, maxTimer: 65, strikeCount: 0, targetId: '', targetLabel: '', javelinBolts: [] };
         capturePoints = [];
         strongholds = [];
@@ -4002,16 +4193,9 @@
         }
         if (map.id === 'bridge_assault') {
           spawnDemoTruck();
-          const bridgeAmbush = [
-            { k: 'mbt', x: 740, y: 1460 }, { k: 'atgm', x: 900, y: 1200 },
-            { k: 'mbt', x: 760, y: 840 },  { k: 'heavy', x: 820, y: 580 },
-          ];
-          for (const ba of bridgeAmbush) {
-            spawnEnemy(ba.k);
-            const le = enemies[enemies.length - 1];
-            if (le) { le.x = ba.x; le.y = ba.y; }
-          }
-          addPopup(WORLD_W / 2, 2060, '🌉 跨海铁桥护送：保护【爆破工程车】抵达北岸炸毁重型峡谷石门！按 [Enter] 跳过修整立即发车！', '#fde047');
+          enemySpawnQueue = [];
+          bridgeState.ambushStage = 0;
+          addPopup(WORLD_W / 2, 3060, '🌉 2100m 跨海长桥护送：修整期桥头激光封闭防偷清 · 按 [Enter] 立即发车（三段海陆空分波伏击）！', '#fde047');
         } else if (map.id === 'redcoast') {
           if (stageNum === 2) {
             spawnEnemyTrain(1400);
@@ -4448,6 +4632,9 @@
       if (proj.fromPlayer && target.isAir && player && player.veh && player.veh.airDmgMult) {
         mult *= player.veh.airDmgMult;
       }
+      if (proj.fromPlayer && target.isNaval && player && player.veh && player.veh.navalDmgMult) {
+        mult *= player.veh.navalDmgMult;
+      }
       if (target.kind === 'stronghold' && target.isStoneGate) {
         if (!proj.isStrategic && !proj.isDemoBlast) {
           mult *= 0.45;
@@ -4795,7 +4982,7 @@
         if (x < BRIDGE_GEO.xMin + r + 12 || x > BRIDGE_GEO.xMax - r - 12) return false;
       }
       if (obstacles.some(o => circleRectHit(x, y, r + 3, o))) return false;
-      if (strongholds.some(sh => sh.hp > 0 && dist(x, y, sh.x, sh.y) < r + sh.radius + 6)) return false;
+      if (strongholds.some(sh => sh.hp > 0 && (sh.isStoneGate ? circleRectHit(x, y, r + 3, getStoneGateRect(sh)) : dist(x, y, sh.x, sh.y) < r + sh.radius + 6))) return false;
       if (checkUnits) {
         const uElev = getGroundTier(x, y);
         const others = [player, ...allies, ...enemies];
@@ -4859,8 +5046,9 @@
     function isUnitPhysicallyTrapped(u) {
       if (!u || u.isAir || u.isNaval) return false;
       const r = Math.max(4, (u.radius || 20) - 1);
-      if (obstacles.some(o => circleRectHit(u.x, u.y, r, o))) return true;
-      if (strongholds.some(sh => sh.hp > 0 && dist(u.x, u.y, sh.x, sh.y) < u.radius + sh.radius - 1)) return true;
+      const isAmp = isUnitAmphibious(u);
+      if (obstacles.some(o => !(isAmp && o.isSeaSlipway) && circleRectHit(u.x, u.y, r, o))) return true;
+      if (strongholds.some(sh => sh.hp > 0 && (sh.isStoneGate ? circleRectHit(u.x, u.y, r, getStoneGateRect(sh)) : dist(u.x, u.y, sh.x, sh.y) < u.radius + sh.radius - 1))) return true;
       return false;
     }
 
@@ -4873,10 +5061,16 @@
       ny = clamp(ny, minYBound, WORLD_H - r - 10);
 
       const prevX = unit.x, prevY = unit.y;
+      const isAmpUnit = isUnitAmphibious(unit);
+      // Rest-period anti-pre-clear barrier: keep friendly ground units on South Shore until bridge convoy departs!
+      if (getMap().id === 'bridge_assault' && bridgeState.restTimer > 0 && unit.side === 'friendly' && !unit.isAir) {
+        ny = Math.max(ny, BRIDGE_GEO.ySouth + r + 8);
+      }
       for (let pass = 0; pass < 3; pass++) {
         let hitAny = false;
         for (let oi = obstacles.length - 1; oi >= 0; oi--) {
           const o = obstacles[oi];
+          if (isAmpUnit && o.isSeaSlipway) continue; // Amphibious tanks cross coastal slipways straight into/out of ocean!
           if (circleRectHit(nx, ny, r, o)) {
             // Behemoths & Player Apocalypse Tank crush destructible brick walls on contact (NOT fortified highwalls!)
             if ((unit.kind === 'behemoth' || unit.kind === 'enemy_behemoth' || (unit.isPlayer && unit.veh && unit.veh.isPlayerBehemoth)) && o.dest && o.type === 'brick') {
@@ -4893,16 +5087,26 @@
         }
         for (const sh of strongholds) {
           if (sh.hp <= 0) continue;
-          const dx = nx - sh.x, dy = ny - sh.y, d = Math.hypot(dx, dy);
-          const minD = r + sh.radius + 2;
-          if (d < minD) {
-            if (d > 0.001) {
-              nx += (dx / d) * (minD - d);
-              ny += (dy / d) * (minD - d);
-            } else {
-              ny = sh.y + minD;
+          if (sh.isStoneGate) {
+            // Full-width 460x54 solid Stone Gate masonry collision — impossible to clip through left/right flanks!
+            const gr = getStoneGateRect(sh);
+            if (circleRectHit(nx, ny, r, gr)) {
+              const pushed = pushOutOfRect(nx, ny, r, gr);
+              nx = pushed.x; ny = pushed.y;
+              hitAny = true;
             }
-            hitAny = true;
+          } else {
+            const dx = nx - sh.x, dy = ny - sh.y, d = Math.hypot(dx, dy);
+            const minD = r + sh.radius + 2;
+            if (d < minD) {
+              if (d > 0.001) {
+                nx += (dx / d) * (minD - d);
+                ny += (dy / d) * (minD - d);
+              } else {
+                ny = sh.y + minD;
+              }
+              hitAny = true;
+            }
           }
         }
         if (!hitAny) break;
@@ -4944,6 +5148,7 @@
         for (let pass = 0; pass < 3; pass++) {
           let hitAny = false;
           for (const o of obstacles) {
+            if (isAmpUnit && o.isSeaSlipway) continue;
             if (circleRectHit(nx, ny, r, o)) {
               const pushed = pushOutOfRect(nx, ny, r, o);
               nx = pushed.x;
@@ -4951,10 +5156,20 @@
               hitAny = true;
             }
           }
+          for (const sh of strongholds) {
+            if (sh.hp > 0 && sh.isStoneGate) {
+              const gr = getStoneGateRect(sh);
+              if (circleRectHit(nx, ny, r, gr)) {
+                const pushed = pushOutOfRect(nx, ny, r, gr);
+                nx = pushed.x; ny = pushed.y;
+                hitAny = true;
+              }
+            }
+          }
           if (!hitAny) break;
         }
         // If pinched in an impossible gap, revert cleanly to last free position rather than embedding in a wall
-        if (obstacles.some(o => circleRectHit(nx, ny, Math.max(4, r - 2), o)) && !obstacles.some(o => circleRectHit(prevX, prevY, Math.max(4, r - 2), o))) {
+        if (obstacles.some(o => !(isAmpUnit && o.isSeaSlipway) && circleRectHit(nx, ny, Math.max(4, r - 2), o)) && !obstacles.some(o => !(isAmpUnit && o.isSeaSlipway) && circleRectHit(prevX, prevY, Math.max(4, r - 2), o))) {
           nx = prevX; ny = prevY;
         }
       }
@@ -4964,6 +5179,8 @@
         if (isBridgeSpanY(unit.y)) {
           if (unit.kind === 'demo_truck') {
             unit.x = clamp(unit.x, BRIDGE_GEO.xMin + 56, BRIDGE_GEO.xMax - 56);
+          } else if (isAmpUnit) {
+            // Amphibious vehicles swim freely across East/West deep sea channels without sinking!
           } else if (unit.x < BRIDGE_GEO.xMin - BRIDGE_GEO.dropMargin || unit.x > BRIDGE_GEO.xMax + BRIDGE_GEO.dropMargin) {
             if (unit.isPlayer) {
               unit.x = clamp(unit.x, BRIDGE_GEO.xMin + 56, BRIDGE_GEO.xMax - 56);
@@ -5081,6 +5298,12 @@
       if (elevWarnCooldown > 0) elevWarnCooldown = Math.max(0, elevWarnCooldown - dt);
       if (navalWarnCd > 0) navalWarnCd = Math.max(0, navalWarnCd - dt);
       if (breachState.assaultTimer > 0) breachState.assaultTimer = Math.max(0, breachState.assaultTimer - dt);
+      if (nukeFlash > 0) nukeFlash = Math.max(0, nukeFlash - dt * 0.58);
+      for (let ni = nukeClouds.length - 1; ni >= 0; ni--) {
+        nukeClouds[ni].age += dt;
+        nukeClouds[ni].life -= dt;
+        if (nukeClouds[ni].life <= 0) nukeClouds.splice(ni, 1);
+      }
       if (clickMarker) { clickMarker.life -= dt; if (clickMarker.life <= 0) clickMarker = null; }
 
       if (state !== 'playing') {
@@ -5127,17 +5350,26 @@
       }
 
       // 2. Spawn Enemies in Coordinated Combined-Arms Squads (paused during Bridge Act pre-launch Rest Period!)
-      if (getMap().id === 'bridge_assault' && bridgeState.restTimer > 0) {
-        bridgeState.restTimer = Math.max(0, bridgeState.restTimer - dt);
-        if (bridgeState.restTimer <= 0) {
-          audio.horn();
-          addPopup(820, 1980, '🚚 修整结束！5辆友军爆破车队正式发车跨海！掩护至少 3 辆抵门引爆！', '#fde047');
+      if (getMap().id === 'bridge_assault') {
+        if (bridgeState.restTimer > 0) {
+          bridgeState.restTimer = Math.max(0, bridgeState.restTimer - dt);
+          if (bridgeState.restTimer <= 0) {
+            audio.horn();
+            addPopup(820, 2940, '🚚 桥头激光闸已开启！5辆友军爆破车队正式发车跨海！掩护至少 3 辆抵门引爆！', '#fde047');
+            triggerBridgeAmbushWave(1);
+          }
+        } else {
+          if (bridgeState.ambushStage < 1) triggerBridgeAmbushWave(1);
+          const demoYs = allies.filter(a => a.kind === 'demo_truck' && a.hp > 0).map(a => a.y);
+          const frontY = Math.min(player && player.hp > 0 ? player.y : 9999, ...demoYs);
+          if (frontY < 2150 && bridgeState.ambushStage < 2) triggerBridgeAmbushWave(2);
+          if (frontY < 1380 && bridgeState.ambushStage < 3) triggerBridgeAmbushWave(3);
         }
       }
       if (bridgeState.edgeWarnCd > 0) bridgeState.edgeWarnCd -= dt;
-      if (getMap().id === 'bridge_assault' && player && player.hp > 0 && isInBridgeGapY(player.y, 18) && (player.x < BRIDGE_GEO.xMin + 52 || player.x > BRIDGE_GEO.xMax - 52) && bridgeState.edgeWarnCd <= 0) {
+      if (getMap().id === 'bridge_assault' && player && player.hp > 0 && !isUnitAmphibious(player) && isInBridgeGapY(player.y, 18) && (player.x < BRIDGE_GEO.xMin + 52 || player.x > BRIDGE_GEO.xMax - 52) && bridgeState.edgeWarnCd <= 0) {
         bridgeState.edgeWarnCd = 1.6;
-        addPopup(player.x, player.y - 38, '⚠ 靠近桥缘断栏！小心坠海！', '#fbbf24');
+        addPopup(player.x, player.y - 38, '⚠ 靠近桥缘断栏！小心坠海！（05式两栖战车可自由下海）', '#fbbf24');
       }
       const maxSim = Math.min(9, diff.maxSimultaneousBase + stageNum);
       if (enemySpawnQueue.length > 0 && enemies.length < maxSim && !(getMap().id === 'bridge_assault' && bridgeState.restTimer > 0)) {
@@ -5414,6 +5646,45 @@
                   damage: Math.round(680 * falloff), pen: 0.85, armorMult: 2.2,
                   isMissile: true, isStrategic: true, side: 'friendly', fromPlayer: true,
                 }, true);
+              }
+            }
+            strikes.splice(i, 1);
+          }
+        } else if (st.type === 'nuke') {
+          st.timer -= dt;
+          if (st.timer <= 0) {
+            audio.hugeBoom();
+            audio.horn();
+            shake = Math.max(shake, 1.45);
+            nukeFlash = 1.0;
+            nukeClouds.push({ x: st.x, y: st.y, r: st.r, age: 0, life: 13.0, maxLife: 13.0 });
+            spawnExplosion(st.x, st.y, 240);
+            for (let k = 0; k < 8; k++) {
+              const ang = (k / 8) * Math.PI * 2;
+              spawnExplosion(st.x + Math.cos(ang) * 165, st.y + Math.sin(ang) * 165, 130);
+            }
+            addPopup(st.x, st.y - 72, '☢ 战略战术核爆降临！半径 460m 毁灭性冲击波！', '#fef08a');
+            // Vaporize ALL destructible obstacles (high walls, bunkers, bricks, barrels) inside blast radius!
+            for (let oi = obstacles.length - 1; oi >= 0; oi--) {
+              const o = obstacles[oi];
+              if (o.dest && circleRectHit(st.x, st.y, st.r, o)) {
+                damageDestructibleObstacle(oi, 99999, 'friendly', true);
+              }
+            }
+            const targets = [...enemies, ...strongholds.filter(s => s.active && s.hp > 0)];
+            for (const t of targets) {
+              const hitDist = (t.kind === 'stronghold' && t.isStoneGate)
+                ? (circleRectHit(st.x, st.y, st.r, getStoneGateRect(t)) ? 0 : dist(t.x, t.y, st.x, st.y))
+                : dist(t.x, t.y, st.x, st.y);
+              if (hitDist <= st.r + (t.radius || 30)) {
+                const isColossal = (t.kind === 'enemy_destroyer' || t.kind === 'redcoast_boss' || t.kind === 'enemy_behemoth' || t.kind === 'enemy_train' || t.kind === 'stronghold');
+                t.armor = 0;
+                const nukeDmg = isColossal ? Math.max(1450, Math.round(t.maxHp * 0.42)) : 99999;
+                applyDamage(t, {
+                  x: st.x, y: st.y, vx: 1, vy: 0,
+                  damage: nukeDmg, pen: 1.0, armorMult: 3.0, antiShipMult: isColossal && t.kind === 'enemy_destroyer' ? 1.6 : 0,
+                  isMissile: true, isStrategic: true, isNuke: true, side: 'friendly', fromPlayer: true,
+                }, false);
               }
             }
             strikes.splice(i, 1);
@@ -5872,6 +6143,64 @@
           if (a.missileTimer > 0) a.missileTimer = Math.max(0, a.missileTimer - dt);
         }
 
+        // 0. AC-130 Ghost Heavy Aerial Gunship (High-Altitude Orbit: 30mm Gatling + 105mm M102 Heavy Howitzer!)
+        if (a.kind === 'ally_gunship') {
+          a.life -= dt;
+          if (a.life <= 0) {
+            addPopup(a.x, a.y - 30, '✈ AC-130 幽灵炮艇机弹药耗尽返航', '#7dd3fc');
+            allies.splice(i, 1);
+            continue;
+          }
+          if (a.gatlingCd > 0) a.gatlingCd -= dt;
+          if (a.cannonCd > 0) a.cannonCd -= dt;
+          // Gently track active combat zone center while orbiting wide at high altitude
+          const focusObj = enemies.find(e => e.hp > 0 && (e.kind === 'enemy_destroyer' || e.kind === 'redcoast_boss' || e.kind === 'enemy_gunboat'))
+            || strongholds.find(s => s.active && s.hp > 0)
+            || enemies[0]
+            || (player && player.hp > 0 ? player : null);
+          if (focusObj) {
+            a.orbitX += (clamp(focusObj.x, 260, WORLD_W - 260) - a.orbitX) * Math.min(1, dt * 0.45);
+            a.orbitY += (clamp(focusObj.y, 260, WORLD_H - 260) - a.orbitY) * Math.min(1, dt * 0.45);
+          }
+          a.orbitAng = (a.orbitAng || 0) + dt * 0.72;
+          const nx = clamp(a.orbitX + Math.cos(a.orbitAng) * a.orbitR, 80, WORLD_W - 80);
+          const ny = clamp(a.orbitY + Math.sin(a.orbitAng) * a.orbitR, 80, WORLD_H - 80);
+          a.hullAngle = Math.atan2(ny - a.y, nx - a.x);
+          a.x = nx; a.y = ny;
+
+          const inRange = enemyTargets.filter(e => e.hp > 0 && dist(a.x, a.y, e.x, e.y) <= a.range);
+          if (inRange.length > 0) {
+            // 30mm Rapid Rotary Gatling shreds drones, helis, infantry & gunboats
+            if (a.gatlingCd <= 0) {
+              a.gatlingCd = 0.14;
+              const gt = inRange.find(e => e.isAir || e.kind === 'enemy_gunboat' || e.kind === 'infantry') || inRange[0];
+              const gAng = Math.atan2(gt.y - a.y, gt.x - a.x) + (Math.random() - 0.5) * 0.06;
+              a.turretAngle = gAng;
+              projectiles.push({
+                x: a.x, y: a.y, vx: Math.cos(gAng) * 860, vy: Math.sin(gAng) * 860,
+                angle: gAng, speed: 860, damage: 62, pen: 0.55,
+                armorMult: 1.25, splash: 22, isMissile: false, side: 'friendly', fromPlayer: false,
+                originTier: 3, antiAir: !!gt.isAir, life: 1.35, color: '#38bdf8',
+              });
+            }
+            // 105mm M102 Heavy Side-Firing Siege Howitzer pounds tanks, gunboats, destroyers & Stone Gate!
+            if (a.cannonCd <= 0) {
+              a.cannonCd = 1.55;
+              const ht = inRange.reduce((b, cur) => (!b || cur.hp > b.hp) ? cur : b, null);
+              const hAng = Math.atan2(ht.y - a.y, ht.x - a.x);
+              audio.shoot('howitzer');
+              projectiles.push({
+                x: a.x, y: a.y, vx: Math.cos(hAng) * a.shellSpeed, vy: Math.sin(hAng) * a.shellSpeed,
+                angle: hAng, speed: a.shellSpeed, damage: a.damage, pen: a.pen,
+                armorMult: 1.9, splash: 92, antiShipMult: ht.kind === 'enemy_destroyer' ? 1.65 : 0,
+                isMissile: false, isStrategic: true, side: 'friendly', fromPlayer: false,
+                originTier: 3, antiAir: !!ht.isAir, life: 1.85, color: '#facc15', isSpecial: true,
+              });
+            }
+          }
+          continue;
+        }
+
         // Pick best enemy target (frontline ground allies NEVER chase rear-sector A-point stragglers!)
         const aElev = getUnitElevation(a);
         const onFrontline = isBreakthrough() && !a.isAir && a.kind !== 'fort_turret' && a.kind !== 'ally_train'
@@ -6212,14 +6541,16 @@
           if (a.hp > 0 && !isObscuredBySmoke(e.x, e.y, a.x, a.y)) candidates.push(a);
         }
 
-        // Enemies aggressively focus nearby turrets/allies AND respect one-way elevation!
+        // Enemies aggressively focus nearby turrets/allies AND on Bridge Assault hunt Demolition Trucks to defeat single-tank aggro exploits!
         const eElev = getUnitElevation(e);
+        const isBridgeHunter = getMap().id === 'bridge_assault' && (e.archKey === 'atgm' || e.archKey === 'drone' || e.archKey === 'heli' || e.kind === 'enemy_gunboat' || e.isAmphibious);
         let target = null, bestMetric = Infinity;
         let shootTarget = null, bestShootMetric = Infinity;
         for (const c of candidates) {
           const d = dist(e.x, e.y, c.x, c.y);
           const turretBias = (c.kind === 'fort_turret' && (e.archKey === 'atgm' || e.archKey === 'mbt' || e.archKey === 'heli')) ? 0.72 : 1.0;
-          const m = d * turretBias;
+          const convoyBias = (isBridgeHunter && c.kind === 'demo_truck') ? 0.50 : 1.0;
+          const m = d * turretBias * convoyBias;
           if (m < bestMetric) { bestMetric = m; target = c; }
           if (canShootByElevation(e, c) && m < bestShootMetric) { bestShootMetric = m; shootTarget = c; }
         }
@@ -6354,12 +6685,56 @@
 
         if (getMap().id === 'bridge_assault' && bridgeState.restTimer > 0) continue;
 
+        // FAST SEA PATROL: Enemy High-Speed Guided-Missile Gunboat patrolling East & West Deep-Sea Channels!
+        if (e.kind === 'enemy_gunboat') {
+          if (e.missileTimer > 0) e.missileTimer -= dt;
+          const seaX = e.seaSide === 'west' ? 290 : 1350;
+          const convoyTgt = allies.find(a => a.kind === 'demo_truck' && a.hp > 0) || target;
+          const aimY = convoyTgt ? clamp(convoyTgt.y, BRIDGE_GEO.yNorth + 120, BRIDGE_GEO.ySouth - 120) : (e.y + e.dir * 120);
+          if (Math.abs(aimY - e.y) > 95) e.dir = aimY > e.y ? 1 : -1;
+          e.y += e.dir * e.arch.speed * dt;
+          if (e.y > BRIDGE_GEO.ySouth - 105) { e.y = BRIDGE_GEO.ySouth - 105; e.dir = -1; }
+          if (e.y < BRIDGE_GEO.yNorth + 105) { e.y = BRIDGE_GEO.yNorth + 105; e.dir = 1; }
+          e.x = seaX + Math.sin(elapsed * 1.9 + (e.seaSide === 'west' ? 0 : 2.1)) * 42;
+          e.hullAngle = e.dir > 0 ? Math.PI / 2 : -Math.PI / 2;
+
+          const boatTgt = target || convoyTgt;
+          if (boatTgt && dist(e.x, e.y, boatTgt.x, boatTgt.y) <= e.arch.range) {
+            const angG = Math.atan2(boatTgt.y - e.y, boatTgt.x - e.x);
+            e.turretAngle = turnToward(e.turretAngle, angG, 3.8 * dt);
+            if (e.reloadTimer <= 0 && Math.abs(normAngle(angG - e.turretAngle)) < 0.25) {
+              e.reloadTimer = e.arch.reload * diff.enemyReload;
+              e.recoil = 4;
+              projectiles.push({
+                x: e.x + Math.cos(e.turretAngle) * 24, y: e.y + Math.sin(e.turretAngle) * 24,
+                vx: Math.cos(e.turretAngle) * e.arch.shellSpeed, vy: Math.sin(e.turretAngle) * e.arch.shellSpeed,
+                angle: e.turretAngle, speed: e.arch.shellSpeed,
+                damage: Math.round(e.arch.damage * e.dmgScale), pen: e.arch.pen,
+                armorMult: 1.3, splash: 26, isMissile: false, side: 'enemy', fromPlayer: false,
+                originTier: 2, antiAir: !!boatTgt.isAir, life: 2.1, color: '#38bdf8',
+              });
+            }
+            if (e.missileTimer <= 0) {
+              e.missileTimer = 5.4 * diff.enemyReload;
+              audio.missile();
+              projectiles.push({
+                x: e.x, y: e.y, vx: Math.cos(angG) * 240, vy: Math.sin(angG) * 240,
+                angle: angG, speed: 325, turnRate: 3.0,
+                damage: Math.round(115 * e.dmgScale), pen: 0.56, armorMult: 1.45, splash: 42,
+                isMissile: true, side: 'enemy', fromPlayer: false,
+                originTier: 2, antiAir: !!boatTgt.isAir, target: boatTgt, life: 4.0, color: '#fb7185',
+              });
+            }
+          }
+          continue;
+        }
+
         // BOSS FINALE: Offshore Guided-Missile Destroyer AI (North Sea Horizontal OR Bridge East Sea Vertical Blockade!)
         if (e.kind === 'enemy_destroyer') {
           if (e.vlsTimer > 0) e.vlsTimer -= dt;
           if (e.isBridgeBlockade) {
             e.y += e.dir * e.arch.speed * dt;
-            if (e.y > 1580) { e.y = 1580; e.dir = -1; }
+            if (e.y > BRIDGE_GEO.ySouth - 240) { e.y = BRIDGE_GEO.ySouth - 240; e.dir = -1; }
             if (e.y < 860) { e.y = 860; e.dir = 1; }
             e.hullAngle = e.dir > 0 ? Math.PI / 2 : -Math.PI / 2;
             e.x = 1365 + Math.sin(elapsed * 1.3) * 10;
@@ -6800,6 +7175,8 @@
           let hitObs = false;
           for (let oi = obstacles.length - 1; oi >= 0; oi--) {
             const o = obstacles[oi];
+            if (o.isSeaSlipway) continue;
+            if (getMap().id === 'bridge_assault' && (o.x === 542 || o.x === 1080)) continue;
             if (o.type === 'cliff') {
               if (pTier >= getCliffHighTier(o)) continue; // High ground fires freely DOWN over cliff!
               if (p.x >= o.x && p.x <= o.x + o.w && p.y >= o.y && p.y <= o.y + o.h) {
@@ -6859,7 +7236,10 @@
           }
           if (!hitUnit && !blockedUphill) {
             for (const sh of strongholds) {
-              if (sh.active && sh.hp > 0 && dist(p.x, p.y, sh.x, sh.y) <= sh.radius + 6) {
+              const hitSh = sh.isStoneGate
+                ? circleRectHit(p.x, p.y, 7, getStoneGateRect(sh))
+                : (dist(p.x, p.y, sh.x, sh.y) <= sh.radius + 6);
+              if (sh.active && sh.hp > 0 && hitSh) {
                 if (!canHitElevation(sh)) { if (!aimingAir) blockedUphill = true; continue; }
                 hitUnit = sh; break;
               }
@@ -7408,6 +7788,9 @@
             const seaBase = (e.isBridgeBlockade || getMap().id === 'bridge_assault') ? (BRIDGE_GEO.seaH + 3) : 0;
             const ca = Math.cos(e.hullAngle || 0), sa = Math.sin(e.hullAngle || 0);
             for (const off of [-76, 0, 76]) testSphere(e.x + ca * off, seaBase + 24, e.y + sa * off, 60, e, e.arch.name);
+          } else if (e.kind === 'enemy_gunboat') {
+            const seaBase = BRIDGE_GEO.seaH + 2;
+            testSphere(e.x, seaBase + 16, e.y, 44, e, e.arch.name);
           } else if (e.kind === 'enemy_train') {
             const ty = (isBreakthrough() && (e.railY === 1115 || (getMap().id === 'redcoast' && e.railY === 1400))) ? 56 : gy;
             for (const off of [-56, 0, 56]) testSphere(e.x + off, ty + 22, e.y, 38, e, e.arch.name);
@@ -7421,7 +7804,14 @@
         }
         for (const sh of strongholds) {
           if (sh.active && sh.hp > 0) {
-            testSphere(sh.x, getWorldHeight(sh.x, sh.y) + (sh.isSpire ? 44 : 28), sh.y, sh.radius + 18, sh, sh.label);
+            if (sh.isStoneGate) {
+              const ggh = getWorldHeight(sh.x, sh.y) + 34;
+              for (const off of [-175, -88, 0, 88, 175]) {
+                testSphere(sh.x + off, ggh, sh.y, 52, sh, sh.label);
+              }
+            } else {
+              testSphere(sh.x, getWorldHeight(sh.x, sh.y) + (sh.isSpire ? 44 : 28), sh.y, sh.radius + 18, sh, sh.label);
+            }
           }
         }
         for (const o of obstacles) {
@@ -7592,8 +7982,21 @@
         const accCol = hexToRgba(cfg.accent, 1);
         const hw = cfg.hullW, hh = cfg.hullH;
         const trackCol = [0.09, 0.11, 0.16, 1];
-        // Ground contact shadow directly beneath treads/wheels
-        GL3D.box(t.x, gy + 0.55, t.y, hw + 6, 0.25, hh + 6, t.hullAngle, [0, 0, 0, 0.42], [0, 0, 0, 0.42], true);
+        const inSeaNow = isUnitInBridgeSea(t);
+        if (inSeaNow) {
+          // Amphibious water-jet bow wave & twin glowing stern foam wakes on ocean surface!
+          const wY = BRIDGE_GEO.seaH + 1.4;
+          const bw1x = t.x + ca * (hw * 0.55), bw1z = t.y + sa * (hw * 0.55);
+          GL3D.ring(bw1x, wY, bw1z, 10, 16 + Math.sin(elapsed * 10) * 2.5, 14, [0.75, 0.94, 1.0, 0.62]);
+          for (const side of [-1, 1]) {
+            const s1x = t.x - ca * (hw * 0.52) - sa * (side * 10), s1z = t.y - sa * (hw * 0.52) + ca * (side * 10);
+            const s2x = t.x - ca * (hw * 1.45) - sa * (side * 22), s2z = t.y - sa * (hw * 1.45) + ca * (side * 22);
+            GL3D.beam(s1x, wY, s1z, s2x, wY, s2z, 3.6, [0.80, 0.95, 1.0, 0.58]);
+          }
+        } else {
+          // Ground contact shadow directly beneath treads/wheels
+          GL3D.box(t.x, gy + 0.55, t.y, hw + 6, 0.25, hh + 6, t.hullAngle, [0, 0, 0, 0.42], [0, 0, 0, 0.42], true);
+        }
         for (const side of [-1, 1]) {
           const lat = side * (hh * 0.46);
           const tx = t.x - sa * lat, tz = t.y + ca * lat;
@@ -7752,17 +8155,24 @@
             GL3D.quad(false, [bx0, dh, ySS], [bx1, dh, ySS], [bx1, 0, yS], [bx0, 0, yS], [0, 0.98, 0.18], shadeRgba(col, 1.05));
             GL3D.quad(false, [bx0, dh, ySS], [bx0, shSea, ySS], [bx0, shSea, yS], [bx0, 0, yS], [-1, 0, 0], abutCol);
             GL3D.quad(false, [bx1, dh, ySS], [bx1, 0, yS], [bx1, shSea, yS], [bx1, shSea, ySS], [1, 0, 0], abutCol);
-            // Steel deck expansion joints at ramp hinges & mid-span bays
-            for (const jy of [ySN, 1080, 1330, ySS]) {
+            // Dynamic Steel Deck Expansion Joints & Heavy Concrete Piers across the full elongated 2100m span!
+            for (let jy = ySN; jy <= ySS; jy += 230) {
               GL3D.beam(bx0 + 6, dh + 0.3, jy, bx1 - 6, dh + 0.3, jy, 4.5, deckEdgeCol);
             }
-            // Twin heavy concrete piers + transverse steel cross-beams plunging into deep ocean (seaH..deckH-8)
-            for (const py of [900, 1120, 1340, 1560]) {
+            GL3D.beam(bx0 + 6, dh + 0.3, ySS, bx1 - 6, dh + 0.3, ySS, 4.5, deckEdgeCol);
+            for (let py = ySN + 90; py <= ySS - 60; py += 260) {
               const pierH = (dh - 8) - shSea;
               const pierMidY = shSea + pierH * 0.5;
               GL3D.box(bx0 + 30, pierMidY, py, 30, pierH, 34, 0, abutCol, girderCol);
               GL3D.box(bx1 - 30, pierMidY, py, 30, pierH, 34, 0, abutCol, girderCol);
               GL3D.box((bx0 + bx1) * 0.5, dh - 11, py, (bx1 - bx0) - 28, 7, 16, 0, girderCol);
+            }
+            // Rest-Period Holographic Bridgehead Departure Laser Barrier at y = ySouth (prevents pre-clearing!)
+            if (bridgeState.restTimer > 0) {
+              const bPulse = 0.24 + Math.sin(elapsed * 8) * 0.10;
+              GL3D.quad(true, [bx0, 32, yS], [bx1, 32, yS], [bx1, 0, yS], [bx0, 0, yS], [0, 0, 1], [0.98, 0.75, 0.14, bPulse]);
+              GL3D.beam(bx0, 18, yS, bx1, 18, yS, 3.8, [0.98, 0.80, 0.08, 0.92]);
+              GL3D.beam(bx0, 8, yS, bx1, 8, yS, 2.6, [0.96, 0.25, 0.37, 0.85]);
             }
             // Glowing crimson + amber edge hazard stripes right on the deck surface at exact broken-guardrail gaps!
             for (const [gy1, gy2] of BRIDGE_GEO.gaps) {
@@ -7994,6 +8404,14 @@
           const gy = getWorldHeight(cx, cz);
           const h = 14 + 22 * clamp(o.hp / Math.max(1, o.maxHp), 0.25, 1);
           GL3D.box(cx, gy + h * 0.5, cz, o.w, h, o.h, 0, [0.68, 0.33, 0.08, 1], [0.78, 0.42, 0.14, 1]);
+        } else if (o.isSeaSlipway) {
+          // Teal-Cyan Sloped Amphibious Beach Slipway connecting Shore (0) smoothly down into Deep Sea (-28)!
+          const isNorth = o.y < 1400;
+          const zShore = isNorth ? o.y : (o.y + o.h);
+          const zWater = isNorth ? (o.y + o.h + 70) : (o.y - 70);
+          GL3D.quad(false, [o.x, 1.0, zShore], [o.x + o.w, 1.0, zShore], [o.x + o.w, BRIDGE_GEO.seaH + 0.5, zWater], [o.x, BRIDGE_GEO.seaH + 0.5, zWater], [0, 0.94, isNorth ? 0.34 : -0.34], [0.08, 0.48, 0.56, 1]);
+          GL3D.beam(o.x + 12, 2.2, zShore, o.x + o.w - 12, 2.2, zShore, 3.2, [0.18, 0.85, 0.92, 0.9]);
+          GL3D.beam(o.x + o.w * 0.5, 2.5, zShore, o.x + o.w * 0.5, BRIDGE_GEO.seaH + 2.5, zWater, 4.0, [0.35, 0.94, 0.96, 0.78]);
         } else if (o.type === 'bunker') {
           const gy = getWorldHeight(cx, cz);
           GL3D.box(cx, gy + 20, cz, o.w, 40, o.h, 0, [0.27, 0.34, 0.43, 1], [0.38, 0.46, 0.56, 1]);
@@ -8170,6 +8588,31 @@
             GL3D.box(g.tx, 23 + wy, g.tz, 20, 11, 16, g.ang, [0.36, 0.43, 0.52, 1], redT);
             GL3D.box(g.tx + Math.cos(g.ang) * 19, 24 + wy, g.tz + Math.sin(g.ang) * 19, 28, 4, 4, g.ang, [0.95, 0.72, 0.76, 1]);
           });
+        } else if (u.kind === 'enemy_gunboat') {
+          // 3D Fast-Attack Missile Gunboat slicing through East/West Deep Sea with twin wakes!
+          const seaBase = BRIDGE_GEO.seaH + 2.5;
+          const wy = seaBase + Math.sin(elapsed * 4.2 + u.x) * 1.4;
+          const ha = u.hullAngle || Math.PI / 2;
+          const ca = Math.cos(ha), sa = Math.sin(ha);
+          const ptB = (lx, lz) => [u.x + lx * ca - lz * sa, u.y + lx * sa + lz * ca];
+          const [w1x, w1z] = ptB(-40, -10), [w2x, w2z] = ptB(-105, -24);
+          const [w3x, w3z] = ptB(-40, 10),  [w4x, w4z] = ptB(-105, 24);
+          GL3D.beam(w1x, seaBase - 0.8, w1z, w2x, seaBase - 0.8, w2z, 3.2, [0.82, 0.96, 1.0, 0.58]);
+          GL3D.beam(w3x, seaBase - 0.8, w3z, w4x, seaBase - 0.8, w4z, 3.2, [0.82, 0.96, 1.0, 0.58]);
+          // Sleek dark-navy stealth hull + tapered bow + crimson combat stripes
+          GL3D.box(u.x, 6 + wy, u.y, 72, 11, 23, ha, [0.18, 0.24, 0.34, 1], [0.26, 0.34, 0.45, 1]);
+          const [bx, bz] = ptB(42, 0);
+          GL3D.box(bx, 6.5 + wy, bz, 22, 10, 14, ha, [0.18, 0.24, 0.34, 1], [0.95, 0.26, 0.38, 1]);
+          // Bridge cabin + radar mast + twin angled anti-ship/convoy missile canisters
+          const [brX, brZ] = ptB(-4, 0), [mlX, mlZ] = ptB(-24, -8), [mrX, mrZ] = ptB(-24, 8);
+          GL3D.box(brX, 16 + wy, brZ, 24, 11, 16, ha, [0.24, 0.30, 0.40, 1], [0.38, 0.78, 0.96, 1]);
+          GL3D.box(brX, 25 + wy, brZ, 16, 2.2, 3, elapsed * 5.2, [0.96, 0.28, 0.40, 1]);
+          GL3D.box(mlX, 14 + wy, mlZ, 18, 6, 5.5, ha, [0.88, 0.20, 0.30, 1]);
+          GL3D.box(mrX, 14 + wy, mrZ, 18, 6, 5.5, ha, [0.88, 0.20, 0.30, 1]);
+          // Bow 57mm rapid naval turret
+          const [gnX, gnZ] = ptB(22, 0);
+          GL3D.box(gnX, 14 + wy, gnZ, 12, 7, 10, u.turretAngle, [0.32, 0.38, 0.48, 1], [0.98, 0.44, 0.52, 1]);
+          GL3D.box(gnX + Math.cos(u.turretAngle) * 14, 15 + wy, gnZ + Math.sin(u.turretAngle) * 14, 19, 3, 3, u.turretAngle, [0.95, 0.85, 0.88, 1]);
         } else if (u.kind === 'redcoast_boss') {
           // CUSTOM DUAL-FORM FINAL BOSS: Form I (Heavy Railgun Titan) -> Form II (Molten Overdrive Annihilator!)
           const ca = Math.cos(u.hullAngle), sa = Math.sin(u.hullAngle);
@@ -8259,9 +8702,36 @@
       for (const e of enemies) { if (!e.isAir) drawGround3D(e); }
       if (player && player.hp > 0) draw3DTankMesh(player);
 
-      // 10. 3D Air Units (Helicopters & FPV Drones hovering at real altitude + ground shadows!)
+      // 10. 3D Air Units (AC-130 Gunship, Helicopters & FPV Drones hovering at real altitude + ground shadows!)
       const drawAir3D = (u) => {
         const gy = getWorldHeight(u.x, u.y);
+        if (u.kind === 'ally_gunship') {
+          const ay = gy + 185;
+          const ca = Math.cos(u.hullAngle), sa = Math.sin(u.hullAngle);
+          const ptG = (lx, lz) => [u.x + lx * ca - lz * sa, u.y + lx * sa + lz * ca];
+          // Ground orbit ring + shadow
+          GL3D.ring(u.orbitX || u.x, getWorldHeight(u.orbitX || u.x, u.orbitY || u.y) + 2.5, u.orbitY || u.y, 120, 128, 28, [0.22, 0.74, 0.97, 0.34]);
+          GL3D.cyl(u.x + 26, gy + 0.6, u.y + 30, 40, 0.8, 12, [0, 0, 0, 0.34], true);
+          // Fuselage + Nose Cockpit + Sweeping High Wings + T-Tail
+          GL3D.box(u.x, ay, u.y, 82, 14, 16, u.hullAngle, [0.24, 0.30, 0.38, 1], [0.36, 0.44, 0.54, 1]);
+          const [nsX, nsZ] = ptG(44, 0);
+          GL3D.box(nsX, ay - 1, nsZ, 18, 10, 13, u.hullAngle, [0.16, 0.22, 0.30, 1], [0.22, 0.78, 0.98, 1]);
+          GL3D.box(u.x + ca * 4, ay + 5, u.y + sa * 4, 20, 4, 108, u.hullAngle, [0.28, 0.35, 0.44, 1], [0.42, 0.50, 0.60, 1]);
+          const [tlX, tlZ] = ptG(-38, 0);
+          GL3D.box(tlX, ay + 12, tlZ, 16, 22, 4, u.hullAngle, [0.22, 0.28, 0.36, 1], [0.22, 0.74, 0.97, 1]);
+          GL3D.box(tlX, ay + 8, tlZ, 12, 3.5, 38, u.hullAngle, [0.28, 0.34, 0.42, 1]);
+          // 4 Wing-Mounted Turboprop Nacelles + Fast-Spinning Propellers!
+          for (const wy of [-36, -19, 19, 36]) {
+            const [ex, ez] = ptG(14, wy);
+            GL3D.box(ex, ay + 2, ez, 16, 6, 6, u.hullAngle, [0.14, 0.18, 0.24, 1]);
+            const [px, pz] = ptG(24, wy);
+            GL3D.box(px, ay + 2, pz, 2.5, 16, 3, elapsed * 26 + wy, [0.85, 0.94, 1.0, 0.78], null, true);
+          }
+          // Glowing port-side 105mm M102 + 30mm gatling gun pods
+          const [gpX, gpZ] = ptG(-4, -10);
+          GL3D.box(gpX, ay - 4, gpZ, 26, 4.5, 5, u.hullAngle, [0.98, 0.80, 0.08, 1]);
+          return;
+        }
         const ay = gy + 112;
         const isF = u.side === 'friendly';
         // Ground shadow disk
@@ -8311,9 +8781,39 @@
           const alt = st.timer * 340;
           GL3D.box(st.x + alt * 0.25, gy + alt, st.y, 10, 32, 10, 0.3, [1, 0.94, 0.54, 1]);
           GL3D.beam(st.x + alt * 0.25, gy + alt, st.y, st.x + alt * 0.25 + 24, gy + alt + 70, st.y, 4, [0.98, 0.45, 0.52, 0.78]);
+        } else if (st.type === 'nuke') {
+          const pulse = 0.55 + Math.sin(elapsed * 14) * 0.35;
+          GL3D.ring(st.x, gy + 1.5, st.y, st.r - 12, st.r, 40, [0.98, 0.80, 0.08, pulse]);
+          GL3D.ring(st.x, gy + 2.2, st.y, st.r * 0.45, st.r * 0.48, 32, [0.98, 0.24, 0.24, pulse]);
+          const alt = st.timer * 240;
+          GL3D.cyl(st.x, gy + alt, st.y, 11, 46, 10, [0.98, 0.96, 0.82, 1]);
+          GL3D.beam(st.x, gy + alt + 42, st.y, st.x, gy + alt + 165, st.y, 8, [0.99, 0.52, 0.14, 0.9]);
         } else {
           const isE = st.type === 'enemy_artillery';
           GL3D.ring(st.x, gy, st.y, st.r - 6, st.r, 28, isE ? [0.96, 0.25, 0.37, 0.82] : [0.98, 0.75, 0.14, 0.75]);
+        }
+      }
+      // Persistent 3D Volumetric Nuclear Mushroom Clouds + Expanding Ground Shockwave Rings!
+      for (const nc of nukeClouds) {
+        const gy = getWorldHeight(nc.x, nc.y);
+        const grow = clamp(nc.age / 2.2, 0.15, 1.0);
+        const fade = clamp(nc.life / 3.5, 0, 1);
+        const stemH = 165 * grow + nc.age * 4;
+        const capR = 118 * grow + nc.age * 3.5;
+        // Blinding ground thermal shockwave ring racing outward across blast radius
+        if (nc.age < 2.8) {
+          const swR = clamp((nc.age / 2.4) * nc.r, 24, nc.r);
+          GL3D.ring(nc.x, gy + 5, nc.y, Math.max(8, swR - 22), swR, 40, [1.0, 0.88, 0.45, (1 - nc.age / 2.8) * 0.92]);
+        }
+        // Incandescent plasma column stem + base dust skirt
+        GL3D.cyl(nc.x, gy, nc.y, 34 * grow, stemH, 14, [0.98, 0.48, 0.14, 0.78 * fade], true);
+        GL3D.cyl(nc.x, gy, nc.y, 18 * grow, stemH * 0.95, 10, [1.0, 0.94, 0.65, 0.85 * fade], true);
+        GL3D.ring(nc.x, gy + 8, nc.y, 32 * grow, 98 * grow, 24, [0.82, 0.62, 0.44, 0.48 * fade]);
+        // Towering glowing toroidal mushroom fire-cloud cap (multi-puff volumetric cluster!)
+        GL3D.puff(nc.x, gy + stemH, nc.y, capR, elapsed * 0.4, [1.0, 0.82, 0.36, 0.86 * fade], [0.85, 0.24, 0.08, 0.82 * fade]);
+        for (let k = 0; k < 6; k++) {
+          const a = (k / 6) * Math.PI * 2 + elapsed * 0.22;
+          GL3D.puff(nc.x + Math.cos(a) * capR * 0.56, gy + stemH - 18, nc.y + Math.sin(a) * capR * 0.56, capR * 0.58, a, [0.98, 0.56, 0.16, 0.76 * fade], [0.46, 0.22, 0.16, 0.74 * fade]);
         }
       }
       // Plunging Top-Attack Javelin Saturation Missiles (3D)!
@@ -8362,7 +8862,7 @@
 
       // 1. Projected 3D Unit Armor/HP Bars & Labels
       const drawProjectedBar = (u, altOff, label = null, labelCol = '#e2e8f0') => {
-        const gy = getWorldHeight(u.x, u.y) + (u.isAir ? 112 : 0) + altOff;
+        const gy = getWorldHeight(u.x, u.y) + (u.kind === 'ally_gunship' ? 185 : (u.isAir ? 112 : 0)) + altOff;
         const p = GL3D.project(u.x, gy, u.y);
         if (!p.visible) return;
         const bw = (u.kind === 'behemoth' || u.kind === 'enemy_behemoth' || u.kind === 'stronghold') ? 68 : 46;
@@ -8425,16 +8925,20 @@
         const alt = a.kind === 'behemoth' ? 52 : (a.kind === 'ally_train' ? ((isBreakthrough() && (a.railY === 1115 || (getMap().id === 'redcoast' && a.railY === 1400)) ? 56 : 0) - getWorldHeight(a.x, a.y) + 48) : (a.isAir ? 26 : 36));
         const lbl = a.kind === 'demo_truck'
           ? ((a.detonateTimer || 0) > 0 ? `💣 #${a.convoyIdx || ''} 引爆 ${a.detonateTimer.toFixed(1)}s!` : `🚚 爆破车 #${a.convoyIdx || ''}`)
-          : (a.kind === 'behemoth' ? '★ 友军战争巨兽' : (a.kind === 'ally_train' ? '🚂 友军装甲列车' : (a.isAntiShip ? '⚓ 岸防反舰工事' : (a.isAir ? '武直-10' : null))));
-        drawProjectedBar(a, alt, lbl, a.kind === 'demo_truck' ? '#fde047' : (a.kind === 'ally_train' ? '#22d3ee' : '#fde047'));
+          : (a.kind === 'ally_gunship' ? `✈ AC-130 炮艇 (${Math.ceil(a.life)}s)`
+          : (a.kind === 'behemoth' ? '★ 友军战争巨兽' : (a.kind === 'ally_train' ? '🚂 友军装甲列车' : (a.isAntiShip ? '⚓ 岸防反舰工事' : (a.isAir ? '武直-10' : null)))));
+        drawProjectedBar(a, alt, lbl, a.kind === 'demo_truck' ? '#fde047' : ((a.kind === 'ally_train' || a.kind === 'ally_gunship') ? '#38bdf8' : '#fde047'));
       }
       for (const e of enemies) {
         if (e.hp <= 0) continue;
-        const alt = e.kind === 'redcoast_boss' ? 88 : (e.kind === 'enemy_destroyer' ? 76 : (e.kind === 'enemy_train' ? ((isBreakthrough() && (e.railY === 1115 || (getMap().id === 'redcoast' && e.railY === 1400)) ? 56 : 0) - getWorldHeight(e.x, e.y) + 48) : (e.kind === 'enemy_behemoth' ? 54 : (e.isAir ? 26 : 36))));
+        const alt = e.kind === 'redcoast_boss' ? 88 : (e.kind === 'enemy_destroyer' ? 76 : (e.kind === 'enemy_gunboat' ? 38 : (e.kind === 'enemy_train' ? ((isBreakthrough() && (e.railY === 1115 || (getMap().id === 'redcoast' && e.railY === 1400)) ? 56 : 0) - getWorldHeight(e.x, e.y) + 48) : (e.kind === 'enemy_behemoth' ? 54 : (e.isAir ? 26 : 36)))));
         const lbl = e.kind === 'redcoast_boss'
           ? (e.isApex ? (e.bossForm === 2 ? '🔥 红岸极光·炽红天罚歼灭者 [二形态Ⅱ]' : '☠ 红岸极光·天罚歼灭者 [D区反扑Boss]') : `☠ 红岸零号·电磁磁轨泰坦 [P${e.bossPhase}]`)
-          : (e.kind === 'enemy_destroyer' ? '⚓ 敌 055型 导弹驱逐舰 [建5岸防击沉]' : (e.kind === 'enemy_train' ? '🚂 敌方装甲列车' : (e.kind === 'enemy_behemoth' ? '☠ 敌方战争巨兽' : (e.isAir ? (e.arch.isKamikaze ? '无人机' : '敌武直') : null))));
-        drawProjectedBar(e, alt, lbl, e.kind === 'redcoast_boss' ? '#f43f5e' : (e.kind === 'enemy_destroyer' ? '#38bdf8' : '#fda4af'));
+          : (e.kind === 'enemy_destroyer' ? '⚓ 敌 055型 导弹驱逐舰 [建5岸防击沉]'
+          : (e.kind === 'enemy_gunboat' ? '🚤 敌高速导弹炮艇'
+          : (e.isAmphibious ? '🌊 敌两栖突击车'
+          : (e.kind === 'enemy_train' ? '🚂 敌方装甲列车' : (e.kind === 'enemy_behemoth' ? '☠ 敌方战争巨兽' : (e.isAir ? (e.arch.isKamikaze ? '无人机' : '敌武直') : null))))));
+        drawProjectedBar(e, alt, lbl, e.kind === 'redcoast_boss' ? '#f43f5e' : ((e.kind === 'enemy_destroyer' || e.kind === 'enemy_gunboat') ? '#38bdf8' : '#fda4af'));
       }
       // Coastal Build Pad Labels in Sector 4
       if (getMap().coastalPads && (stageNum === 4 || (getMap().id === 'bridge_assault' && bridgeState.destroyer2Spawned))) {
@@ -8610,7 +9114,7 @@
             ctx.fillRect(BRIDGE_GEO.xMin, BRIDGE_GEO.yNorth, BRIDGE_GEO.xMax - BRIDGE_GEO.xMin, BRIDGE_GEO.rampLen);
             ctx.fillRect(BRIDGE_GEO.xMin, BRIDGE_GEO.ySpanSouth, BRIDGE_GEO.xMax - BRIDGE_GEO.xMin, BRIDGE_GEO.rampLen);
             ctx.strokeStyle = 'rgba(148,163,184,0.32)'; ctx.lineWidth = 2;
-            for (const jy of [BRIDGE_GEO.ySpanNorth, 1080, 1330, BRIDGE_GEO.ySpanSouth]) {
+            for (let jy = BRIDGE_GEO.ySpanNorth; jy <= BRIDGE_GEO.ySpanSouth; jy += 230) {
               ctx.beginPath(); ctx.moveTo(BRIDGE_GEO.xMin, jy); ctx.lineTo(BRIDGE_GEO.xMax, jy); ctx.stroke();
             }
             ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 5; ctx.setLineDash([12, 10]);
@@ -8619,6 +9123,13 @@
               ctx.beginPath(); ctx.moveTo(BRIDGE_GEO.xMax - 3, gy1); ctx.lineTo(BRIDGE_GEO.xMax - 3, gy2); ctx.stroke();
             }
             ctx.setLineDash([]);
+            if (bridgeState.restTimer > 0) {
+              ctx.strokeStyle = '#facc15'; ctx.lineWidth = 4; ctx.setLineDash([14, 8]);
+              ctx.beginPath(); ctx.moveTo(BRIDGE_GEO.xMin, BRIDGE_GEO.ySouth); ctx.lineTo(BRIDGE_GEO.xMax, BRIDGE_GEO.ySouth); ctx.stroke();
+              ctx.setLineDash([]);
+              ctx.fillStyle = '#fde047'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+              ctx.fillText(`⛔ 修整封桥中 (${bridgeState.restTimer.toFixed(1)}s · 按 Enter 开闸发车)`, (BRIDGE_GEO.xMin + BRIDGE_GEO.xMax) / 2, BRIDGE_GEO.ySouth - 12);
+            }
           }
           ctx.fillStyle = 'rgba(148,163,184,0.30)';
           ctx.font = 'bold 13px sans-serif';
@@ -8754,6 +9265,27 @@
         ctx.globalAlpha = 1;
       }
       for (const st of strikes) drawStrategicStrike(st);
+      // 2D Glowing Nuclear Mushroom Clouds + Ground Shockwave!
+      for (const nc of nukeClouds) {
+        const grow = clamp(nc.age / 2.2, 0.2, 1.0);
+        const fade = clamp(nc.life / 3.5, 0, 1);
+        ctx.save();
+        if (nc.age < 2.8) {
+          const swR = clamp((nc.age / 2.4) * nc.r, 24, nc.r);
+          ctx.strokeStyle = `rgba(254,240,138,${(1 - nc.age / 2.8) * 0.9})`;
+          ctx.lineWidth = 8;
+          ctx.beginPath(); ctx.arc(nc.x, nc.y, swR, 0, Math.PI * 2); ctx.stroke();
+        }
+        const capR = 135 * grow + nc.age * 4;
+        const grd = ctx.createRadialGradient(nc.x, nc.y, capR * 0.12, nc.x, nc.y, capR);
+        grd.addColorStop(0, `rgba(255,250,210,${0.92 * fade})`);
+        grd.addColorStop(0.42, `rgba(251,146,60,${0.82 * fade})`);
+        grd.addColorStop(0.78, `rgba(185,28,28,${0.58 * fade})`);
+        grd.addColorStop(1, 'rgba(69,10,10,0)');
+        ctx.fillStyle = grd;
+        ctx.beginPath(); ctx.arc(nc.x, nc.y, capR, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
       // Plunging Top-Attack Javelin Missiles (2D)!
       for (const jb of commsAlert.javelinBolts) {
         ctx.save();
@@ -8977,7 +9509,24 @@
         return;
       }
 
-      // Active Destroyable Fortress / Summit Spire
+      // Active Destroyable Fortress / Full-Width Canyon Stone Gate / Summit Spire
+      if (sh.isStoneGate) {
+        ctx.fillStyle = '#334155'; ctx.fillRect(-230, -27, 460, 54);
+        ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 2.6; ctx.strokeRect(-230, -27, 460, 54);
+        ctx.fillStyle = '#7f1d1d'; ctx.fillRect(-195, -31, 60, 62); ctx.fillRect(135, -31, 60, 62);
+        ctx.fillStyle = '#f59e0b'; ctx.fillRect(-125, 19, 250, 8);
+        ctx.save(); ctx.rotate(sh.turretAngle);
+        ctx.fillStyle = '#fda4af'; ctx.fillRect(4, -4, 34, 8);
+        ctx.restore();
+        const bw = 130, bx = -bw / 2, by = -46;
+        ctx.fillStyle = 'rgba(15,23,42,0.92)'; ctx.fillRect(bx - 1, by - 1, bw + 2, 13);
+        ctx.fillStyle = '#38bdf8'; ctx.fillRect(bx, by, bw * clamp(sh.armor / Math.max(1, sh.maxArmor), 0, 1), 4.5);
+        ctx.fillStyle = '#f43f5e'; ctx.fillRect(bx, by + 5.5, bw * clamp(sh.hp / sh.maxHp, 0, 1), 5.5);
+        ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#fda4af';
+        ctx.fillText(`${sh.label} [全宽实心 · 需爆破/轰毁]`, 0, by - 6);
+        ctx.restore();
+        return;
+      }
       const r = sh.radius;
       ctx.fillStyle = sh.isSpire ? '#450a0a' : '#3b1d1d';
       ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
@@ -9035,6 +9584,20 @@
         ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(altitude * 0.35, -altitude, 6, 0, Math.PI * 2); ctx.fill();
         ctx.font = 'bold 13px monospace'; ctx.textAlign = 'center'; ctx.fillStyle = '#fb7185';
         ctx.fillText(`⚡ 巡航导弹撞击 ${st.timer.toFixed(1)}s`, 0, -10);
+      } else if (st.type === 'nuke') {
+        const prog = 1 - st.timer / st.maxTimer;
+        const pulse = 0.5 + Math.sin(elapsed * 16) * 0.4;
+        ctx.strokeStyle = `rgba(250,204,21,${pulse})`; ctx.lineWidth = 4;
+        ctx.setLineDash([14, 8]);
+        ctx.beginPath(); ctx.arc(0, 0, st.r, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = 'rgba(244,63,94,0.14)';
+        ctx.beginPath(); ctx.arc(0, 0, st.r * prog, 0, Math.PI * 2); ctx.fill();
+        const altitude = st.timer * 320;
+        ctx.strokeStyle = '#fb923c'; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.moveTo(0, -altitude); ctx.lineTo(0, -altitude - 58); ctx.stroke();
+        ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(0, -altitude, 9, 0, Math.PI * 2); ctx.fill();
+        ctx.font = 'bold 15px monospace'; ctx.textAlign = 'center'; ctx.fillStyle = '#fef08a';
+        ctx.fillText(`☢ 战略核爆倒计时 ${st.timer.toFixed(1)}s`, 0, -14);
       } else if (st.type === 'artillery') {
         ctx.strokeStyle = 'rgba(251,191,36,0.75)'; ctx.lineWidth = 2; ctx.setLineDash([10, 6]);
         ctx.beginPath(); ctx.arc(0, 0, st.r, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
@@ -9140,6 +9703,11 @@
           ctx.fillStyle = 'rgba(251,146,60,0.85)';
           ctx.fillRect(o.x + 4, o.y + o.h - 6, (o.w - 8) * (o.hp / o.maxHp), 3.5);
         }
+      } else if (o.isSeaSlipway) {
+        ctx.fillStyle = 'rgba(13,148,136,0.42)'; ctx.fillRect(o.x, o.y, o.w, o.h);
+        ctx.strokeStyle = '#2dd4bf'; ctx.lineWidth = 2; ctx.setLineDash([8, 5]); ctx.strokeRect(o.x, o.y, o.w, o.h); ctx.setLineDash([]);
+        ctx.fillStyle = '#99f6e4'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('🌊 两栖下水坡道', o.x + o.w / 2, o.y + o.h / 2 + 4);
       } else if (o.type === 'bunker') {
         ctx.fillStyle = '#334155'; ctx.fillRect(o.x, o.y, o.w, o.h);
         ctx.fillStyle = '#475569'; ctx.fillRect(o.x + 5, o.y + 5, o.w - 10, o.h - 10);
@@ -9179,6 +9747,7 @@
       else if (u.kind === 'fort_turret') drawFortificationTurret(u);
       else if (u.kind === 'ally_train' || u.kind === 'enemy_train') drawArmoredTrain2D(u);
       else if (u.kind === 'enemy_destroyer') drawDestroyer2D(u);
+      else if (u.kind === 'enemy_gunboat') drawGunboat2D(u);
       else if (u.kind === 'redcoast_boss') drawRedCoastBoss2D(u);
       else if (u.kind === 'behemoth' || u.kind === 'enemy_behemoth') drawBehemoth(u);
       else drawTankBody(ctx, u, true);
@@ -9329,6 +9898,29 @@
       ctx.restore();
     }
 
+    function drawGunboat2D(u) {
+      ctx.save(); ctx.translate(u.x, u.y);
+      ctx.save(); ctx.rotate(u.hullAngle || Math.PI / 2);
+      ctx.strokeStyle = 'rgba(186,230,253,0.52)'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(-36, -8); ctx.lineTo(-78, -20); ctx.moveTo(-36, 8); ctx.lineTo(-78, 20); ctx.stroke();
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath(); ctx.moveTo(46, 0); ctx.lineTo(28, -12); ctx.lineTo(-38, -11); ctx.lineTo(-42, 0); ctx.lineTo(-38, 11); ctx.lineTo(28, 12); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 1.8; ctx.stroke();
+      ctx.fillStyle = '#334155'; ctx.fillRect(-14, -7, 22, 14);
+      ctx.fillStyle = '#e11d48'; ctx.fillRect(-32, -10, 14, 4); ctx.fillRect(-32, 6, 14, 4);
+      ctx.restore();
+      ctx.save(); ctx.rotate(u.turretAngle);
+      ctx.fillStyle = '#fda4af'; ctx.fillRect(4, -2, 20, 4);
+      ctx.restore();
+      const bw = 62, bx = -bw / 2, by = -28;
+      ctx.fillStyle = 'rgba(15,23,42,0.9)'; ctx.fillRect(bx - 1, by - 1, bw + 2, 11);
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(bx, by, bw * clamp(u.armor / Math.max(1, u.maxArmor), 0, 1), 3.5);
+      ctx.fillStyle = '#f43f5e'; ctx.fillRect(bx, by + 4.5, bw * clamp(u.hp / u.maxHp, 0, 1), 4.5);
+      ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#38bdf8';
+      ctx.fillText('🚤 敌高速导弹炮艇', 0, by - 4);
+      ctx.restore();
+    }
+
     function drawBehemoth(u) {
       const isF = u.side === 'friendly';
       const trim = isF ? '#facc15' : '#fb7185';
@@ -9428,7 +10020,15 @@
 
       ctx.translate(u.x, u.y);
       ctx.save(); ctx.rotate(u.hullAngle);
-      if (u.arch && u.arch.isKamikaze) {
+      if (u.kind === 'ally_gunship') {
+        ctx.fillStyle = '#334155'; ctx.fillRect(-38, -7, 78, 14);
+        ctx.fillStyle = '#475569'; ctx.fillRect(-6, -48, 18, 96);
+        ctx.fillStyle = '#1e293b'; ctx.fillRect(-38, -18, 10, 36);
+        ctx.fillStyle = '#38bdf8'; ctx.fillRect(28, -5, 10, 10);
+        ctx.fillStyle = '#facc15'; ctx.fillRect(-10, -10, 22, 3);
+        ctx.fillStyle = 'rgba(224,242,254,0.8)';
+        for (const py of [-34, -18, 18, 34]) ctx.fillRect(12, py - 5, 3, 10);
+      } else if (u.arch && u.arch.isKamikaze) {
         ctx.strokeStyle = '#fda4af'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(-10, -10); ctx.lineTo(10, 10); ctx.moveTo(10, -10); ctx.lineTo(-10, 10); ctx.stroke();
         ctx.fillStyle = '#e11d48'; ctx.beginPath(); ctx.arc(0, 0, 6, 0, Math.PI * 2); ctx.fill();
@@ -9457,7 +10057,7 @@
       ctx.fillStyle = 'rgba(15,23,42,0.88)'; ctx.fillRect(-bw / 2 - 1, -34, bw + 2, 7);
       ctx.fillStyle = isF ? '#34d399' : '#f43f5e'; ctx.fillRect(-bw / 2, -33, bw * clamp(u.hp / u.maxHp, 0, 1), 5);
       ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = isF ? '#6ee7b7' : '#fda4af';
-      ctx.fillText(isF ? '武直支援' : (u.arch.isKamikaze ? '无人机' : '敌武直'), 0, -39);
+      ctx.fillText(u.kind === 'ally_gunship' ? `✈ AC-130 炮艇 (${Math.ceil(u.life)}s)` : (isF ? '武直支援' : (u.arch.isKamikaze ? '无人机' : '敌武直')), 0, -39);
       ctx.restore();
     }
 
@@ -9466,6 +10066,12 @@
       const hw = cfg.hullW / 2, hh = cfg.hullH / 2;
 
       g.save(); g.translate(t.x, t.y);
+      if (isUnitInBridgeSea(t)) {
+        g.save(); g.rotate(t.hullAngle);
+        g.strokeStyle = 'rgba(186,230,253,0.62)'; g.lineWidth = 2.6;
+        g.beginPath(); g.moveTo(-hw, -10); g.lineTo(-hw - 32, -20); g.moveTo(-hw, 10); g.lineTo(-hw - 32, 20); g.stroke();
+        g.restore();
+      }
       const arcR = Math.max(hw, hh) + 8;
       g.save(); g.rotate(t.hullAngle);
       g.lineWidth = t.isPlayer ? 2.6 : 1.9; g.globalAlpha = t.isPlayer ? 0.78 : 0.45;
@@ -9904,9 +10510,10 @@
           const isBR = getMap().id === 'bridge_assault';
           const terTag = ter === 'road' ? ' · 战备路加速' : (ter === 'mud' ? (isRC ? ' · 深雪减速' : ' · 泥沼减速') : (ter === 'bush' ? ' · 林带隐蔽' : ''));
           if (isBR) {
-            if (player.y < 710) badges.push({ text: `🏔️ 桥北岸防阵地${terTag} · [5]建反舰工事`, bg: 'rgba(12,74,110,0.88)', fg: '#7dd3fc' });
-            else if (player.y < 1790) badges.push({ text: `🌉 跨海钢桥面${terTag} · 防两侧红标断栏坠海`, bg: 'rgba(6,78,59,0.86)', fg: '#6ee7b7' });
-            else badges.push({ text: `⚓ 南岸桥头集结地${terTag} · 免费维修改装`, bg: 'rgba(69,26,3,0.86)', fg: '#fcd34d' });
+            if (isUnitInBridgeSea(player)) badges.push({ text: '🌊 05式两栖战车海面航行中 · 反舰火力 +35%（可击沉炮艇/055驱逐舰）', bg: 'rgba(14,116,144,0.92)', fg: '#7dd3fc' });
+            else if (player.y < BRIDGE_GEO.yNorth + 10) badges.push({ text: `🏔️ 桥北岸防阵地${terTag} · [5]建反舰工事`, bg: 'rgba(12,74,110,0.88)', fg: '#7dd3fc' });
+            else if (player.y < BRIDGE_GEO.ySouth + 10) badges.push({ text: `🌉 2100m 跨海钢桥面${terTag} · 防4段红标断栏坠海`, bg: 'rgba(6,78,59,0.86)', fg: '#6ee7b7' });
+            else badges.push({ text: `⚓ 南岸桥头集结地${terTag} · 免费维修改装 / 两侧两栖下水坡道`, bg: 'rgba(69,26,3,0.86)', fg: '#fcd34d' });
           } else if (!isRC && player.y < 440) badges.push({ text: `⚓ 海拔 +0m 北岸海港码头 · 按 [5] 建造岸防反舰工事重创海上驱逐舰!`, bg: 'rgba(12,74,110,0.88)', fg: '#7dd3fc' });
           else if (pt === 0) badges.push({ text: isRC ? `海拔 +0m 雪林/冰峡谷${terTag} · 禁仰射山脊（贴崖底死角或进松林避险）` : `海拔 +0m 平原/东谷${terTag} · 禁仰射高台（可走东谷平推或沿坡登高）`, bg: 'rgba(69,26,3,0.86)', fg: '#fcd34d' });
           else if (pt === 1) badges.push({ text: isRC ? `海拔 +48m 红岸雷达山脊${terTag} · 俯射冰峡与山脚(+12%) / 禁仰射主峰` : `海拔 +40m 盘山高台${terTag} · 可俯射A区与东谷(+12%) / 禁仰射峰顶`, bg: 'rgba(6,78,59,0.86)', fg: '#6ee7b7' });
@@ -10069,14 +10676,21 @@
         ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#e2e8f0';
         const leadDist = leadDemo && gate ? Math.max(0, Math.round(leadDemo.y - (gate.y + gate.radius + 24))) : 0;
         const sub = bridgeState.restTimer > 0
-          ? '可在南岸免费改装/召唤友军；发车后掩护 5 辆爆破车队至少 3 辆抵门 20m 引爆！'
+          ? '可在南岸换装「05式两栖」或召友军；开闸后护送 5 车队至少 3 辆抵门引爆！'
           : (isDanger
-            ? `石门剩余 ${gate ? Math.ceil(gate.hp) : 0} HP${aliveDemos.length > 0 ? ` · 尚余${aliveDemos.length}辆爆破车可协同爆破` : ''} · 巡航[T]/炮击[G]/桥北[5]反舰！`
-            : `领车距石门 ${leadDist}m · 靠近按[Q]群修车队 · 车头20m即引爆（每爆重创石门35%，3爆直破）！`);
+            ? `石门剩余 ${gate ? Math.ceil(gate.hp) : 0} HP${aliveDemos.length > 0 ? ` · 余${aliveDemos.length}车可协同` : ''} · 巡航[T]/炮击[G]/核爆[N]！`
+            : `领车距石门 ${leadDist}m · 靠近[Q]群修 · 车头20m即爆（每爆35%，3爆破门）`);
         ctx.fillText(sub, bx + bw / 2, by + 45);
         ctx.restore();
       }
 
+      // Blinding Full-Screen Nuclear Thermal Flash Overlay!
+      if (nukeFlash > 0) {
+        ctx.save();
+        ctx.fillStyle = `rgba(255,248,214,${clamp(nukeFlash * 0.88, 0, 0.88)})`;
+        ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+        ctx.restore();
+      }
       // Dedicated Top-Center Boss Health Bar (C-Sector Red Coast-0 OR D-Sector Brand-New Dual-Form Apex Destroyer!)
       const rcBoss = enemies.find(e => e.kind === 'redcoast_boss' && e.hp > 0);
       if (rcBoss) {
@@ -10366,6 +10980,8 @@
         else if (e.code === 'KeyG') deploySupport('artillery');
         else if (e.code === 'KeyB') deploySupport('behemoth');
         else if (e.code === 'KeyX') deploySupport('train');
+        else if (e.code === 'KeyC') deploySupport('gunship');
+        else if (e.code === 'KeyN') deploySupport('nuke');
         else if (e.code === 'KeyL') triggerUnstuck();
         else if (e.shiftKey && (e.code === 'Equal' || e.key === '+' || e.code === 'NumpadAdd')) {
           e.preventDefault();
@@ -10384,6 +11000,9 @@
         if (e.kind === 'enemy_destroyer' && Math.abs(wx - e.x) <= 134 && Math.abs(wy - e.y) <= 38) {
           return { x: e.x, y: e.y, target: e, name: e.arch.name };
         }
+        if (e.kind === 'enemy_gunboat' && dist(wx, wy, e.x, e.y) <= 46) {
+          return { x: e.x, y: e.y, target: e, name: e.arch.name };
+        }
         if (e.kind === 'enemy_train' && Math.abs(wx - e.x) <= 98 && Math.abs(wy - e.y) <= 28) {
           return { x: e.x, y: e.y, target: e, name: e.arch.name };
         }
@@ -10392,8 +11011,11 @@
         }
       }
       for (const sh of strongholds) {
-        if (sh.active && sh.hp > 0 && dist(wx, wy, sh.x, sh.y) <= sh.radius + 14) {
-          return { x: sh.x, y: sh.y, target: sh, name: sh.label };
+        const hitSh = sh.isStoneGate
+          ? circleRectHit(wx, wy, 14, getStoneGateRect(sh))
+          : (dist(wx, wy, sh.x, sh.y) <= sh.radius + 14);
+        if (sh.active && sh.hp > 0 && hitSh) {
+          return { x: sh.isStoneGate ? clamp(wx, sh.x - 210, sh.x + 210) : sh.x, y: sh.y, target: sh, name: sh.label };
         }
       }
       for (const o of obstacles) {
