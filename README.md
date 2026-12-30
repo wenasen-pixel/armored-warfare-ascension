@@ -1,11 +1,19 @@
-# 现代合成装甲战 · 攀升×红岸联合战役 (`v1.4` · Armored Warfare)
+# 现代合成装甲战 · 攀升×红岸联合战役 (`v1.4.1` · Armored Warfare)
 
-> **当前版本：`v1.4（防卡死脱障与天启平衡版 · 2026.12.29）`**
-> 零外部依赖（**纯单文件 HTML5 + 自研零依赖 WebGL 3D / Canvas 2D 双渲染引擎 + 内联零 CDN 样式**），车库界面与顶栏均带有醒目 `v1.4` 版本标识与更新说明，手机与电脑直开无黑屏。
+> **当前版本：`v1.4.1（脱卡秒响防卡死修复版 · 2026.12.30）`**
+> 零外部依赖（**纯单文件 HTML5 + 自研零依赖 WebGL 3D / Canvas 2D 双渲染引擎 + 内联零 CDN 样式**），车库界面与顶栏均带有醒目 `v1.4.1` 版本标识与更新说明，手机与电脑直开无黑屏。
 
 🎮 **在线试玩（手机 / 电脑直开，零外部 CDN 秒开）**：
-- **防缓存 `v1.4` 专属入口**：[https://wenasen-pixel.github.io/armored-warfare-ascension/v1.4.html](https://wenasen-pixel.github.io/armored-warfare-ascension/v1.4.html)
-- **主站入口**：[https://wenasen-pixel.github.io/armored-warfare-ascension/?v=1.4](https://wenasen-pixel.github.io/armored-warfare-ascension/?v=1.4)
+- **防缓存 `v1.4.1` 专属入口**：[https://wenasen-pixel.github.io/armored-warfare-ascension/v1.4.1.html](https://wenasen-pixel.github.io/armored-warfare-ascension/v1.4.1.html)
+- **主站入口**：[https://wenasen-pixel.github.io/armored-warfare-ascension/?v=1.4.1](https://wenasen-pixel.github.io/armored-warfare-ascension/?v=1.4.1)
+
+### v1.4.1 脱离卡死（脱卡）机制与多墙拐角卡死专项修复
+- **物理嵌墙即时脱卡 + 夹缝防微晃重置**：
+  - 检测到战车实际与障碍物/据点发生物理重叠时，按下 `[L]` 或点击「脱离卡死」**无需干等直接瞬时脱困**，且立即弹出悬浮脱困按钮。
+  - 修复原 14px 位移阈值在墙角或夹缝里微晃即把计时归零导致 `[L]` 始终无法触发的问题：放宽脱困锚点半径至 `max(28px, 载具半径 × 1.15)`、受阻检测缩短至 **3 秒**，同时修复车体驾驶模式下原地转向误计入卡死的漏洞。
+- **三轮多墙拐角松弛解算与落点防拥堵**：
+  - `resolveGroundMove` 升级为 3 轮障碍物/据点联合松弛与安全回退，彻底杜绝 L 型双墙拐角与友军/敌军夹击导致的反复卡死。
+  - `triggerUnstuck` 传送落点自动疏散周围拥堵单位，并立刻取消按钮焦点归还画布控制（防止按空格开主动防御时误重复触发脱卡按钮）。
 
 ### v1.4 防卡死脱障与天启坦克平衡更新
 - **修复复活卡死与圆心嵌入死锁**：重构 `resolveGroundMove` 矩形脱出逻辑（圆心落入障碍内部改为沿最近边推出，不再原地锁定）；新增环形安全复活选点 `findSafeGroundPoint`（优先非列车地面锚点，自动避开悬崖、高墙、据点底座及跨海大桥护栏外区域）。
