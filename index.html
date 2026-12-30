@@ -636,7 +636,7 @@
         <span class="inline-flex items-center gap-1.5 font-semibold text-[var(--foreground)]">
           <span class="inline-block w-2.5 h-2.5 rounded-sm bg-[var(--primary)]"></span>
           <span id="hud-wave">战前整备车库</span>
-          <span id="hud-ver-badge" class="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-mono text-[10px]">v1.4.1</span>
+          <span id="hud-ver-badge" class="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-mono text-[10px]">v1.5</span>
         </span>
         <span class="text-[var(--muted-foreground)]">兵力 <strong id="hud-tickets" class="text-[var(--success)] font-mono">16票</strong></span>
         <span class="text-[var(--muted-foreground)]">积分 <strong id="hud-pts" class="text-[var(--warning)] font-mono">150</strong></span>
@@ -810,12 +810,12 @@
       <!-- Version Stamp & Update Notes Strip (Always Visible in Hangar!) -->
       <div class="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-md border border-emerald-500/35 bg-emerald-950/30 text-[11px] leading-snug">
         <div class="flex items-center gap-2 flex-wrap">
-          <span class="px-1.5 py-0.5 rounded bg-emerald-500/25 border border-emerald-400/60 text-emerald-300 font-mono font-bold">当前版本 v1.4.1</span>
-          <span class="text-slate-200 font-semibold">联合战役 · 脱卡秒响防卡死修复版</span>
+          <span class="px-1.5 py-0.5 rounded bg-emerald-500/25 border border-emerald-400/60 text-emerald-300 font-mono font-bold">当前版本 v1.5</span>
+          <span class="text-slate-200 font-semibold">联合战役 · 五车爆破车队与20m正面引爆版</span>
           <span class="text-slate-400 font-mono">2026.12.30</span>
         </div>
         <div class="text-slate-300">
-          更新：① 修复「脱离卡死 [L]」夹缝微晃重置计时与点击按钮夺取焦点的问题：物理嵌墙立即生效、受阻检测缩短至 3 秒且放宽防晃动半径，传送后自动清理出生点拥堵单位并归还画布焦点 ② 升级 `resolveGroundMove` 为三轮多墙拐角防卡死松弛解算，杜绝 L 型墙角/夹击卡死 ③ 保留 v1.4 60秒冷却、第3次清空友军与积分惩罚及天启/双管重坦平衡！
+          更新：① 彻底修复跨海大桥爆破车抵达石门不引爆的数学碰撞死区（改为车头正面距石门 20 米即可自动触发引爆，无需侧贴强挤）② 爆破机制重构为【5辆轻甲爆破车队】：单车血量下调至 980、五路梯队突防，按 [Q] 可群体抢修车队；只要成功引爆 3 辆即可炸碎重型石门（每辆爆炸亦造成 35% 石门重创，可与主炮/战略支援叠加破门）③ 车队折损致无法凑齐 3 辆引爆时立即触发红色警戒与第2艘 055-II 驱逐舰近海阻挠！
         </div>
       </div>
     </div>
@@ -2094,7 +2094,9 @@
     let redCoastDUnlocked = false; // True ONLY when C-sector Comms Alarm triggers (or player manually opts into D-sector!)
     let dSectorJavelinTimer = 0;   // Periodic Red Coast counterattack Javelin barrage inside D-sector!
     let grandCampaignActive = false; // Unified 3-Act Campaign: Ascension -> Rest + Cross-Sea Bridge -> Red Coast Base!
-    let bridgeState = { active: false, restTimer: 0, demoFailed: false, destroyer2Spawned: false, detonateTimer: 0, edgeWarnCd: 0 };
+    const DEMO_CONVOY_TOTAL = 5;
+    const DEMO_CONVOY_NEEDED = 3;
+    let bridgeState = { active: false, restTimer: 0, demoFailed: false, destroyer2Spawned: false, detonateTimer: 0, edgeWarnCd: 0, demoTotal: DEMO_CONVOY_TOTAL, demoNeeded: DEMO_CONVOY_NEEDED, demoDetonated: 0, demoLost: 0 };
     let commsAlert = { active: false, timer: 0, maxTimer: 65, strikeCount: 0, targetId: '', targetLabel: '', javelinBolts: [] };
     let capturePoints = [];
     let strongholds = [];   // Destroyable Enemy Strongholds / Spire Objectives!
@@ -2659,8 +2661,8 @@
           if (!bridgeState.demoFailed) {
             return {
               badge: '🔒警戒后解锁',
-              shortBtn: '爆破车被毁警戒后',
-              reason: '跨海大桥无分阶段：需友军【爆破工程车】被摧毁并进入警戒阶段后，方可切换天启坦克！',
+              shortBtn: '爆破车队失利警戒后',
+              reason: '跨海大桥无分阶段：需爆破车队折损无法凑齐 3 辆引爆、进入警戒阶段后，方可切换天启坦克！',
             };
           }
           return null;
@@ -3182,19 +3184,56 @@
           : '⚓ 终局BOSS：敌方导弹驱逐舰现身北海! 按 [5] 建造岸防工事击沉它!', '#38bdf8');
     }
 
+    function isDemoTruckAtStoneGate(truck, gate) {
+      if (!truck || !gate || gate.hp <= 0) return false;
+      // Head-on 20m proximity trigger along the entire 460px-wide Heavy Canyon Stone Gate (no sideways ramming needed!)
+      const triggerPad = 36;
+      const radialOk = dist(truck.x, truck.y, gate.x, gate.y) <= (gate.radius + (truck.radius || 24) + triggerPad);
+      const faceOk = Math.abs(truck.x - gate.x) <= 220 && truck.y <= (gate.y + gate.radius + (truck.radius || 24) + triggerPad);
+      return radialOk || faceOk;
+    }
+
     function spawnDemoTruck() {
-      const hpVal = Math.round(2600 * (difficultyKey === 'easy' ? 1.25 : 1.0));
-      allies.push({
-        id: Math.random().toString(36).slice(2),
-        kind: 'demo_truck', side: 'friendly', name: '友军重型爆破工程车',
-        x: 820, y: 2045, hullAngle: -Math.PI / 2, turretAngle: -Math.PI / 2,
-        hp: hpVal, maxHp: hpVal, armor: 950, maxArmor: 950,
-        speed: 56, turnSpeed: 2.2, hullW: 66, hullH: 34,
-        frontRed: 0.42, sideRed: 0.28, rearMult: 1.25, radius: 28,
-        reloadTimer: 99, recoil: 0, damage: 0, pen: 0, shellSpeed: 0, range: 0,
-        color: '#d97706', dark: '#78350f', accent: '#fde047',
-        isAir: false, isPlayer: false, deployedSector: 0,
-      });
+      // Spawn a 5-truck staggered Demolition Convoy with lower per-truck HP (3 successful detonations shatter G1 Stone Gate!)
+      const hpVal = Math.round(980 * (difficultyKey === 'easy' ? 1.25 : 1.0));
+      const arVal = Math.round(360 * (difficultyKey === 'easy' ? 1.20 : 1.0));
+      const formation = [
+        { idx: 1, x: 820, y: 1960, laneX: 820, spd: 62 },
+        { idx: 2, x: 745, y: 2045, laneX: 730, spd: 60 },
+        { idx: 3, x: 895, y: 2045, laneX: 910, spd: 60 },
+        { idx: 4, x: 745, y: 2135, laneX: 775, spd: 58 },
+        { idx: 5, x: 895, y: 2135, laneX: 865, spd: 58 },
+      ];
+      bridgeState.demoTotal = formation.length;
+      bridgeState.demoNeeded = DEMO_CONVOY_NEEDED;
+      bridgeState.demoDetonated = 0;
+      bridgeState.demoLost = 0;
+      for (const f of formation) {
+        allies.push({
+          id: Math.random().toString(36).slice(2),
+          convoyIdx: f.idx,
+          laneTargetX: f.laneX,
+          detonateTimer: 0,
+          kind: 'demo_truck', side: 'friendly', name: `爆破车 #${f.idx}`,
+          x: f.x, y: f.y, hullAngle: -Math.PI / 2, turretAngle: -Math.PI / 2,
+          hp: hpVal, maxHp: hpVal, armor: arVal, maxArmor: arVal,
+          speed: f.spd, turnSpeed: 2.6, hullW: 54, hullH: 28,
+          frontRed: 0.32, sideRed: 0.20, rearMult: 1.25, radius: 24,
+          reloadTimer: 99, recoil: 0, damage: 0, pen: 0, shellSpeed: 0, range: 0,
+          color: '#d97706', dark: '#78350f', accent: '#fde047',
+          isAir: false, isPlayer: false, deployedSector: 0,
+        });
+      }
+    }
+
+    function checkDemoConvoyStatus(failX = 820, failY = 1200) {
+      if (getMap().id !== 'bridge_assault' || bridgeState.demoFailed) return;
+      const gate = strongholds.find(s => s.isStoneGate && s.hp > 0);
+      if (!gate) return;
+      const aliveCnt = allies.filter(a => a.kind === 'demo_truck' && a.hp > 0).length;
+      if (bridgeState.demoDetonated + aliveCnt < bridgeState.demoNeeded) {
+        triggerDemoTruckFailedBlockade(failX, failY);
+      }
     }
 
     function triggerDemoTruckFailedBlockade(x, y) {
@@ -3205,7 +3244,7 @@
       audio.siren();
       audio.horn();
       shake = Math.max(shake, 0.95);
-      addPopup(x, y - 54, '🚨 爆破车已被炸毁！进入警戒阶段：天启坦克已开放 1000 分升阶！需强拆重型峡谷石门！', '#f43f5e');
+      addPopup(x, y - 54, `🚨 爆破车队折损过多（已毁${bridgeState.demoLost}辆，无法凑齐3爆）！警戒启动：天启1000分已开放 · 055-II 切入阻挠！`, '#f43f5e');
       spawnEnemyDestroyer(true);
       spawnEnemyBehemoth(820, 560);
       ['heavy', 'atgm', 'heli', 'mbt'].forEach(k => { if (enemies.length < 20) spawnEnemy(k); });
@@ -3748,7 +3787,7 @@
         fortressAlert = false;
         redCoastDUnlocked = false;
         dSectorJavelinTimer = 0;
-        bridgeState = { active: map.id === 'bridge_assault', restTimer: map.id === 'bridge_assault' ? 8.0 : 0, demoFailed: false, destroyer2Spawned: false, detonateTimer: 0, edgeWarnCd: 0 };
+        bridgeState = { active: map.id === 'bridge_assault', restTimer: map.id === 'bridge_assault' ? 8.0 : 0, demoFailed: false, destroyer2Spawned: false, detonateTimer: 0, edgeWarnCd: 0, demoTotal: DEMO_CONVOY_TOTAL, demoNeeded: DEMO_CONVOY_NEEDED, demoDetonated: 0, demoLost: 0 };
         commsAlert = { active: false, timer: 0, maxTimer: 65, strikeCount: 0, targetId: '', targetLabel: '', javelinBolts: [] };
         capturePoints = [];
         strongholds = [];
@@ -4093,11 +4132,13 @@
       const fixed = repairAllMods(player);
       audio.repair();
       if (getMap().id === 'bridge_assault') {
-        const dtUnit = !bridgeState.demoFailed ? allies.find(a => a.kind === 'demo_truck' && a.hp > 0) : null;
-        if (dtUnit && dist(player.x, player.y, dtUnit.x, dtUnit.y) <= 280) {
-          dtUnit.hp = Math.min(dtUnit.maxHp, dtUnit.hp + 280);
-          dtUnit.armor = Math.min(dtUnit.maxArmor, dtUnit.armor + 160);
-          addPopup(dtUnit.x, dtUnit.y - 36, '🔧 战地联动抢修：爆破车 +280血 / +160甲！', '#4ade80');
+        const nearTrucks = allies.filter(a => a.kind === 'demo_truck' && a.hp > 0 && dist(player.x, player.y, a.x, a.y) <= 300);
+        if (nearTrucks.length > 0) {
+          for (const dtUnit of nearTrucks) {
+            dtUnit.hp = Math.min(dtUnit.maxHp, dtUnit.hp + 240);
+            dtUnit.armor = Math.min(dtUnit.maxArmor, dtUnit.armor + 120);
+          }
+          addPopup(player.x, player.y - 54, `🔧 战地联动群修：${nearTrucks.length} 辆爆破车 +240血 / +120甲！`, '#4ade80');
         }
       }
       addPopup(player.x, player.y - 34, fixed ? '战地维修启动 · 受损部位已修复!' : '战地维修启动!', '#4ade80');
@@ -4259,13 +4300,14 @@
       spawnSparks(player.x, player.y, '#4ade80', 22, 175);
 
       if (mapUnstuckUses >= UNSTUCK_PENALTY_USES) {
-        const removedDemo = (getMap().id === 'bridge_assault' && !bridgeState.demoFailed)
-          ? allies.find(a => a.kind === 'demo_truck' && a.hp > 0)
-          : null;
+        const removedDemos = (getMap().id === 'bridge_assault' && !bridgeState.demoFailed)
+          ? allies.filter(a => a.kind === 'demo_truck' && a.hp > 0)
+          : [];
         for (const a of allies) spawnSparks(a.x, a.y, '#fb7185', 8, 130);
         allies = [];
-        if (removedDemo) {
-          triggerDemoTruckFailedBlockade(removedDemo.x, removedDemo.y);
+        if (removedDemos.length > 0) {
+          bridgeState.demoLost += removedDemos.length;
+          checkDemoConvoyStatus(removedDemos[0].x, removedDemos[0].y);
         }
         points = 0;
         lastPtsShown = -1;
@@ -4530,11 +4572,14 @@
         }
         if (target.kind === 'demo_truck') {
           audio.hugeBoom();
-          shake = Math.max(shake, 0.95);
-          spawnExplosion(target.x, target.y, 115);
+          shake = Math.max(shake, 0.72);
+          spawnExplosion(target.x, target.y, 92);
           const idx = allies.indexOf(target);
           if (idx !== -1) allies.splice(idx, 1);
-          triggerDemoTruckFailedBlockade(target.x, target.y);
+          bridgeState.demoLost += 1;
+          const aliveLeft = allies.filter(a => a.kind === 'demo_truck' && a.hp > 0).length;
+          addPopup(target.x, target.y - 36, `💥 爆破车 #${target.convoyIdx || ''} 被毁！剩余存活 ${aliveLeft} 辆 · 已爆 ${bridgeState.demoDetonated}/${bridgeState.demoNeeded}`, '#fb7185');
+          checkDemoConvoyStatus(target.x, target.y);
           return;
         }
         if (target.kind === 'stronghold') {
@@ -4852,7 +4897,7 @@
       if (getMap().id === 'bridge_assault' && !unit.isAir && !unit.isNaval && unit.kind !== 'ally_train' && unit.kind !== 'enemy_train') {
         if (isBridgeSpanY(unit.y)) {
           if (unit.kind === 'demo_truck') {
-            unit.x = clamp(unit.x, 760, 880);
+            unit.x = clamp(unit.x, BRIDGE_GEO.xMin + 56, BRIDGE_GEO.xMax - 56);
           } else if (unit.x < BRIDGE_GEO.xMin - BRIDGE_GEO.dropMargin || unit.x > BRIDGE_GEO.xMax + BRIDGE_GEO.dropMargin) {
             if (unit.isPlayer) {
               unit.x = clamp(unit.x, BRIDGE_GEO.xMin + 56, BRIDGE_GEO.xMax - 56);
@@ -5020,7 +5065,7 @@
         bridgeState.restTimer = Math.max(0, bridgeState.restTimer - dt);
         if (bridgeState.restTimer <= 0) {
           audio.horn();
-          addPopup(820, 1980, '🚚 修整结束！友军重型爆破工程车正式发车跨海！全力护送！', '#fde047');
+          addPopup(820, 1980, '🚚 修整结束！5辆友军爆破车队正式发车跨海！掩护至少 3 辆抵门引爆！', '#fde047');
         }
       }
       if (bridgeState.edgeWarnCd > 0) bridgeState.edgeWarnCd -= dt;
@@ -5871,35 +5916,51 @@
           continue;
         }
 
-        // 1c. Allied Armored Demolition Truck (Bridge Escort -> Detonates Heavy Canyon Stone Gate!)
+        // 1c. Allied 5-Truck Demolition Convoy (Head-on 20m Stone Gate Detonation; 3 Detonations Shatter G1!)
         if (a.kind === 'demo_truck') {
           const gate = strongholds.find(s => s.isStoneGate && s.hp > 0);
           if (bridgeState.restTimer > 0 || !gate) continue;
-          if (bridgeState.detonateTimer > 0) {
-            bridgeState.detonateTimer -= dt;
-            if (bridgeState.detonateTimer <= 0) {
+          if ((a.detonateTimer || 0) > 0) {
+            a.detonateTimer -= dt;
+            if (a.detonateTimer <= 0) {
+              bridgeState.demoDetonated += 1;
+              const detCount = bridgeState.demoDetonated;
+              const need = bridgeState.demoNeeded || DEMO_CONVOY_NEEDED;
+              const isFinalBreach = detCount >= need;
               audio.hugeBoom();
-              shake = Math.max(shake, 1.0);
-              spawnExplosion(gate.x, gate.y, 185);
-              spawnExplosion(gate.x - 110, gate.y, 125);
-              spawnExplosion(gate.x + 110, gate.y, 125);
-              gate.armor = 0;
-              applyDamage(gate, { x: a.x, y: a.y, vx: 0, vy: -1, damage: 99999, pen: 1.0, isDemoBlast: true, side: 'friendly', fromPlayer: true }, false);
+              shake = Math.max(shake, isFinalBreach ? 1.0 : 0.78);
+              spawnExplosion(a.x, Math.min(a.y, gate.y + 42), isFinalBreach ? 185 : 135);
+              if (isFinalBreach) {
+                spawnExplosion(gate.x - 115, gate.y, 130);
+                spawnExplosion(gate.x + 115, gate.y, 130);
+                gate.armor = 0;
+                applyDamage(gate, { x: a.x, y: a.y, vx: 0, vy: -1, damage: 99999, pen: 1.0, isDemoBlast: true, side: 'friendly', fromPlayer: true }, false);
+                addPoints(300, gate.x, gate.y - 68, `💥 第 ${detCount}/${need} 辆爆破车引爆 · 重型峡谷石门彻底炸毁！+{n}分`);
+                changeTickets(4, gate.x, gate.y - 92, '车队爆破破门奖励 · 兵力 +4票');
+              } else {
+                // Each individual truck blast strips 40% armor & 35% max HP (combines seamlessly with player firepower!)
+                gate.armor = Math.max(0, gate.armor - Math.ceil(gate.maxArmor * 0.40));
+                const blastDmg = Math.ceil(gate.maxHp * 0.35);
+                applyDamage(gate, { x: a.x, y: a.y, vx: 0, vy: -1, damage: blastDmg, pen: 1.0, isDemoBlast: true, side: 'friendly', fromPlayer: true }, false);
+                addPoints(140, gate.x, gate.y - 64, `💥 爆破车 #${a.convoyIdx || detCount} 聚能引爆 (${detCount}/${need}) · 重创石门！+{n}分`);
+                changeTickets(2, gate.x, gate.y - 88, '成功引爆奖励 · 兵力 +2票');
+              }
               allies.splice(i, 1);
-              addPoints(450, gate.x, gate.y - 68, '💥 爆破车成功炸毁重型峡谷石门！打通红岸冰峡口！+{n}分');
-              changeTickets(6, gate.x, gate.y - 92, '爆破突入奖励 · 兵力 +6票');
+              checkDemoConvoyStatus(gate.x, gate.y + 60);
             }
             continue;
           }
-          const tx = 820, ty = 522;
+          // Steer smoothly along assigned convoy lane straight into the 460px-wide Stone Gate
+          const tx = a.y > 740 ? clamp(a.laneTargetX || 820, 690, 950) : clamp(a.laneTargetX || 820, 640, 1000);
+          const ty = gate.y + 28;
           const angD = Math.atan2(ty - a.y, tx - a.x);
           a.hullAngle = turnToward(a.hullAngle, angD, a.turnSpeed * dt);
           a.turretAngle = a.hullAngle;
           resolveGroundMove(a, a.x + Math.cos(a.hullAngle) * a.speed * dt, a.y + Math.sin(a.hullAngle) * a.speed * dt);
-          if (a.y <= 536) {
-            bridgeState.detonateTimer = 3.0;
+          if (isDemoTruckAtStoneGate(a, gate)) {
+            a.detonateTimer = 2.4;
             audio.siren();
-            addPopup(a.x, a.y - 54, '💣 爆破车已抵重型峡谷石门！聚能装药 3.0秒后引爆！', '#facc15');
+            addPopup(a.x, a.y - 50, `💣 爆破车 #${a.convoyIdx || ''} 抵近石门 20m · 2.4秒后聚能引爆！`, '#facc15');
           }
           continue;
         }
@@ -7962,13 +8023,13 @@
             }
           }
           // Armored chassis seated squarely on wheel axles + cab + shaped-charge C4 bed
-          GL3D.box(u.x, gy + 11.5, u.y, 62, 13, 30, u.hullAngle, [0.85, 0.47, 0.04, 1], [0.98, 0.80, 0.08, 1]);
-          const [cabX, cabZ] = ptD(18, 0);
-          GL3D.box(cabX, gy + 21, cabZ, 22, 11, 26, u.hullAngle, [0.22, 0.27, 0.34, 1], [0.98, 0.80, 0.08, 1]);
-          const pulse = bridgeState.detonateTimer > 0 ? (Math.floor(elapsed * 14) % 2 === 0 ? [1.0, 0.22, 0.18, 1] : [1.0, 0.92, 0.24, 1]) : [0.96, 0.26, 0.24, 1];
-          const [bedX, bedZ] = ptD(-14, 0);
-          GL3D.box(bedX, gy + 22, bedZ, 28, 11, 22, u.hullAngle, pulse);
-          GL3D.ring(u.x, gy + 1.4, u.y, 32, 38, 18, [0.98, 0.80, 0.08, 0.72]);
+          GL3D.box(u.x, gy + 11.5, u.y, 54, 13, 27, u.hullAngle, [0.85, 0.47, 0.04, 1], [0.98, 0.80, 0.08, 1]);
+          const [cabX, cabZ] = ptD(15, 0);
+          GL3D.box(cabX, gy + 20.5, cabZ, 19, 10.5, 23, u.hullAngle, [0.22, 0.27, 0.34, 1], [0.98, 0.80, 0.08, 1]);
+          const pulse = (u.detonateTimer || 0) > 0 ? (Math.floor(elapsed * 14) % 2 === 0 ? [1.0, 0.22, 0.18, 1] : [1.0, 0.92, 0.24, 1]) : [0.96, 0.26, 0.24, 1];
+          const [bedX, bedZ] = ptD(-12, 0);
+          GL3D.box(bedX, gy + 21.5, bedZ, 24, 10.5, 20, u.hullAngle, pulse);
+          GL3D.ring(u.x, gy + 1.4, u.y, 26, 31, 18, (u.detonateTimer || 0) > 0 ? [0.98, 0.25, 0.32, 0.85] : [0.98, 0.80, 0.08, 0.68]);
         } else if (u.kind === 'infantry' || u.kind === 'ally_infantry') {
           const isF = u.side === 'friendly';
           const bc = isF ? [0.10, 0.65, 0.42, 1] : [0.95, 0.48, 0.16, 1];
@@ -8296,7 +8357,7 @@
         if (a.hp <= 0) continue;
         const alt = a.kind === 'behemoth' ? 52 : (a.kind === 'ally_train' ? ((isBreakthrough() && (a.railY === 1115 || (getMap().id === 'redcoast' && a.railY === 1400)) ? 56 : 0) - getWorldHeight(a.x, a.y) + 48) : (a.isAir ? 26 : 36));
         const lbl = a.kind === 'demo_truck'
-          ? (bridgeState.detonateTimer > 0 ? `💣 引爆倒计时 ${bridgeState.detonateTimer.toFixed(1)}s!` : '🚚 友军爆破车 [护送至石门]')
+          ? ((a.detonateTimer || 0) > 0 ? `💣 #${a.convoyIdx || ''} 引爆 ${a.detonateTimer.toFixed(1)}s!` : `🚚 爆破车 #${a.convoyIdx || ''}`)
           : (a.kind === 'behemoth' ? '★ 友军战争巨兽' : (a.kind === 'ally_train' ? '🚂 友军装甲列车' : (a.isAntiShip ? '⚓ 岸防反舰工事' : (a.isAir ? '武直-10' : null))));
         drawProjectedBar(a, alt, lbl, a.kind === 'demo_truck' ? '#fde047' : (a.kind === 'ally_train' ? '#22d3ee' : '#fde047'));
       }
@@ -9740,9 +9801,11 @@
         } else if (getMap().id === 'bridge_assault') {
           const sh = strongholds.find(s => s.isStoneGate);
           const gateTxt = !sh || sh.hp <= 0 ? '✔ G1 已破' : `✖ G1 石门 ${Math.ceil((sh.hp + (sh.armor || 0)) / Math.max(1, sh.maxHp + (sh.maxArmor || 0)) * 100)}%`;
+          const aliveDemos = allies.filter(a => a.kind === 'demo_truck' && a.hp > 0);
+          const arming = aliveDemos.filter(a => (a.detonateTimer || 0) > 0);
           const escortTxt = bridgeState.demoFailed
-            ? '🚨 爆破车已毁 · 055-II 阻挠中'
-            : (bridgeState.detonateTimer > 0 ? `💥 爆破倒计时 ${bridgeState.detonateTimer.toFixed(1)}s` : '🚚 护送爆破车');
+            ? `🚨 车队折损(已爆${bridgeState.demoDetonated}/3) · 055-II 阻挠`
+            : (arming.length > 0 ? `💥 ${arming.length}车引爆中 (${bridgeState.demoDetonated}/3)` : `🚚 爆破车队 爆${bridgeState.demoDetonated}/3 活${aliveDemos.length}`);
           badges.push({ text: `第二幕：${escortTxt} | ${gateTxt}`, bg: bridgeState.demoFailed ? 'rgba(153,27,27,0.9)' : 'rgba(15,23,42,0.86)', fg: bridgeState.demoFailed ? '#fde047' : '#7dd3fc' });
         } else {
           const sec = getMap().sectors[secIdx];
@@ -9879,12 +9942,17 @@
         ctx.restore();
       }
 
-      // Bridge Escort Top-Center Status Banner (Rest Timer / Demo Truck Escort / 2nd 055 Destroyer Alert!)
+      // Bridge Escort Top-Center Status Banner (Rest Timer / 5-Truck Convoy Escort / 2nd 055 Destroyer Alert!)
       if (getMap().id === 'bridge_assault') {
-        const dtUnit = !bridgeState.demoFailed ? allies.find(a => a.kind === 'demo_truck' && a.hp > 0) : null;
+        const aliveDemos = allies.filter(a => a.kind === 'demo_truck' && a.hp > 0);
+        const armingDemos = aliveDemos.filter(a => (a.detonateTimer || 0) > 0);
+        const leadDemo = aliveDemos.reduce((best, cur) => (!best || cur.y < best.y) ? cur : best, null);
         const gate = strongholds.find(s => s.isStoneGate && s.hp > 0);
+        const det = bridgeState.demoDetonated || 0;
+        const need = bridgeState.demoNeeded || DEMO_CONVOY_NEEDED;
+        const lost = bridgeState.demoLost || 0;
         ctx.save();
-        const bw = Math.min(445, VIEW_W - 220), bh = 52;
+        const bw = Math.min(450, VIEW_W - 220), bh = 52;
         const bx = VIEW_W >= 960 ? Math.min(VIEW_W - 170 - bw, Math.max(418, (VIEW_W - bw) / 2 + 85)) : (VIEW_W - bw) / 2;
         const by = document.fullscreenElement ? 50 : 10;
         const isDanger = bridgeState.demoFailed;
@@ -9894,22 +9962,45 @@
         ctx.lineWidth = 2; ctx.strokeRect(bx, by, bw, bh);
         ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
         ctx.fillStyle = isDanger ? '#fda4af' : (bridgeState.restTimer > 0 ? '#6ee7b7' : '#fde047');
+        const minArmT = armingDemos.length > 0 ? Math.min(...armingDemos.map(a => a.detonateTimer)) : 0;
         const headL = bridgeState.restTimer > 0
           ? `⚓ 战间修整准备中 (${bridgeState.restTimer.toFixed(1)}s · 按 Enter 立即发车)`
-          : (dtUnit
-            ? (bridgeState.detonateTimer > 0 ? `💣 爆破车已抵石门 · 聚能引爆 ${bridgeState.detonateTimer.toFixed(1)}s！` : `🚚 护送友军爆破车 (${Math.ceil(dtUnit.hp)}/${dtUnit.maxHp})`)
-            : '🚨 爆破车已毁！第2艘 055 驱逐舰近海阻挠 — 强拆重型石门！');
+          : (isDanger
+            ? `🚨 车队失利(已爆${det}/${need}·毁${lost}辆)！055-II 阻挠 — 强拆石门！`
+            : (armingDemos.length > 0
+              ? `💣 ${armingDemos.length}辆爆破车正在引爆 (${minArmT.toFixed(1)}s) · 进度 ${det}/${need} · 存活 ${aliveDemos.length}`
+              : `🚚 护送5车爆破车队 · 引爆进度 ${det}/${need} · 存活 ${aliveDemos.length}/5 · 阵亡 ${lost}`));
         ctx.fillText(headL, bx + 10, by + 17);
         const barX = bx + 10, barW = bw - 20;
-        const frac = dtUnit ? clamp(dtUnit.hp / Math.max(1, dtUnit.maxHp), 0, 1) : (gate ? clamp(gate.hp / Math.max(1, gate.maxHp), 0, 1) : 0);
         ctx.fillStyle = '#1e293b'; ctx.fillRect(barX, by + 23, barW, 8);
-        ctx.fillStyle = dtUnit ? '#facc15' : '#f43f5e'; ctx.fillRect(barX, by + 23, barW * frac, 8);
+        if (isDanger) {
+          const frac = gate ? clamp(gate.hp / Math.max(1, gate.maxHp), 0, 1) : 0;
+          ctx.fillStyle = '#f43f5e'; ctx.fillRect(barX, by + 23, barW * frac, 8);
+        } else {
+          // 3-segment detonation progress bar (each segment lights up green upon detonation; live truck HP avg overlay)
+          const segGap = 4;
+          const segW = (barW - segGap * (need - 1)) / need;
+          for (let s = 0; s < need; s++) {
+            const sx = barX + s * (segW + segGap);
+            if (s < det) {
+              ctx.fillStyle = '#22c55e';
+              ctx.fillRect(sx, by + 23, segW, 8);
+            } else if (s < det + armingDemos.length) {
+              ctx.fillStyle = '#f97316';
+              ctx.fillRect(sx, by + 23, segW, 8);
+            } else if (s < det + aliveDemos.length) {
+              ctx.fillStyle = '#facc15';
+              ctx.fillRect(sx, by + 23, segW * 0.45, 8);
+            }
+          }
+        }
         ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#e2e8f0';
+        const leadDist = leadDemo && gate ? Math.max(0, Math.round(leadDemo.y - (gate.y + gate.radius + 24))) : 0;
         const sub = bridgeState.restTimer > 0
-          ? '可在南岸免费改装/召唤友军；跨桥时防坠海并掩护爆破车直抵红岸石门！'
-          : (dtUnit
-            ? `距重型峡谷石门 ${Math.max(0, Math.round(dtUnit.y - 525))}m · 靠近按[Q]可抢修爆破车 · 注意断栏防坠海！`
-            : `重型峡谷石门剩余 ${gate ? Math.ceil(gate.hp) : 0} HP · 用巡航[T]/炮击[G]/巨兽[B]强拆 · 桥北[5]造反舰工事！`);
+          ? '可在南岸免费改装/召唤友军；发车后掩护 5 辆爆破车队至少 3 辆抵门 20m 引爆！'
+          : (isDanger
+            ? `石门剩余 ${gate ? Math.ceil(gate.hp) : 0} HP${aliveDemos.length > 0 ? ` · 尚余${aliveDemos.length}辆爆破车可协同爆破` : ''} · 巡航[T]/炮击[G]/桥北[5]反舰！`
+            : `领车距石门 ${leadDist}m · 靠近按[Q]群修车队 · 车头20m即引爆（每爆重创石门35%，3爆直破）！`);
         ctx.fillText(sub, bx + bw / 2, by + 45);
         ctx.restore();
       }
