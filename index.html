@@ -636,7 +636,7 @@
         <span class="inline-flex items-center gap-1.5 font-semibold text-[var(--foreground)]">
           <span class="inline-block w-2.5 h-2.5 rounded-sm bg-[var(--primary)]"></span>
           <span id="hud-wave">战前整备车库</span>
-          <span id="hud-ver-badge" class="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-mono text-[10px]">v1.5</span>
+          <span id="hud-ver-badge" class="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-mono text-[10px]">v1.6</span>
         </span>
         <span class="text-[var(--muted-foreground)]">兵力 <strong id="hud-tickets" class="text-[var(--success)] font-mono">16票</strong></span>
         <span class="text-[var(--muted-foreground)]">积分 <strong id="hud-pts" class="text-[var(--warning)] font-mono">150</strong></span>
@@ -810,12 +810,12 @@
       <!-- Version Stamp & Update Notes Strip (Always Visible in Hangar!) -->
       <div class="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-md border border-emerald-500/35 bg-emerald-950/30 text-[11px] leading-snug">
         <div class="flex items-center gap-2 flex-wrap">
-          <span class="px-1.5 py-0.5 rounded bg-emerald-500/25 border border-emerald-400/60 text-emerald-300 font-mono font-bold">当前版本 v1.5</span>
-          <span class="text-slate-200 font-semibold">联合战役 · 五车爆破车队与20m正面引爆版</span>
+          <span class="px-1.5 py-0.5 rounded bg-emerald-500/25 border border-emerald-400/60 text-emerald-300 font-mono font-bold">当前版本 v1.6</span>
+          <span class="text-slate-200 font-semibold">联合战役 · 战地军费借贷与五车爆破车队版</span>
           <span class="text-slate-400 font-mono">2026.12.30</span>
         </div>
         <div class="text-slate-300">
-          更新：① 彻底修复跨海大桥爆破车抵达石门不引爆的数学碰撞死区（改为车头正面距石门 20 米即可自动触发引爆，无需侧贴强挤）② 爆破机制重构为【5辆轻甲爆破车队】：单车血量下调至 980、五路梯队突防，按 [Q] 可群体抢修车队；只要成功引爆 3 辆即可炸碎重型石门（每辆爆炸亦造成 35% 石门重创，可与主炮/战略支援叠加破门）③ 车队折损致无法凑齐 3 辆引爆时立即触发红色警戒与第2艘 055-II 驱逐舰近海阻挠！
+          更新：① 新增战地军费借贷快捷键「Shift + +」（或点击顶栏积分）：正常状态下每次可预支 +100 积分，下一回合/战区自动 1.5 倍返还（-150分）；若结算后积分跌为负数，立即禁止继续借贷并触发【负分一等惩罚】（移速-15%、装填+25%、技能冷却恢复-25%），击敌/占点打回非负即自动解除 ② 完整包含 v1.5 五车爆破车队与 20m 正面抵门引爆、v1.4.1 瞬时脱卡防卡死及 v1.3 跨海大桥接地校准！
         </div>
       </div>
     </div>
@@ -2094,6 +2094,12 @@
     let redCoastDUnlocked = false; // True ONLY when C-sector Comms Alarm triggers (or player manually opts into D-sector!)
     let dSectorJavelinTimer = 0;   // Periodic Red Coast counterattack Javelin barrage inside D-sector!
     let grandCampaignActive = false; // Unified 3-Act Campaign: Ascension -> Rest + Cross-Sea Bridge -> Red Coast Base!
+    const LOAN_GRANT_PTS = 100;
+    const LOAN_REPAY_MULT = 1.5;
+    let loanDebt = 0;
+    function isInDebtPenalty() { return !cheatMode && points < 0; }
+    let lastPtsShown = -999999;
+    let lastDebtShown = -1;
     const DEMO_CONVOY_TOTAL = 5;
     const DEMO_CONVOY_NEEDED = 3;
     let bridgeState = { active: false, restTimer: 0, demoFailed: false, destroyer2Spawned: false, detonateTimer: 0, edgeWarnCd: 0, demoTotal: DEMO_CONVOY_TOTAL, demoNeeded: DEMO_CONVOY_NEEDED, demoDetonated: 0, demoLost: 0 };
@@ -2353,6 +2359,7 @@
       if (ter === 'road') m *= 1.16;
       else if (ter === 'mud') m *= 0.72;
       if (!u.mods || (u.isPlayer && cheatMode)) return m;
+      if (u.isPlayer && isInDebtPenalty()) m *= 0.85; // Tier-1 negative-fund penalty: -15% speed
       if (u.mods.engine > 0) m *= 0.62; // Engine hit: -38% speed
       if (u.mods.track > 0) m *= 0.68;  // Track hit: -32% speed
       return Math.max(0.32, m);
@@ -2367,7 +2374,9 @@
     }
     function getReloadModMult(u) {
       if (!u || !u.mods || (u.isPlayer && cheatMode)) return 1.0;
-      return u.mods.turret > 0 ? 1.42 : 1.0; // Front armor broken -> reload time +42% slower
+      let r = u.mods.turret > 0 ? 1.42 : 1.0; // Front armor broken -> reload time +42% slower
+      if (u.isPlayer && isInDebtPenalty()) r *= 1.25; // Tier-1 negative-fund penalty: +25% reload time
+      return r;
     }
     function repairAllMods(u, announce = false) {
       if (!u || !u.mods) return false;
@@ -2562,10 +2571,61 @@
     }
 
     function addPoints(amt, x, y, label = null) {
+      const wasDebt = points < 0;
       const scaled = Math.max(1, Math.round(amt * getDiff().ptsMult));
       points = Math.min(MAX_POINTS, points + scaled);
       totalPtsEarned += scaled;
       if (label && x !== undefined) addPopup(x, y, label.replace('{n}', String(scaled)), '#facc15');
+      if (wasDebt && points >= 0) {
+        const px = player ? player.x : WORLD_W / 2;
+        const py = player ? player.y : WORLD_H / 2;
+        addPopup(px, py - 56, '✅ 军费赤字已还清！负分一等惩罚自动解除！', '#4ade80');
+        updateHUD();
+      }
+    }
+
+    function triggerFieldLoan() {
+      if (state !== 'playing' || !player || player.hp <= 0) return;
+      if (cheatMode) {
+        addPopup(player.x, player.y - 40, '⚡ 作弊模式下支援已全免费，无需战地借贷', '#facc15');
+        return;
+      }
+      if (points < 0) {
+        audio.warnBeep();
+        addPopup(player.x, player.y - 46, `⛔ 当前积分为负 (${points})，禁止继续借贷！请先击敌/占点还清赤字！`, '#fb7185');
+        return;
+      }
+      if (points >= MAX_POINTS) {
+        audio.warnBeep();
+        addPopup(player.x, player.y - 40, `积分已达上限 (${MAX_POINTS})，无需借贷`, '#fbbf24');
+        return;
+      }
+      const grant = Math.min(LOAN_GRANT_PTS, MAX_POINTS - points);
+      const repay = Math.round(grant * LOAN_REPAY_MULT);
+      points += grant;
+      loanDebt += repay;
+      lastPtsShown = -999999;
+      audio.deploy();
+      addPopup(player.x, player.y - 46, `💳 战地军费借贷 +${grant} 分（下回合 1.5倍返还 -${repay} · 累计待还 -${loanDebt}）`, '#38bdf8');
+      updateHUD();
+    }
+
+    function settleLoanDebtForNextRound(px = null, py = null) {
+      if (loanDebt <= 0) return 0;
+      const due = loanDebt;
+      loanDebt = 0;
+      points -= due; // Intentionally allows negative balance to enforce 1.5x repayment & Tier-1 penalty!
+      lastPtsShown = -999999;
+      const rx = px !== null ? px : (player ? player.x : WORLD_W / 2);
+      const ry = py !== null ? py : (player ? player.y : WORLD_H / 2);
+      if (points < 0) {
+        audio.siren();
+        shake = Math.max(shake, 0.45);
+        addPopup(rx, ry - 60, `🚨 下回合 1.5倍还贷 -${due} 分 → 赤字 ${points} 分！已触发【负分一等惩罚】且禁止继续借贷！`, '#fb7185');
+      } else {
+        addPopup(rx, ry - 52, `💸 下回合 1.5倍自动还贷：已扣除 ${due} 积分（剩余 ${points} 分）`, '#fbbf24');
+      }
+      return due;
     }
 
     function changeTickets(delta, x = null, y = null, label = null) {
@@ -3723,6 +3783,7 @@
       totalKills = 0;
       totalPtsEarned = 0;
       points = getDiff().startPts;
+      loanDebt = 0;
       tickets = getDiff().startTickets;
       unlockedVehs = new Set(['mbt', 'ifv', 'td', 'heavy']);
       const pickedVeh = VEHICLES[selectedVehIdx];
@@ -3742,6 +3803,7 @@
     }
 
     function transitionToNextAct(nextMapIdx, carryBonusPts = 450, carryBonusTickets = 8, isFromAscension = false) {
+      const pendingDebt = loanDebt;
       const keepPts = Math.min(MAX_POINTS, points + carryBonusPts);
       const keepTickets = tickets + carryBonusTickets;
       const keepKills = totalKills;
@@ -3749,9 +3811,11 @@
       selectedMapIdx = nextMapIdx;
       startStage(1, true);
       points = keepPts;
+      loanDebt = pendingDebt;
       tickets = keepTickets;
       totalKills = keepKills;
       totalPtsEarned = keepEarned;
+      if (loanDebt > 0) settleLoanDebtForNextRound(WORLD_W / 2, player ? player.y : WORLD_H - 180);
       if (nextMapIdx === 4) {
         bridgeState.restTimer = isFromAscension ? 20.0 : 8.0;
         addPopup(WORLD_W / 2, 2080, isFromAscension
@@ -3778,6 +3842,8 @@
             apocResetNotice = true;
           }
         }
+      } else if (num > 1 && loanDebt > 0) {
+        settleLoanDebtForNextRound(WORLD_W / 2, player ? player.y : WORLD_H * 0.6);
       }
 
       if (fullReset) {
@@ -5437,10 +5503,11 @@
       if (player.spawnShield > 0) player.spawnShield = Math.max(0, player.spawnShield - dt);
       if (player.reloadTimer > 0) player.reloadTimer = Math.max(0, player.reloadTimer - dt);
       if (player.recoil > 0) player.recoil = Math.max(0, player.recoil - dt * 28);
-      if (player.repairCd > 0) player.repairCd = Math.max(0, player.repairCd - dt);
-      if (player.smokeCd > 0) player.smokeCd = Math.max(0, player.smokeCd - dt);
-      if (player.missileCd > 0) player.missileCd = Math.max(0, player.missileCd - dt);
-      if (player.apsCd > 0) player.apsCd = Math.max(0, player.apsCd - dt);
+      const cdDt = isInDebtPenalty() ? dt * 0.75 : dt; // Tier-1 negative-fund penalty: -25% active skill cooldown recovery
+      if (player.repairCd > 0) player.repairCd = Math.max(0, player.repairCd - cdDt);
+      if (player.smokeCd > 0) player.smokeCd = Math.max(0, player.smokeCd - cdDt);
+      if (player.missileCd > 0) player.missileCd = Math.max(0, player.missileCd - cdDt);
+      if (player.apsCd > 0) player.apsCd = Math.max(0, player.apsCd - cdDt);
       if (player.autoApsCdL > 0) player.autoApsCdL = Math.max(0, player.autoApsCdL - dt);
       if (player.autoApsCdR > 0) player.autoApsCdR = Math.max(0, player.autoApsCdR - dt);
       if (player.shoulderPodCd > 0) player.shoulderPodCd = Math.max(0, player.shoulderPodCd - dt);
@@ -9786,6 +9853,11 @@
     function drawScreenWarnings() {
       if (!player) return;
       const badges = [];
+      if (isInDebtPenalty()) {
+        badges.push({ text: `🚨 负分一等惩罚 (${points}分)：移速-15% · 装填+25% · 冷却-25% · 禁借贷`, bg: 'rgba(153,27,27,0.94)', fg: '#fde047' });
+      } else if (loanDebt > 0) {
+        badges.push({ text: `💳 战地借贷待还：下回合自动 1.5倍扣除 -${loanDebt} 积分`, bg: 'rgba(12,74,110,0.88)', fg: '#7dd3fc' });
+      }
       if (isBreakthrough()) {
         const secIdx = stageNum - 1;
         const secDef = getMap().sectors[secIdx];
@@ -10058,7 +10130,7 @@
 
       hudTickets.textContent = `${tickets}票`;
       hudTickets.className = tickets > 6 ? 'text-[var(--success)] font-mono' : (tickets > 3 ? 'text-[var(--warning)] font-mono' : 'text-[var(--error)] font-mono');
-      hudPts.textContent = `${points}/${MAX_POINTS}`;
+      renderHudPts();
       hudAllies.textContent = anchors > 0 ? `${anchors}(可复活)` : '0(无复活)';
       hudAllies.className = anchors > 0 ? 'text-[var(--success)] font-mono' : 'text-[var(--error)] font-mono';
 
@@ -10122,11 +10194,24 @@
       }
     }
 
-    let lastPtsShown = -1;
-    function updateHUDLight() {
-      if (points !== lastPtsShown) {
-        lastPtsShown = points;
+    function renderHudPts() {
+      if (points < 0) {
+        hudPts.textContent = `${points}/${MAX_POINTS} [赤字惩罚]`;
+        hudPts.className = 'text-rose-400 font-mono font-bold cursor-pointer';
+      } else if (loanDebt > 0) {
+        hudPts.textContent = `${points}/${MAX_POINTS} (待还-${loanDebt})`;
+        hudPts.className = 'text-sky-300 font-mono cursor-pointer';
+      } else {
         hudPts.textContent = `${points}/${MAX_POINTS}`;
+        hudPts.className = 'text-[var(--warning)] font-mono cursor-pointer';
+      }
+      hudPts.title = '战地借贷 [Shift + +]：正常状态可借 +100 积分，下回合 1.5倍返还(-150)；负分禁止继续借贷并触发一等惩罚';
+    }
+    function updateHUDLight() {
+      if (points !== lastPtsShown || loanDebt !== lastDebtShown) {
+        lastPtsShown = points;
+        lastDebtShown = loanDebt;
+        renderHudPts();
       }
       updateDeployButtonStates();
     }
@@ -10282,6 +10367,10 @@
         else if (e.code === 'KeyB') deploySupport('behemoth');
         else if (e.code === 'KeyX') deploySupport('train');
         else if (e.code === 'KeyL') triggerUnstuck();
+        else if (e.shiftKey && (e.code === 'Equal' || e.key === '+' || e.code === 'NumpadAdd')) {
+          e.preventDefault();
+          triggerFieldLoan();
+        }
       }
     });
 
@@ -10434,6 +10523,7 @@
     });
     btnUnstuck.addEventListener('click', () => { audio.unlock(); triggerUnstuck(); });
     btnStuckFloat.addEventListener('click', () => { audio.unlock(); triggerUnstuck(); });
+    if (hudPts) hudPts.addEventListener('click', () => { audio.unlock(); triggerFieldLoan(); });
     btnDeploy.addEventListener('click', () => { audio.unlock(); startCampaign(); });
     btnHangar.addEventListener('click', () => openHangar());
     btnPauseHangar.addEventListener('click', () => openHangar());
