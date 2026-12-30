@@ -636,7 +636,7 @@
         <span class="inline-flex items-center gap-1.5 font-semibold text-[var(--foreground)]">
           <span class="inline-block w-2.5 h-2.5 rounded-sm bg-[var(--primary)]"></span>
           <span id="hud-wave">战前整备车库</span>
-          <span id="hud-ver-badge" class="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-mono text-[10px]">v1.4</span>
+          <span id="hud-ver-badge" class="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-mono text-[10px]">v1.4.1</span>
         </span>
         <span class="text-[var(--muted-foreground)]">兵力 <strong id="hud-tickets" class="text-[var(--success)] font-mono">16票</strong></span>
         <span class="text-[var(--muted-foreground)]">积分 <strong id="hud-pts" class="text-[var(--warning)] font-mono">150</strong></span>
@@ -669,7 +669,7 @@
           class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-[var(--foreground)] text-xs cursor-pointer transition-colors">
           触控盘
         </button>
-        <button id="btn-unstuck" type="button" title="脱离卡死 [L]：连续 5 秒无法移动时可传回当前战区默认出生点（60秒冷却；本图累计第3次起清空全部友军与积分）"
+        <button id="btn-unstuck" type="button" title="脱离卡死 [L]：物理嵌墙立即生效，或受阻满 3 秒传回战区默认出生点（60秒冷却；本图累计第3次起清空全部友军与积分）"
           class="px-2 py-0.5 rounded border border-cyan-400/50 bg-[var(--card)] hover:bg-[var(--secondary)] text-cyan-300 text-xs cursor-pointer transition-colors">
           脱离卡死 [L]
         </button>
@@ -810,12 +810,12 @@
       <!-- Version Stamp & Update Notes Strip (Always Visible in Hangar!) -->
       <div class="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-md border border-emerald-500/35 bg-emerald-950/30 text-[11px] leading-snug">
         <div class="flex items-center gap-2 flex-wrap">
-          <span class="px-1.5 py-0.5 rounded bg-emerald-500/25 border border-emerald-400/60 text-emerald-300 font-mono font-bold">当前版本 v1.4</span>
-          <span class="text-slate-200 font-semibold">联合战役 · 防卡死脱障与天启平衡版</span>
-          <span class="text-slate-400 font-mono">2026.12.29</span>
+          <span class="px-1.5 py-0.5 rounded bg-emerald-500/25 border border-emerald-400/60 text-emerald-300 font-mono font-bold">当前版本 v1.4.1</span>
+          <span class="text-slate-200 font-semibold">联合战役 · 脱卡秒响防卡死修复版</span>
+          <span class="text-slate-400 font-mono">2026.12.30</span>
         </div>
         <div class="text-slate-300">
-          更新：① 修复复活卡进障碍物与圆心嵌入死锁，新增安全复活环形选点 ② 新增「脱离卡死 [L]」：原地无法移动满 5 秒可传回战区出生点（60秒冷却；前 2 次友军位置与积分不变，本图第 3 次起清空全部友军与积分）③ 天启坦克升阶门槛提至 1000 分且无额外赠品，常规图第 3 阶段+/跨海大桥爆破车被毁警戒后解锁，进入新图第 1 阶段自动清除并恢复 99A 主坦；小幅强化烈焰双管重坦衔接梯队！
+          更新：① 修复「脱离卡死 [L]」夹缝微晃重置计时与点击按钮夺取焦点的问题：物理嵌墙立即生效、受阻检测缩短至 3 秒且放宽防晃动半径，传送后自动清理出生点拥堵单位并归还画布焦点 ② 升级 `resolveGroundMove` 为三轮多墙拐角防卡死松弛解算，杜绝 L 型墙角/夹击卡死 ③ 保留 v1.4 60秒冷却、第3次清空友军与积分惩罚及天启/双管重坦平衡！
         </div>
       </div>
     </div>
@@ -2078,7 +2078,7 @@
     let cheatTriggerLog = [];
     const CHEAT_WINDOW_SEC = 5.0;
     const CHEAT_WINDOW_MAX = 10;
-    const UNSTUCK_STUCK_SEC = 5.0;
+    const UNSTUCK_STUCK_SEC = 3.0;
     const UNSTUCK_CD_SEC = 60.0;
     const UNSTUCK_PENALTY_USES = 3;
     let unstuckCd = 0;
@@ -4195,17 +4195,21 @@
     }
 
     function triggerUnstuck() {
+      if (btnUnstuck) btnUnstuck.blur();
+      if (btnStuckFloat) btnStuckFloat.blur();
+      if (canvas && canvas.focus) canvas.focus();
       if (state !== 'playing' || !player || player.hp <= 0) return;
       if (unstuckCd > 0) {
         audio.warnBeep();
         addPopup(player.x, player.y - 42, `⏳ 脱离卡死冷却中：还剩 ${Math.ceil(unstuckCd)} 秒`, '#fbbf24');
         return;
       }
-      if ((player.stuckTimer || 0) < UNSTUCK_STUCK_SEC) {
+      const trappedNow = isUnitPhysicallyTrapped(player);
+      if (!trappedNow && (player.stuckTimer || 0) < UNSTUCK_STUCK_SEC) {
         audio.warnBeep();
         const msg = (player.stuckTimer || 0) > 0.2
-          ? `⚠ 卡死检测中 (${player.stuckTimer.toFixed(1)}s / ${UNSTUCK_STUCK_SEC.toFixed(1)}s)，请持续尝试移动满 5 秒`
-          : '⚠ 需连续 5 秒无法移动方可脱离卡死（防止前线滥用）';
+          ? `⚠ 卡死检测中 (${player.stuckTimer.toFixed(1)}s / ${UNSTUCK_STUCK_SEC.toFixed(1)}s)，请持续尝试移动满 ${UNSTUCK_STUCK_SEC.toFixed(0)} 秒`
+          : `⚠ 需受阻满 ${UNSTUCK_STUCK_SEC.toFixed(0)} 秒（或物理嵌墙）方可脱离卡死`;
         addPopup(player.x, player.y - 42, msg, '#fbbf24');
         return;
       }
@@ -4213,6 +4217,23 @@
       const dst = getCurrentSectorDefaultSpawn(player.radius, player);
       mapUnstuckUses += 1;
       unstuckCd = UNSTUCK_CD_SEC;
+      pendingClickFire = 0;
+
+      // Clear any non-train ground units crowding the safe spawn point so player never lands wedged
+      for (const other of [...allies, ...enemies]) {
+        if (!other || other.hp <= 0 || other.isAir || other.isNaval) continue;
+        if (other.kind === 'ally_train' || other.kind === 'enemy_train' || other.kind === 'fort_turret') continue;
+        const dx = other.x - dst.x, dy = other.y - dst.y;
+        const d = Math.hypot(dx, dy);
+        const minD = player.radius + (other.radius || 22) + 8;
+        if (d < minD) {
+          const ang = d > 0.001 ? Math.atan2(dy, dx) : Math.PI / 2;
+          const ox = dst.x + Math.cos(ang) * (minD + 6);
+          const oy = dst.y + Math.sin(ang) * (minD + 6);
+          resolveGroundMove(other, ox, oy);
+        }
+      }
+
       player.x = dst.x;
       player.y = dst.y;
       player.hullAngle = -Math.PI / 2;
@@ -4222,7 +4243,15 @@
       player.stuckAnchorX = dst.x;
       player.stuckAnchorY = dst.y;
       player.spawnShield = Math.max(player.spawnShield || 0, 1.5);
-      resolveGroundMove(player, dst.x, dst.y);
+      // Verify clean obstacle clearance without allowing unit collisions to shove player back into a wall
+      for (let pass = 0; pass < 3; pass++) {
+        for (const o of obstacles) {
+          if (circleRectHit(player.x, player.y, player.radius, o)) {
+            const p = pushOutOfRect(player.x, player.y, player.radius, o);
+            player.x = p.x; player.y = p.y;
+          }
+        }
+      }
       player.stuckAnchorX = player.x;
       player.stuckAnchorY = player.y;
       snapCameraToPlayer();
@@ -4732,34 +4761,40 @@
       nx = clamp(nx, r + 10, WORLD_W - r - 10);
       ny = clamp(ny, minYBound, WORLD_H - r - 10);
 
-      for (const o of obstacles) {
-        if (circleRectHit(nx, ny, r, o)) {
-          // Behemoths & Player Apocalypse Tank crush destructible brick walls on contact (NOT fortified highwalls!)
-          if ((unit.kind === 'behemoth' || unit.kind === 'enemy_behemoth' || (unit.isPlayer && unit.veh && unit.veh.isPlayerBehemoth)) && o.dest && o.type === 'brick') {
-            o.hp = 0;
-            spawnExplosion(o.x + o.w / 2, o.y + o.h / 2, 34);
-            obstacles.splice(obstacles.indexOf(o), 1);
-            continue;
-          }
-          const pushed = pushOutOfRect(nx, ny, r, o);
-          nx = pushed.x;
-          ny = pushed.y;
-        }
-      }
-
-      // Stronghold solid bases
-      for (const sh of strongholds) {
-        if (sh.hp <= 0) continue;
-        const dx = nx - sh.x, dy = ny - sh.y, d = Math.hypot(dx, dy);
-        const minD = r + sh.radius + 2;
-        if (d < minD) {
-          if (d > 0.001) {
-            nx += (dx / d) * (minD - d);
-            ny += (dy / d) * (minD - d);
-          } else {
-            ny = sh.y + minD;
+      const prevX = unit.x, prevY = unit.y;
+      for (let pass = 0; pass < 3; pass++) {
+        let hitAny = false;
+        for (let oi = obstacles.length - 1; oi >= 0; oi--) {
+          const o = obstacles[oi];
+          if (circleRectHit(nx, ny, r, o)) {
+            // Behemoths & Player Apocalypse Tank crush destructible brick walls on contact (NOT fortified highwalls!)
+            if ((unit.kind === 'behemoth' || unit.kind === 'enemy_behemoth' || (unit.isPlayer && unit.veh && unit.veh.isPlayerBehemoth)) && o.dest && o.type === 'brick') {
+              o.hp = 0;
+              spawnExplosion(o.x + o.w / 2, o.y + o.h / 2, 34);
+              obstacles.splice(oi, 1);
+              continue;
+            }
+            const pushed = pushOutOfRect(nx, ny, r, o);
+            nx = pushed.x;
+            ny = pushed.y;
+            hitAny = true;
           }
         }
+        for (const sh of strongholds) {
+          if (sh.hp <= 0) continue;
+          const dx = nx - sh.x, dy = ny - sh.y, d = Math.hypot(dx, dy);
+          const minD = r + sh.radius + 2;
+          if (d < minD) {
+            if (d > 0.001) {
+              nx += (dx / d) * (minD - d);
+              ny += (dy / d) * (minD - d);
+            } else {
+              ny = sh.y + minD;
+            }
+            hitAny = true;
+          }
+        }
+        if (!hitAny) break;
       }
 
       const groundUnits = [player, ...allies, ...enemies].filter(u => u && u !== unit && u.hp > 0 && !u.isAir && !u.isNaval);
@@ -4793,14 +4828,23 @@
           }
         }
       }
-      // Safety post-separation pass: guarantee no unit/train shove can ever trap a tank inside a cliff or wall!
+      // Safety post-separation pass: 3-pass relaxation guarantees no unit/train shove can ever trap a tank in an L-corner!
       if (pushedByUnit) {
-        for (const o of obstacles) {
-          if (circleRectHit(nx, ny, r, o)) {
-            const pushed = pushOutOfRect(nx, ny, r, o);
-            nx = pushed.x;
-            ny = pushed.y;
+        for (let pass = 0; pass < 3; pass++) {
+          let hitAny = false;
+          for (const o of obstacles) {
+            if (circleRectHit(nx, ny, r, o)) {
+              const pushed = pushOutOfRect(nx, ny, r, o);
+              nx = pushed.x;
+              ny = pushed.y;
+              hitAny = true;
+            }
           }
+          if (!hitAny) break;
+        }
+        // If pinched in an impossible gap, revert cleanly to last free position rather than embedding in a wall
+        if (obstacles.some(o => circleRectHit(nx, ny, Math.max(4, r - 2), o)) && !obstacles.some(o => circleRectHit(prevX, prevY, Math.max(4, r - 2), o))) {
+          nx = prevX; ny = prevY;
         }
       }
       unit.x = clamp(nx, r + 10, WORLD_W - r - 10);
@@ -5504,25 +5548,33 @@
       player.treadPhase += Math.abs(moveDist) * 0.25;
       tickUnitMods(player, dt);
 
-      // 5-second stuck detection for anti-abuse Unstuck button (only counts when trying to move or physically trapped)
-      const hasMoveInput = Boolean(up || down || left || right);
+      // 3-second stuck detection for anti-abuse Unstuck button (instant when physically embedded; pocket-wiggle tolerant!)
+      const hasTouchMove = Boolean(touchKeys.up || touchKeys.down || touchKeys.left || touchKeys.right);
+      const hasMoveInput = (driveMode === 'hull' && !hasTouchMove)
+        ? Boolean(up || down)
+        : Boolean(up || down || left || right);
       const trappedNow = isUnitPhysicallyTrapped(player);
+      const escapeDist = Math.max(28, (player.radius || 22) * 1.15);
       const movedFromAnchor = dist(player.x, player.y, player.stuckAnchorX || player.x, player.stuckAnchorY || player.y);
-      if (movedFromAnchor > 14) {
+      if (trappedNow) {
+        // Physically intersecting an obstacle/stronghold -> instant ready for [L] unstuck!
+        player.stuckTimer = UNSTUCK_STUCK_SEC;
+        player.stuckGraceTimer = 2.0;
+      } else if (movedFromAnchor > escapeDist) {
         player.stuckTimer = 0;
         player.stuckGraceTimer = 0;
         player.stuckAnchorX = player.x;
         player.stuckAnchorY = player.y;
-      } else if (hasMoveInput || trappedNow) {
+      } else if (hasMoveInput) {
         player.stuckTimer = Math.min(UNSTUCK_STUCK_SEC, (player.stuckTimer || 0) + dt);
-        player.stuckGraceTimer = 1.6;
+        player.stuckGraceTimer = 1.8;
       } else if ((player.stuckTimer || 0) >= UNSTUCK_STUCK_SEC) {
-        // Keep ready state until player actually moves >14px so releasing keys to click button works smoothly
+        // Keep ready state until player actually moves out of pocket so releasing keys to click button works smoothly
         player.stuckTimer = UNSTUCK_STUCK_SEC;
       } else if ((player.stuckGraceTimer || 0) > 0) {
         player.stuckGraceTimer = Math.max(0, player.stuckGraceTimer - dt);
       } else {
-        player.stuckTimer = Math.max(0, (player.stuckTimer || 0) - dt * 2.5);
+        player.stuckTimer = Math.max(0, (player.stuckTimer || 0) - dt * 2.0);
       }
 
       const manualLeft = keys['KeyZ'] || keys['Comma'] || touchKeys.tleft;
@@ -10047,7 +10099,8 @@
       const nextIsPenalty = (mapUnstuckUses + 1) >= UNSTUCK_PENALTY_USES;
       const cdCeil = Math.ceil(unstuckCd);
       const st = inPlay ? (player.stuckTimer || 0) : 0;
-      const ready = inPlay && unstuckCd <= 0 && st >= UNSTUCK_STUCK_SEC;
+      const trappedNow = inPlay && isUnitPhysicallyTrapped(player);
+      const ready = inPlay && unstuckCd <= 0 && (trappedNow || st >= UNSTUCK_STUCK_SEC);
       const detecting = inPlay && unstuckCd <= 0 && !ready && st >= 0.25;
       const uiKey = `${state}|${cdCeil > 0 ? cdCeil : 0}|${ready ? 1 : 0}|${detecting ? st.toFixed(1) : 0}|${mapUnstuckUses}`;
       if (uiKey === lastUnstuckUiKey) return;
@@ -10076,7 +10129,7 @@
           ? 'absolute bottom-12 left-1/2 -translate-x-1/2 z-30 px-4 py-1.5 rounded-full bg-rose-600/95 hover:bg-rose-500 border border-rose-300 text-white font-semibold text-xs shadow-lg cursor-pointer transition-all'
           : 'absolute bottom-12 left-1/2 -translate-x-1/2 z-30 px-4 py-1.5 rounded-full bg-cyan-600/95 hover:bg-cyan-500 border border-cyan-300 text-white font-semibold text-xs shadow-lg cursor-pointer transition-all';
       } else if (detecting) {
-        btnUnstuck.textContent = `卡死 ${st.toFixed(1)}/5s`;
+        btnUnstuck.textContent = `卡死 ${st.toFixed(1)}/${UNSTUCK_STUCK_SEC.toFixed(0)}s`;
         btnUnstuck.className = 'px-2 py-0.5 rounded border border-amber-400 bg-amber-500/25 text-amber-300 text-xs cursor-pointer transition-colors';
         btnStuckFloat.classList.add('hidden');
       } else {
@@ -10086,7 +10139,7 @@
           : 'px-2 py-0.5 rounded border border-cyan-400/50 bg-[var(--card)] hover:bg-[var(--secondary)] text-cyan-300 text-xs cursor-pointer transition-colors';
         btnStuckFloat.classList.add('hidden');
       }
-      btnUnstuck.title = `脱离卡死 [L]：连续 5 秒无法移动可传回当前战区默认出生点（60秒冷却；本图已用 ${mapUnstuckUses} 次，第 3 次起清空全部友军与积分）`;
+      btnUnstuck.title = `脱离卡死 [L]：物理嵌墙立即生效，或受阻满 ${UNSTUCK_STUCK_SEC.toFixed(0)} 秒可传回战区出生点（60秒冷却；本图已用 ${mapUnstuckUses} 次，第 3 次起清空全部友军与积分）`;
     }
 
     // ==================== INPUT BINDINGS ====================
