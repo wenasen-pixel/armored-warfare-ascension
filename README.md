@@ -1,11 +1,18 @@
-# 现代合成装甲战 · 攀升×红岸联合战役 (`v1.4.1` · Armored Warfare)
+# 现代合成装甲战 · 攀升×红岸联合战役 (`v1.5` · Armored Warfare)
 
-> **当前版本：`v1.4.1（脱卡秒响防卡死修复版 · 2026.12.30）`**
-> 零外部依赖（**纯单文件 HTML5 + 自研零依赖 WebGL 3D / Canvas 2D 双渲染引擎 + 内联零 CDN 样式**），车库界面与顶栏均带有醒目 `v1.4.1` 版本标识与更新说明，手机与电脑直开无黑屏。
+> **当前版本：`v1.5（五车爆破车队与20m正面引爆版 · 2026.12.30）`**
+> 零外部依赖（**纯单文件 HTML5 + 自研零依赖 WebGL 3D / Canvas 2D 双渲染引擎 + 内联零 CDN 样式**），车库界面与顶栏均带有醒目 `v1.5` 版本标识与更新说明，手机与电脑直开无黑屏。
 
 🎮 **在线试玩（手机 / 电脑直开，零外部 CDN 秒开）**：
-- **防缓存 `v1.4.1` 专属入口**：[https://wenasen-pixel.github.io/armored-warfare-ascension/v1.4.1.html](https://wenasen-pixel.github.io/armored-warfare-ascension/v1.4.1.html)
-- **主站入口**：[https://wenasen-pixel.github.io/armored-warfare-ascension/?v=1.4.1](https://wenasen-pixel.github.io/armored-warfare-ascension/?v=1.4.1)
+- **防缓存 `v1.5` 专属入口**：[https://wenasen-pixel.github.io/armored-warfare-ascension/v1.5.html](https://wenasen-pixel.github.io/armored-warfare-ascension/v1.5.html)
+- **主站入口**：[https://wenasen-pixel.github.io/armored-warfare-ascension/?v=1.5](https://wenasen-pixel.github.io/armored-warfare-ascension/?v=1.5)
+
+### v1.5 跨海大桥五车爆破车队 & 正面 20m 引爆重构
+- **修复抵门不引爆数学死区**：原石门碰撞圆把爆破车挡在 `y ≥ 544` 而触发线为 `y ≤ 536`（差 8px，导致必须侧挤贴门才引爆）。现升级为**全宽 460px 石门正面 20 米抵近判定**（`isDemoTruckAtStoneGate`），爆破车车头正常直抵石门即自动开启 2.4 秒聚能引爆。
+- **5 辆轻甲爆破车队 + 3 辆引爆破门**：
+  - 每次出动 **5 辆**分道梯队爆破工程车（`#1~#5`），单车血量下调至 **980 HP / 360 甲**，护送时按 `[Q]` 可联动群体抢修附近全部爆破车。
+  - **每辆成功引爆**剥离石门 40% 外甲并造成 **35% 最大血量爆破重创**（可与玩家主炮、巡航导弹、炮击火力直接叠加），**累计引爆 3 辆直接彻底炸碎重型峡谷石门**并直通第三幕红岸基地！
+  - **车队失利警戒**：当已爆数 + 存活数不足 3 辆（折损 ≥ 3 辆）时，立即触发堡垒红色警戒、开放天启坦克 1000 分升阶，并引来第 2 艘 `055-II` 驱逐舰近海阻挠（剩余幸存爆破车仍会继续冲门协同爆破）。
 
 ### v1.4.1 脱离卡死（脱卡）机制与多墙拐角卡死专项修复
 - **物理嵌墙即时脱卡 + 夹缝防微晃重置**：
