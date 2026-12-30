@@ -626,6 +626,94 @@
     #app-root:fullscreen #touch-controls.touch-visible > * {
       pointer-events: auto;
     }
+    /* v1.8 Non-Scrolling Sequential Cinematic Tribute & Neon-Green Pulsing Victory Finale */
+    @keyframes cinFadeUp {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes victoryGreenPulse {
+      0%, 100% {
+        color: #4ade80;
+        text-shadow: 0 0 18px rgba(74, 222, 128, 0.92), 0 0 46px rgba(34, 197, 94, 0.72), 0 0 90px rgba(16, 185, 129, 0.55);
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        color: #bbf7d0;
+        text-shadow: 0 0 32px rgba(134, 239, 172, 1), 0 0 74px rgba(74, 222, 128, 0.95), 0 0 130px rgba(16, 185, 129, 0.85);
+        transform: scale(1.06);
+        opacity: 0.84;
+      }
+    }
+    .cin-scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 750ms ease;
+    }
+    .cin-scene.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .cin-card {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 550ms ease, transform 550ms ease;
+    }
+    .cin-card.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .victory-green-title {
+      font-size: clamp(3.4rem, 9vw, 6.2rem);
+      font-weight: 900;
+      letter-spacing: 0.42em;
+      padding-left: 0.42em;
+      line-height: 1.1;
+      animation: victoryGreenPulse 1.35s ease-in-out infinite;
+    }
+    /* Offline utility rules for v1.8 cinematic theater */
+    .z-50 { z-index: 50; }
+    .select-none { user-select: none; -webkit-user-select: none; }
+    .right-3 { right: 0.75rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mt-4 { margin-top: 1rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .max-w-\[680px\] { max-width: 680px; }
+    .text-right { text-align: right; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+    .text-emerald-200 { color: #a7f3d0; }
+    .text-emerald-300 { color: #6ee7b7; }
+    .text-rose-400 { color: #fb7185; }
+    .bg-slate-950\/95 { background-color: rgba(2, 6, 23, 0.95); }
+    .bg-emerald-950\/35 { background-color: rgba(2, 44, 34, 0.48); }
+    .bg-rose-950\/35 { background-color: rgba(76, 5, 25, 0.48); }
+    .border-emerald-400\/40 { border-color: rgba(52, 211, 153, 0.40); }
+    .border-emerald-400\/50 { border-color: rgba(52, 211, 153, 0.50); }
+    .border-rose-500\/45 { border-color: rgba(244, 63, 94, 0.45); }
+    .hover\:bg-emerald-400:hover { background-color: #34d399; }
+    .hover\:bg-emerald-500\/30:hover { background-color: rgba(16, 185, 129, 0.30); }
+    .hover\:bg-slate-700:hover { background-color: #334155; }
+    .hover\:bg-slate-800:hover { background-color: #1e293b; }
+    @media (min-width: 640px) {
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+      .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+      .sm\:text-5xl { font-size: 3rem; line-height: 1.15; }
+    }
   </style>
 </head>
 <body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0">
@@ -637,7 +725,7 @@
         <span class="inline-flex items-center gap-1.5 font-semibold text-[var(--foreground)]">
           <span class="inline-block w-2.5 h-2.5 rounded-sm bg-[var(--primary)]"></span>
           <span id="hud-wave">战前整备车库</span>
-          <span id="hud-ver-badge" class="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-mono text-[10px]">v1.7</span>
+          <span id="hud-ver-badge" class="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-mono text-[10px]">v1.8</span>
         </span>
         <span class="text-[var(--muted-foreground)]">兵力 <strong id="hud-tickets" class="text-[var(--success)] font-mono">16票</strong></span>
         <span class="text-[var(--muted-foreground)]">积分 <strong id="hud-pts" class="text-[var(--warning)] font-mono">150</strong></span>
@@ -792,7 +880,8 @@
       <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[var(--card-border)]">
         <div class="flex items-center gap-1.5 flex-wrap">
           <span class="text-[var(--muted-foreground)]">模式/战场:</span>
-          <button type="button" data-map="grand" class="map-opt px-2.5 py-1 rounded border text-xs cursor-pointer transition-colors">★ 联合战役 (攀升→大桥→红岸)</button>
+          <button type="button" data-map="grand" class="map-opt px-2.5 py-1 rounded border text-xs cursor-pointer transition-colors">★ 完整联合战役 (四幕含大撤退)</button>
+          <button type="button" data-map="evac" class="map-opt px-2.5 py-1 rounded border text-xs cursor-pointer transition-colors">🚨 第四幕 · 红岸全军大撤退</button>
           <button type="button" data-map="4" class="map-opt px-2.5 py-1 rounded border text-xs cursor-pointer transition-colors">🌉 跨海大桥 · 石门爆破</button>
           <button type="button" data-map="0" class="map-opt px-2.5 py-1 rounded border text-xs cursor-pointer transition-colors">攀升 · 海陆攻防</button>
           <button type="button" data-map="3" class="map-opt px-2.5 py-1 rounded border text-xs cursor-pointer transition-colors">红岸基地 · 雷达峰</button>
@@ -811,12 +900,12 @@
       <!-- Version Stamp & Update Notes Strip (Always Visible in Hangar!) -->
       <div class="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-md border border-emerald-500/35 bg-emerald-950/30 text-[11px] leading-snug">
         <div class="flex items-center gap-2 flex-wrap">
-          <span class="px-1.5 py-0.5 rounded bg-emerald-500/25 border border-emerald-400/60 text-emerald-300 font-mono font-bold">当前版本 v1.7</span>
-          <span class="text-slate-200 font-semibold">联合战役 · 长跨海大桥·双栖海战·炮艇核爆版</span>
+          <span class="px-1.5 py-0.5 rounded bg-emerald-500/25 border border-emerald-400/60 text-emerald-300 font-mono font-bold">当前版本 v1.8</span>
+          <span class="text-slate-200 font-semibold">联合战役终章 · 技能实体化全军大撤退 · 01:30攻防转换版</span>
           <span class="text-slate-400 font-mono">2026.12.30</span>
         </div>
         <div class="text-slate-300">
-          更新：① 彻底修复 G1 重型石门两侧穿模（升级全宽 460×54 实心碰撞体）② 跨海大桥长度加倍至 2100m 跨度（4段断栏+修整期桥头封闭防偷清+三段分波伏击+敌军优先猎杀爆破车队）③ 新增海上单位「敌方高速导弹炮艇」与敌我「海陆双栖坦克」（车库可选 05式 两栖突击战车，可直接下海游泳绕袭海上单位并登岸）④ 新增战略支援「AC-130 空中炮艇机 [C]」与震撼级大范围清场秒杀大招「战略战术核爆 [N]」！
+          更新：① 新增第四幕「红岸全军大撤退」（红岸南撤→跨海长桥南渡→攀升01:30攻防转换坚守），6支技能连队各3辆实体车，全灭即禁用对应技能，段间存活满血不复活，保住≥3支触发非滚动战友鸣谢与霓虹绿「胜利」闪动终局 ② 跨海长桥减压：新增中段补给站，爆破车强化至1480血/560甲并加装车顶自卫反击机枪 ③ 05两栖定型为全地形反舰王牌（无视泥雪、海速+24%、水中自修、对舰+65%）④ AC-130 升级单目标精准锁定打击（机枪+机炮+空射巡航弹，呼叫580分，敌炮艇击沉赏240分；复活机制保持不变）！
         </div>
       </div>
     </div>
@@ -875,6 +964,53 @@
               回库改装
             </button>
           </div>
+        </div>
+
+        <!-- v1.8 Non-Scrolling Sequential Fade-In Cinematic Tribute & Pulsing Neon-Green Victory Finale -->
+        <div id="overlay-cinematic" class="hidden absolute inset-0 z-50 overflow-hidden bg-slate-950/95 backdrop-blur-sm select-none">
+          <!-- Scene 1: Extraction Complete Opener -->
+          <div id="cin-scene-1" class="cin-scene">
+            <div class="text-xs font-mono tracking-widest text-emerald-400 mb-2">OPERATION DAWN EXTRACTION · COMPLETE</div>
+            <div class="text-2xl sm:text-3xl font-bold text-white tracking-wider mb-2">联合战役终章 · 全军突围撤离完成</div>
+            <div class="text-xs sm:text-sm text-slate-300 font-mono">红岸基地 → 2100m 跨海长桥 → 攀升撤离点 · 01:30 攻防坚守告捷</div>
+          </div>
+
+          <!-- Scene 2: Sequential Fade-In Regiment Tribute Cards (NO Scrolling!) -->
+          <div id="cin-scene-2" class="cin-scene">
+            <div class="text-xs font-mono tracking-widest text-amber-300 mb-1">HONOR ROLL · 撤离战友连队鸣谢</div>
+            <div class="text-lg sm:text-xl font-bold text-white mb-3">谨以此役致敬每一支浴血护航的参战连队</div>
+            <div id="cin-tribute-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 w-full max-w-[680px]"></div>
+          </div>
+
+          <!-- Scene 3: Commander & You in Front of the Screen -->
+          <div id="cin-scene-3" class="cin-scene">
+            <div id="cin-cmd-line1" class="cin-card text-3xl sm:text-5xl font-bold text-white tracking-widest mb-4" style="letter-spacing:0.28em;padding-left:0.28em;text-shadow:0 0 28px rgba(250,204,21,0.55);">指 挥 官</div>
+            <div id="cin-cmd-line2" class="cin-card text-xl sm:text-3xl font-semibold text-sky-300 tracking-wider" style="letter-spacing:0.18em;padding-left:0.18em;text-shadow:0 0 22px rgba(56,189,248,0.65);">以及屏幕前的你</div>
+          </div>
+
+          <!-- Scene 4: Giant Neon-Green Pulsing "胜利" + Thematic Epilogue & Replay Controls -->
+          <div id="cin-scene-4" class="cin-scene">
+            <div class="victory-green-title">胜利</div>
+            <div id="cin-epilogue-1" class="cin-card mt-4 text-sm sm:text-base font-semibold text-emerald-200 tracking-wider">钢铁洪流跨海破壁，火线断后无畏归航</div>
+            <div id="cin-epilogue-2" class="cin-card mt-1.5 text-xs sm:text-sm text-slate-300">每一次坚守与护航，皆化作黎明破晓的荣光 · 感谢并肩作战！</div>
+            <div id="cin-final-stats" class="cin-card mt-3 px-3 py-1.5 rounded-md border border-emerald-400/40 bg-slate-900/85 text-xs font-mono text-slate-200"></div>
+            <div id="cin-final-actions" class="cin-card mt-4 flex items-center gap-2.5 flex-wrap justify-center">
+              <button id="btn-cin-replay" type="button" class="px-4 py-1.5 rounded-md text-xs border border-emerald-400/70 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 font-semibold cursor-pointer">
+                重播终局致敬
+              </button>
+              <button id="btn-cin-again" type="button" class="px-5 py-1.5 rounded-md text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 cursor-pointer">
+                再战联合战役 (Enter)
+              </button>
+              <button id="btn-cin-hangar" type="button" class="px-4 py-1.5 rounded-md text-xs border border-slate-500 bg-slate-800 hover:bg-slate-700 text-white cursor-pointer">
+                返回整备车库
+              </button>
+            </div>
+          </div>
+
+          <button id="btn-cin-skip" type="button"
+            class="absolute bottom-3 right-3 z-50 px-3 py-1 rounded border border-slate-600 bg-slate-900/85 hover:bg-slate-800 text-slate-300 text-xs font-mono cursor-pointer">
+            快进至终局 ⏭
+          </button>
         </div>
 
         <!-- Floating Field Refit Prompt (visible only inside an active Repair & Refit Station) -->
@@ -1079,11 +1215,11 @@
             <span id="cost-train" class="relative z-10 font-mono text-[var(--warning)] shrink-0">520</span>
           </button>
 
-          <button id="dep-gunship" type="button" title="呼叫「AC-130 幽灵空中炮艇机」：高空盘旋 28 秒，30mm 加特林清步兵/无人机 + 105mm 重炮轰击重甲与石门！(C)"
+          <button id="dep-gunship" type="button" title="呼叫「AC-130 幽灵空中炮艇机」：单目标精准锁定打击 30 秒，同步倾泻 25mm机枪 + 40mm重机炮 + 空射精准巡航导弹！(C)"
             class="skill-btn dep-btn touch-btn px-1.5 py-1 rounded border border-sky-400/70 bg-[var(--card)] hover:bg-[var(--secondary)] flex items-center justify-between gap-0.5 cursor-pointer">
             <div class="skill-cd-fill" id="cd-gunship" style="height:0%"></div>
             <span class="relative z-10 truncate"><strong class="font-mono text-sky-300">C</strong>炮艇机</span>
-            <span id="cost-gunship" class="relative z-10 font-mono text-[var(--warning)] shrink-0">460</span>
+            <span id="cost-gunship" class="relative z-10 font-mono text-[var(--warning)] shrink-0">580</span>
           </button>
 
           <button id="dep-nuke" type="button" title="呼叫「战略战术核爆」：3.2秒制导倒计时后白光震屏蘑菇云降临，460m 超大范围全方位秒杀常规敌军与高墙，重创 Boss/石门/驱逐舰！(N)"
@@ -1138,7 +1274,7 @@
       artillery: { baseCost: 300, scale: 0,   cd: 28, cap: 99, hardCap: 99 },
       behemoth:  { baseCost: 560, scale: 0,   cd: 65, cap: 1, hardCap: 1 },
       train:     { baseCost: 520, scale: 0,   cd: 60, cap: 1, hardCap: 1 },
-      gunship:   { baseCost: 460, scale: 0,   cd: 42, cap: 1, hardCap: 1 },
+      gunship:   { baseCost: 580, scale: 0,   cd: 44, cap: 1, hardCap: 1 },
       nuke:      { baseCost: 920, scale: 0,   cd: 75, cap: 99, hardCap: 99 },
     };
 
@@ -1209,13 +1345,13 @@
         color: '#475569', dark: '#1e293b', accent: '#cbd5e1', wheeled: false,
       },
       {
-        id: 'amphib', name: '05式 两栖突击战车', short: '05两栖', role: '海陆双栖', unlockCost: 0,
-        desc: '【海陆双栖】跨海落水不坠海，自带喷水推进可下海绕袭炮艇/驱逐舰并从岸边登岸！对海伤害+35%',
-        hp: 1120, armor: 360, speed: 186, turnSpeed: 3.1,
-        hullW: 50, hullH: 30, frontRed: 0.46, sideRed: 0.24, rearMult: 1.45,
-        dmgMult: 1.10, penBonus: 0.06, reloadMult: 0.90, capBonus: 1.35,
-        apsCharges: 4, skillCdMult: 0.85, twinShot: false, airDmgMult: 1.15, stealthLock: 1.0, subCdMult: 0.92,
-        isAmphibious: true, navalDmgMult: 1.35,
+        id: 'amphib', name: '05式 两栖突击战车', short: '05两栖', role: '全地形反舰', unlockCost: 0,
+        desc: '【全地形海陆王牌】无视泥雪减速、水陆两栖喷水推进(+24%海速/水中+35血秒)、对舰艇+65%重创、5发APS！',
+        hp: 1280, armor: 460, speed: 196, turnSpeed: 3.25,
+        hullW: 50, hullH: 30, frontRed: 0.56, sideRed: 0.28, rearMult: 1.40,
+        dmgMult: 1.15, penBonus: 0.08, reloadMult: 0.85, capBonus: 1.35,
+        apsCharges: 5, skillCdMult: 0.84, twinShot: false, airDmgMult: 1.20, stealthLock: 1.0, subCdMult: 0.88,
+        isAmphibious: true, ignoreMud: true, navalDmgMult: 1.65,
         color: '#0d9488', dark: '#115e59', accent: '#5eead4', wheeled: false,
       },
       {
@@ -1855,6 +1991,7 @@
         ],
         depots: [
           { id: 'BR-S', label: '南岸修整改装站', x: 300, y: 3130, r: 68, sector: 0 },
+          { id: 'BR-MID', label: '中段桥面补给站', x: 820, y: 1750, r: 92, sector: 0 },
           { id: 'BR-N', label: '桥北岸防改装站', x: 245, y: 635,  r: 64, sector: 0 },
         ],
       },
@@ -1911,18 +2048,18 @@
       },
       gunboat: {
         kind: 'enemy_gunboat', name: '敌高速导弹炮艇',
-        hp: 620, armor: 150, speed: 94, turnSpeed: 2.2,
-        hullW: 72, hullH: 26, frontRed: 0.25, sideRed: 0.14, rearMult: 1.35,
-        damage: 64, pen: 0.42, reload: 1.45, shellSpeed: 540, range: 640,
-        pts: 185, color: '#0369a1', dark: '#0c4a6e', accent: '#f43f5e',
+        hp: 520, armor: 140, speed: 88, turnSpeed: 2.2,
+        hullW: 72, hullH: 26, frontRed: 0.22, sideRed: 0.12, rearMult: 1.35,
+        damage: 56, pen: 0.38, reload: 1.65, shellSpeed: 520, range: 620,
+        pts: 240, color: '#0369a1', dark: '#0c4a6e', accent: '#f43f5e',
         hasMissile: true, isAir: false, isNaval: true,
       },
       amphib: {
         kind: 'tank', name: '敌海陆两栖突击车',
-        hp: 580, armor: 175, speed: 112, turnSpeed: 2.3,
-        hullW: 50, hullH: 30, frontRed: 0.42, sideRed: 0.20, rearMult: 1.50,
-        damage: 94, pen: 0.46, reload: 2.05, shellSpeed: 500, range: 520,
-        pts: 145, color: '#0f766e', dark: '#134e4a', accent: '#fb7185',
+        hp: 480, armor: 150, speed: 108, turnSpeed: 2.3,
+        hullW: 50, hullH: 30, frontRed: 0.38, sideRed: 0.18, rearMult: 1.50,
+        damage: 86, pen: 0.44, reload: 2.20, shellSpeed: 490, range: 500,
+        pts: 165, color: '#0f766e', dark: '#134e4a', accent: '#fb7185',
         hasMissile: false, isAir: false, isAmphibious: true,
       },
       heavy: {
@@ -2061,6 +2198,22 @@
     const respawnCountdownEl = document.getElementById('respawn-countdown');
     const overlayPause = document.getElementById('overlay-pause');
     const overlayResult = document.getElementById('overlay-result');
+    const overlayCinematic = document.getElementById('overlay-cinematic');
+    const cinScene1 = document.getElementById('cin-scene-1');
+    const cinScene2 = document.getElementById('cin-scene-2');
+    const cinScene3 = document.getElementById('cin-scene-3');
+    const cinScene4 = document.getElementById('cin-scene-4');
+    const cinTributeGrid = document.getElementById('cin-tribute-grid');
+    const cinCmdLine1 = document.getElementById('cin-cmd-line1');
+    const cinCmdLine2 = document.getElementById('cin-cmd-line2');
+    const cinEpilogue1 = document.getElementById('cin-epilogue-1');
+    const cinEpilogue2 = document.getElementById('cin-epilogue-2');
+    const cinFinalStats = document.getElementById('cin-final-stats');
+    const cinFinalActions = document.getElementById('cin-final-actions');
+    const btnCinSkip = document.getElementById('btn-cin-skip');
+    const btnCinReplay = document.getElementById('btn-cin-replay');
+    const btnCinAgain = document.getElementById('btn-cin-again');
+    const btnCinHangar = document.getElementById('btn-cin-hangar');
     const resBadge = document.getElementById('res-badge');
     const resTitle = document.getElementById('res-title');
     const resStats = document.getElementById('res-stats');
@@ -2163,7 +2316,55 @@
     let fortressAlert = false; // Fortress Red Alert state when citadel/core breached or comms triggered!
     let redCoastDUnlocked = false; // True ONLY when C-sector Comms Alarm triggers (or player manually opts into D-sector!)
     let dSectorJavelinTimer = 0;   // Periodic Red Coast counterattack Javelin barrage inside D-sector!
-    let grandCampaignActive = false; // Unified 3-Act Campaign: Ascension -> Rest + Cross-Sea Bridge -> Red Coast Base!
+    let grandCampaignActive = false; // Unified 4-Act Campaign: Ascension -> Bridge -> Red Coast -> Grand Evacuation!
+    let evacModeSelected = false;    // Hangar direct quick-launch into Act 4 Evacuation!
+    const EVAC_REGIMENTS = [
+      { id: 'engineer',  name: '第一工兵运输营', short: '工兵营', unitLabel: '工兵运输车', skills: ['turret', 'infantry'],      skillNames: '工事[5] / 步兵[6]',       color: '#38bdf8', dark: '#0c4a6e', accent: '#bae6fd', hp: 1080, armor: 340, speed: 78, total: 3 },
+      { id: 'armor',     name: '第七重装装甲旅', short: '装甲旅', unitLabel: '装甲指挥车', skills: ['ally', 'behemoth', 'train'], skillNames: '友坦[7] / 巨兽[B] / 列车[X]', color: '#22c55e', dark: '#14532d', accent: '#bbf7d0', hp: 1340, armor: 460, speed: 76, total: 3 },
+      { id: 'air',       name: '猎鹰航空支援大队', short: '航空队', unitLabel: '野战航指车', skills: ['heli', 'gunship'],         skillNames: '武直[8] / AC-130[C]',     color: '#c084fc', dark: '#3b0764', accent: '#e9d5ff', hp: 980,  armor: 300, speed: 80, total: 3 },
+      { id: 'artillery', name: '雷霆重炮连',     short: '重炮连', unitLabel: '自行火炮车', skills: ['artillery'],               skillNames: '155mm 炮兵齐射[G]',       color: '#f59e0b', dark: '#78350f', accent: '#fde68a', hp: 1040, armor: 320, speed: 76, total: 3 },
+      { id: 'missile',   name: '东风战略导弹连', short: '导弹连', unitLabel: '导弹发射车', skills: ['cruise', 'nuke'],          skillNames: '巡航弹[T] / 战略核爆[N]', color: '#f43f5e', dark: '#881337', accent: '#fecdd3', hp: 1000, armor: 320, speed: 78, total: 3 },
+      { id: 'demo',      name: '铁拳特种爆破连', short: '爆破连', unitLabel: '特种爆破车', skills: ['demo_aura'],               skillNames: '清障先锋 / 防线加固',     color: '#facc15', dark: '#713f12', accent: '#fef08a', hp: 1080, armor: 380, speed: 80, total: 3 },
+    ];
+    let evacState = {
+      active: false, leg: 0, holdoutTimer: 90.0, holdoutMax: 90.0,
+      regiments: {}, pursuitTimer: 2.8, waveCount: 0,
+      extractY: 2440, perimeter: null, minRegimentsRequired: 3,
+      milestone60: false, milestone40: false, milestone15: false,
+      failed: false, completed: false,
+    };
+    let cinematicTimers = [];
+    function initEvacRegiments() {
+      const m = {};
+      for (const r of EVAC_REGIMENTS) m[r.id] = { alive: r.total, total: r.total, extractedThisLeg: 0 };
+      return m;
+    }
+    function getLockedSupportRegiment(skillKey) {
+      if (!evacState.active) return null;
+      const reg = EVAC_REGIMENTS.find(r => r.skills.includes(skillKey));
+      if (!reg) return null;
+      const st = evacState.regiments[reg.id];
+      return (st && st.alive <= 0) ? reg : null;
+    }
+    function getSurvivingEvacRegiments() {
+      if (!evacState.active) return 0;
+      let c = 0;
+      for (const r of EVAC_REGIMENTS) {
+        if (evacState.regiments[r.id] && evacState.regiments[r.id].alive > 0) c += 1;
+      }
+      return c;
+    }
+    function getSurvivingEvacVehicles() {
+      if (!evacState.active) return 0;
+      let c = 0;
+      for (const r of EVAC_REGIMENTS) {
+        if (evacState.regiments[r.id]) c += Math.max(0, evacState.regiments[r.id].alive);
+      }
+      return c;
+    }
+    function hasDemoEscortBonus() {
+      return !!(evacState.active && evacState.regiments.demo && evacState.regiments.demo.alive > 0);
+    }
     const LOAN_GRANT_PTS = 100;
     const LOAN_REPAY_MULT = 1.5;
     let loanDebt = 0;
@@ -2409,6 +2610,7 @@
       return dist(px, py, cp.x, cp.y) <= cp.r;
     }
     function getActiveSectorMinY() {
+      if (evacState.active) return 0; // Full battlefield open during Act 4 Evacuation & Perimeter Holdout!
       if (!isBreakthrough()) return 0;
       const map = getMap();
       if (map.id === 'bridge_assault') return 0; // Full south shore -> bridge -> canyon stone gate open!
@@ -2424,6 +2626,7 @@
       return 0; // Sector 4 unlocks full coast down to seawall (seaY=230)
     }
     function getActiveSectorYBounds() {
+      if (evacState.active) return { minY: 0, maxY: WORLD_H, rallyY: evacState.leg === 3 ? 2120 : (evacState.extractY - 120) };
       const map = getMap();
       if (!isBreakthrough() || map.id === 'bridge_assault') return { minY: 0, maxY: WORLD_H, rallyY: map.id === 'bridge_assault' ? 620 : WORLD_H * 0.48 };
       if (map.id === 'redcoast') {
@@ -2448,7 +2651,8 @@
       let m = 1.0;
       const ter = !u.isAir ? getTerrainAt(u.x, u.y) : null;
       if (ter === 'road') m *= 1.16;
-      else if (ter === 'mud') m *= 0.72;
+      else if (ter === 'mud' && !(u.isPlayer && u.veh && u.veh.ignoreMud) && !u.isAmphibious) m *= 0.72;
+      if (u.isPlayer && u.veh && u.veh.isAmphibious && isUnitInBridgeSea(u)) m *= 1.24; // 05式 hydro-jet sea speed surge!
       if (!u.mods || (u.isPlayer && cheatMode)) return m;
       if (u.isPlayer && isInDebtPenalty()) m *= 0.85; // Tier-1 negative-fund penalty: -15% speed
       if (u.mods.engine > 0) m *= 0.62; // Engine hit: -38% speed
@@ -2927,7 +3131,12 @@
 
       mapButtons.forEach((b) => {
         const isGrandBtn = b.dataset.map === 'grand';
-        const active = isGrandBtn ? (grandCampaignActive && selectedMapIdx === 0) : (!grandCampaignActive && parseInt(b.dataset.map, 10) === selectedMapIdx);
+        const isEvacBtn = b.dataset.map === 'evac';
+        const active = isGrandBtn
+          ? (grandCampaignActive && !evacModeSelected && selectedMapIdx === 0)
+          : (isEvacBtn
+            ? evacModeSelected
+            : (!grandCampaignActive && !evacModeSelected && parseInt(b.dataset.map, 10) === selectedMapIdx));
         b.className = active
           ? 'map-opt px-2.5 py-1 rounded border text-xs cursor-pointer transition-colors bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-semibold'
           : 'map-opt px-2.5 py-1 rounded border text-xs cursor-pointer transition-colors bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]';
@@ -3003,6 +3212,9 @@
 
     function openHangar() {
       state = 'hangar';
+      evacState.active = false;
+      clearCinematicTimers();
+      if (overlayCinematic) overlayCinematic.classList.add('hidden');
       viewHangar.classList.remove('hidden');
       viewBattle.classList.add('hidden');
       overlayPause.classList.add('hidden');
@@ -3347,15 +3559,15 @@
     }
 
     function spawnDemoTruck() {
-      // Spawn a 5-truck staggered Demolition Convoy on the South Shore staging yard (y = 2960..3140)
-      const hpVal = Math.round(980 * (difficultyKey === 'easy' ? 1.25 : 1.0));
-      const arVal = Math.round(360 * (difficultyKey === 'easy' ? 1.20 : 1.0));
+      // Spawn a 5-truck staggered Demolition Convoy on the South Shore staging yard (v1.8 buffed armor/HP + roof auto self-defense MG!)
+      const hpVal = Math.round(1480 * (difficultyKey === 'easy' ? 1.25 : 1.0));
+      const arVal = Math.round(560 * (difficultyKey === 'easy' ? 1.20 : 1.0));
       const formation = [
-        { idx: 1, x: 820, y: 2965, laneX: 820, spd: 64 },
-        { idx: 2, x: 745, y: 3045, laneX: 730, spd: 62 },
-        { idx: 3, x: 895, y: 3045, laneX: 910, spd: 62 },
-        { idx: 4, x: 745, y: 3130, laneX: 775, spd: 60 },
-        { idx: 5, x: 895, y: 3130, laneX: 865, spd: 60 },
+        { idx: 1, x: 820, y: 2965, laneX: 820, spd: 76 },
+        { idx: 2, x: 745, y: 3045, laneX: 730, spd: 74 },
+        { idx: 3, x: 895, y: 3045, laneX: 910, spd: 74 },
+        { idx: 4, x: 745, y: 3130, laneX: 775, spd: 72 },
+        { idx: 5, x: 895, y: 3130, laneX: 865, spd: 72 },
       ];
       bridgeState.demoTotal = formation.length;
       bridgeState.demoNeeded = DEMO_CONVOY_NEEDED;
@@ -3367,6 +3579,8 @@
           convoyIdx: f.idx,
           laneTargetX: f.laneX,
           detonateTimer: 0,
+          mgCd: 0.25 + Math.random() * 0.2,
+          mgAngle: -Math.PI / 2,
           kind: 'demo_truck', side: 'friendly', name: `爆破车 #${f.idx}`,
           x: f.x, y: f.y, hullAngle: -Math.PI / 2, turretAngle: -Math.PI / 2,
           hp: hpVal, maxHp: hpVal, armor: arVal, maxArmor: arVal,
@@ -3420,27 +3634,21 @@
       if (getMap().id !== 'bridge_assault' || bridgeState.ambushStage >= waveNum) return;
       bridgeState.ambushStage = waveNum;
       if (waveNum === 1) {
-        enemySpawnQueue.push('infantry', 'scout', 'atgm', 'drone', 'mbt');
-        spawnSeaGunboat('east', 2180);
-        spawnSeaGunboat('west', 2020);
-        spawnEnemyAmphib('east', 2280);
-        addPopup(820, 2680, '🚨 南段伏击：敌方海上导弹炮艇与两栖突击车切入东西海道！保护爆破车队！', '#fb7185');
+        enemySpawnQueue.push('infantry', 'scout', 'mbt');
+        spawnSeaGunboat('east', 2220);
+        spawnEnemyAmphib('west', 2300);
+        addPopup(820, 2680, '🚨 南段伏击：东海道导弹炮艇与西侧两栖车逼近！爆破车队自卫机枪已开启！', '#fb7185');
       } else if (waveNum === 2) {
-        enemySpawnQueue.push('mbt', 'atgm', 'drone', 'heli', 'heavy');
-        spawnSeaGunboat('west', 1520);
-        spawnSeaGunboat('east', 1660);
-        spawnEnemyAmphib('west', 1680);
-        spawnEnemyAmphib('east', 1480);
+        enemySpawnQueue.push('mbt', 'atgm', 'drone');
+        spawnSeaGunboat('west', 1580);
+        spawnEnemyAmphib('east', 1620);
         audio.siren();
-        addPopup(820, 1980, '🚨 中段伏击：敌武直+反甲导弹+双侧海上炮艇包抄爆破车队！', '#fb7185');
+        addPopup(820, 1980, '🚨 中段伏击：敌反甲+无人机+西海道炮艇截击！中段桥面设有免费维修补给站！', '#fb7185');
       } else if (waveNum === 3) {
-        enemySpawnQueue.push('heavy', 'atgm', 'drone', 'heli', 'mbt', 'drone');
+        enemySpawnQueue.push('mbt', 'atgm', 'heli', 'heavy');
         spawnSeaGunboat('east', 1020);
-        spawnSeaGunboat('west', 1080);
-        spawnEnemyAmphib('west', 980);
-        spawnEnemyAmphib('east', 960);
         audio.siren();
-        addPopup(820, 1240, '🚨 北段石门总决战：全海陆空守军拦截！掩护车队冲进 20m 引爆！', '#f43f5e');
+        addPopup(820, 1240, '🚨 北段石门总决战：守军最后防线！掩护车队冲进 20m 引爆破门！', '#f43f5e');
       }
       updateHUD();
     }
@@ -3752,15 +3960,15 @@
         kind: 'ally_gunship', side: 'friendly', name: 'AC-130 幽灵空中炮艇机',
         x: clamp(cx - 220, 120, WORLD_W - 120), y: clamp(cy + 140, 120, WORLD_H - 120),
         orbitX: clamp(cx, 260, WORLD_W - 260), orbitY: clamp(cy, 260, WORLD_H - 260),
-        orbitAng: 0, orbitR: 250,
+        orbitAng: 0, orbitR: 255,
         hullAngle: 0, turretAngle: 0,
-        hp: 1400, maxHp: 1400, armor: 350, maxArmor: 350,
+        hp: 1600, maxHp: 1600, armor: 420, maxArmor: 420,
         speed: 195, turnSpeed: 3.0, hullW: 94, hullH: 78,
         frontRed: 0.30, sideRed: 0.25, rearMult: 1.1, radius: 34,
-        gatlingCd: 0.2, cannonCd: 1.4, recoil: 0,
-        damage: 240, pen: 0.80, shellSpeed: 760, range: 760,
+        mgCd: 0.12, autocannonCd: 0.48, cruiseCd: 1.8, lockedTarget: null, recoil: 0,
+        damage: 112, pen: 0.68, shellSpeed: 820, range: 860,
         color: '#475569', dark: '#1e293b', accent: '#38bdf8',
-        isAir: true, isPlayer: false, life: 28.0,
+        isAir: true, isPlayer: false, life: 30.0,
       });
     }
 
@@ -3827,6 +4035,12 @@
 
     function deploySupport(kind) {
       if (state !== 'playing' || !player) return;
+      const lockedReg = getLockedSupportRegiment(kind);
+      if (lockedReg) {
+        audio.warnBeep();
+        addPopup(player.x, player.y - 38, `❌ ${lockedReg.name} 已全员阵亡 · 对应技能永久禁用！`, '#f43f5e');
+        return;
+      }
       if (!cheatMode && supportCds[kind] > 0) {
         addPopup(player.x, player.y - 34, `冷却中 (${supportCds[kind].toFixed(1)}s)`, '#94a3b8');
         return;
@@ -3965,6 +4179,13 @@
     }
 
     function startCampaign() {
+      if (evacModeSelected) {
+        startEvacuationCampaign(false);
+        return;
+      }
+      evacState.active = false;
+      clearCinematicTimers();
+      if (overlayCinematic) overlayCinematic.classList.add('hidden');
       const map = getMap();
       WORLD_W = map.worldW;
       WORLD_H = map.worldH;
@@ -4016,9 +4237,440 @@
       updateHUD();
     }
 
+    // ==================== v1.8 ACT 4: SKILL-BOUND GRAND EVACUATION & 01:30 HOLDOUT ====================
+    function startEvacuationCampaign(carryFromRedCoast = false) {
+      clearCinematicTimers();
+      if (overlayCinematic) overlayCinematic.classList.add('hidden');
+      overlayResult.classList.add('hidden');
+      const keepPts = carryFromRedCoast ? Math.min(MAX_POINTS, points + 480) : Math.max(600, getDiff().startPts + 420);
+      const keepTickets = carryFromRedCoast ? (tickets + 8) : Math.max(14, getDiff().startTickets);
+      const keepKills = carryFromRedCoast ? totalKills : 0;
+      const keepEarned = carryFromRedCoast ? (totalPtsEarned + 480) : keepPts;
+      const keepDebt = carryFromRedCoast ? loanDebt : 0;
+      if (!carryFromRedCoast) {
+        unlockedVehs = new Set(['mbt', 'ifv', 'td', 'heavy', 'amphib']);
+        const pv = VEHICLES[selectedVehIdx];
+        if (pv && pv.unlockCost > 0) {
+          if (cheatMode) unlockedVehs.add(pv.id);
+          else selectedVehIdx = 0;
+        }
+        for (const k in supportCds) supportCds[k] = 0;
+      }
+      evacState = {
+        active: true, leg: 1, holdoutTimer: 90.0, holdoutMax: 90.0,
+        regiments: initEvacRegiments(), pursuitTimer: 3.0, waveCount: 0,
+        extractY: 2440, perimeter: null, minRegimentsRequired: 3,
+        milestone60: false, milestone40: false, milestone15: false,
+        failed: false, completed: false,
+      };
+      points = keepPts;
+      tickets = keepTickets;
+      totalKills = keepKills;
+      totalPtsEarned = keepEarned;
+      loanDebt = keepDebt;
+      startEvacuationLeg(1);
+    }
+
+    function startEvacuationLeg(leg) {
+      clearCinematicTimers();
+      if (overlayCinematic) overlayCinematic.classList.add('hidden');
+      overlayResult.classList.add('hidden');
+      const keepPts = points;
+      const keepTickets = tickets;
+      const keepKills = totalKills;
+      const keepEarned = totalPtsEarned;
+      const keepDebt = loanDebt;
+      evacState.active = true;
+      evacState.leg = leg;
+      evacState.waveCount = 0;
+      evacState.pursuitTimer = leg === 3 ? 2.2 : 3.2;
+      evacState.milestone60 = false;
+      evacState.milestone40 = false;
+      evacState.milestone15 = false;
+      for (const r of EVAC_REGIMENTS) {
+        if (evacState.regiments[r.id]) evacState.regiments[r.id].extractedThisLeg = 0;
+      }
+
+      // Map selection per Evacuation Leg: 1=Red Coast South Retreat, 2=2100m Bridge South Retreat, 3=Ascension 01:30 Holdout!
+      selectedMapIdx = leg === 1 ? 3 : (leg === 2 ? 4 : 0);
+      startStage(1, true);
+      points = keepPts;
+      tickets = keepTickets;
+      totalKills = keepKills;
+      totalPtsEarned = keepEarned;
+      loanDebt = keepDebt;
+      if (leg > 1 && loanDebt > 0) settleLoanDebtForNextRound(WORLD_W / 2, player ? player.y : 1200);
+
+      // Clear normal offense enemies, strongholds & capture rules so Evacuation controls the battlefield!
+      enemies = [];
+      enemySpawnQueue = [];
+      allies = [];
+      commsAlert.active = false;
+      commsAlert.javelinBolts = [];
+      capturePoints.forEach(cp => { cp.active = false; cp.owner = 'friendly'; cp.progress = 100; });
+      strongholds.forEach(sh => { sh.active = false; sh.hp = 0; });
+      repairDepots.forEach(dp => { dp.active = true; });
+      fortressAlert = true;
+
+      if (leg === 1) {
+        evacState.extractY = 2440;
+        evacState.perimeter = null;
+        // Breach all Red Coast fortress highwalls so the retreating convoy flows smoothly southward!
+        for (let oi = obstacles.length - 1; oi >= 0; oi--) {
+          const o = obstacles[oi];
+          if (o.type === 'highwall') {
+            rubbleDecals.push({ x: o.x, y: o.y, w: o.w, h: o.h, isGate: !!o.isGate, breachGroup: o.breachGroup || '' });
+            obstacles.splice(oi, 1);
+          }
+        }
+        breachState = { gorgeBreached: true, citadelBreached: true, coreBreached: true, assaultTimer: 0, breachX: 820, breachY: 1240, label: '' };
+        player.x = 820; player.y = 920; player.hullAngle = Math.PI / 2; player.turretAngle = -Math.PI / 2;
+        addPopup(820, 860, '🚨 第四幕(1/3)：红岸全军突围南撤！护送 6 支技能代表连队撤至南门集结线（保住 ≥3 支即成功）！', '#fde047');
+      } else if (leg === 2) {
+        evacState.extractY = 2920;
+        evacState.perimeter = null;
+        bridgeState.restTimer = 0;
+        bridgeState.ambushStage = 99;
+        player.x = 820; player.y = 665; player.hullAngle = Math.PI / 2; player.turretAngle = -Math.PI / 2;
+        addPopup(820, 610, '🌉 第四幕(2/3)：存活载具已回满血甲（阵亡不复活）！全军经 2100m 跨海长桥反向南渡！', '#6ee7b7');
+      } else {
+        evacState.extractY = 2360;
+        evacState.holdoutTimer = 90.0;
+        evacState.holdoutMax = 90.0;
+        evacState.perimeter = { x: 820, y: 2155, r: 285 };
+        // Clear any south plaza bunker blocks overlapping the Evacuation Extraction Pad so convoy & player NEVER snag!
+        for (let oi = obstacles.length - 1; oi >= 0; oi--) {
+          const o = obstacles[oi];
+          if (o.type !== 'cliff' && circleRectHit(evacState.perimeter.x, evacState.perimeter.y, 245, o)) {
+            obstacles.splice(oi, 1);
+          }
+        }
+        player.x = 820; player.y = 1920; player.hullAngle = -Math.PI / 2; player.turretAngle = -Math.PI / 2;
+        addPopup(820, 1860, '🛡 第四幕(3/3) 终局攻防转换：已抵达攀升撤离点！死守 01:30 迎接撤离舰队！', '#4ade80');
+      }
+
+      player.stuckAnchorX = player.x;
+      player.stuckAnchorY = player.y;
+      player.stuckTimer = 0;
+      player.stuckGraceTimer = 0;
+      spawnEvacEscortConvoy(leg);
+      // Spawn 1 standard friendly escort MBT as normal respawn anchor (preserving original respawn rules!)
+      spawnAllyTank(clamp(player.x - 68, 120, WORLD_W - 120), clamp(player.y + 32, 120, WORLD_H - 120));
+      snapCameraToPlayer();
+      spawnEvacPursuitWave();
+      audio.horn();
+      updateHUD();
+    }
+
+    function spawnEvacEscortConvoy(leg) {
+      // Spawn ONLY surviving vehicles from each regiment at 100% FULL HP & ARMOR (destroyed vehicles NEVER revive!)
+      const slots = [];
+      for (const reg of EVAC_REGIMENTS) {
+        const st = evacState.regiments[reg.id];
+        const aliveCnt = st ? Math.max(0, st.alive) : 0;
+        for (let k = 1; k <= aliveCnt; k++) {
+          slots.push({ reg, idx: k });
+        }
+      }
+      const total = slots.length;
+      slots.forEach((item, sIdx) => {
+        const { reg, idx } = item;
+        let sx, sy, laneX, holdX, holdY;
+        if (leg === 1) {
+          const col = sIdx % 3;
+          const row = Math.floor(sIdx / 3);
+          laneX = 720 + col * 100;
+          sx = laneX;
+          sy = 690 + row * 48;
+        } else if (leg === 2) {
+          const col = sIdx % 3;
+          const row = Math.floor(sIdx / 3);
+          laneX = 720 + col * 100;
+          sx = laneX;
+          sy = 490 + row * 38;
+        } else {
+          // Leg 3: Clean semicircular defensive formation inside Ascension South Beach Extraction Perimeter!
+          const ring = sIdx < 9 ? 0 : 1;
+          const inRingIdx = ring === 0 ? sIdx : (sIdx - 9);
+          const ringCount = ring === 0 ? Math.min(9, total) : Math.max(1, total - 9);
+          const ang = -Math.PI * 0.88 + ((inRingIdx + 0.5) / ringCount) * (Math.PI * 0.76);
+          const rad = ring === 0 ? 185 : 112;
+          holdX = evacState.perimeter.x + Math.cos(ang) * rad;
+          holdY = evacState.perimeter.y + Math.sin(ang) * rad + 25;
+          sx = holdX; sy = holdY; laneX = holdX;
+        }
+        allies.push({
+          id: `evac_${reg.id}_${idx}_${Math.random().toString(36).slice(2, 6)}`,
+          kind: 'evac_unit', side: 'friendly',
+          name: `${reg.short} #${idx}`,
+          regId: reg.id, regName: reg.name, regShort: reg.short, regIdx: idx, unitLabel: reg.unitLabel,
+          x: sx, y: sy, laneX, holdX: holdX || sx, holdY: holdY || sy,
+          hullAngle: leg === 3 ? -Math.PI / 2 : Math.PI / 2,
+          turretAngle: leg === 3 ? -Math.PI / 2 : Math.PI / 2,
+          hp: reg.hp, maxHp: reg.hp, armor: reg.armor, maxArmor: reg.armor,
+          speed: reg.speed, turnSpeed: 2.8, hullW: 54, hullH: 30,
+          frontRed: 0.34, sideRed: 0.20, rearMult: 1.25, radius: 22,
+          reloadTimer: 0.9 + Math.random() * 0.6, recoil: 0,
+          damage: reg.id === 'artillery' || reg.id === 'missile' ? 42 : 34,
+          pen: 0.42, shellSpeed: 580, range: 360,
+          color: reg.color, dark: reg.dark, accent: reg.accent,
+          isAir: false, isPlayer: false, extracted: false, deployedSector: 0,
+        });
+      });
+    }
+
+    function spawnEvacPursuitWave() {
+      if (!evacState.active) return;
+      evacState.waveCount += 1;
+      const diff = getDiff();
+      const leg = evacState.leg;
+      const aliveEscorts = allies.filter(a => a.kind === 'evac_unit' && a.hp > 0 && !a.extracted);
+      const minY = aliveEscorts.length > 0 ? Math.min(...aliveEscorts.map(a => a.y)) : (player ? player.y : 1200);
+
+      const pushEnemyAt = (archKey, x, y) => {
+        if (enemies.length >= (difficultyKey === 'hard' ? 14 : 11)) return;
+        spawnEnemy(archKey);
+        const le = enemies[enemies.length - 1];
+        if (le) { le.x = clamp(x, 80, WORLD_W - 80); le.y = clamp(y, 120, WORLD_H - 120); }
+      };
+
+      if (leg === 1) {
+        const sy = Math.max(240, minY - 260);
+        const pool = difficultyKey === 'hard' ? ['mbt', 'atgm', 'drone', 'heli'] : ['scout', 'mbt', 'drone'];
+        pool.forEach((k, idx) => pushEnemyAt(k, 560 + idx * 170 + (Math.random() - 0.5) * 60, sy - idx * 35));
+      } else if (leg === 2) {
+        const sy = Math.max(360, minY - 250);
+        pushEnemyAt('mbt', 740, sy);
+        pushEnemyAt('atgm', 900, sy - 40);
+        if (evacState.waveCount % 2 === 1) pushEnemyAt('drone', 820, sy - 60);
+        else pushEnemyAt('heli', 820, sy - 80);
+        // Sea flanks harass the retreating convoy across the 2100m bridge!
+        const seaY = clamp(minY + 180, BRIDGE_GEO.yNorth + 130, BRIDGE_GEO.ySouth - 130);
+        if (enemies.filter(e => e.kind === 'enemy_gunboat').length < 4) {
+          spawnSeaGunboat(evacState.waveCount % 2 === 0 ? 'east' : 'west', seaY);
+        }
+        if (evacState.waveCount % 2 === 0 && enemies.filter(e => e.isAmphibious).length < 2) {
+          spawnEnemyAmphib(evacState.waveCount % 4 === 0 ? 'west' : 'east', seaY + 80);
+        }
+      } else {
+        // Leg 3: Ascension Offense-Defense Reversal — Northern Enemy Offensive Waves storming South!
+        const lanes = [340, 740, 1260];
+        const pool = evacState.holdoutTimer <= 35
+          ? ['heavy', 'mbt', 'atgm', 'heli', 'drone']
+          : ['mbt', 'scout', 'atgm', 'drone'];
+        const count = difficultyKey === 'hard' ? 4 : 3;
+        for (let k = 0; k < count; k++) {
+          const pk = pool[(evacState.waveCount + k) % pool.length];
+          const lx = lanes[(evacState.waveCount + k) % lanes.length] + (Math.random() - 0.5) * 90;
+          const ly = (pk === 'heli' || pk === 'drone') ? 1320 : 1540;
+          pushEnemyAt(pk, lx, ly);
+        }
+      }
+      updateHUD();
+    }
+
+    function triggerEvacLegClear() {
+      state = 'stage_clear';
+      audio.capture();
+      const leg = evacState.leg;
+      const survReg = getSurvivingEvacRegiments();
+      const survVeh = getSurvivingEvacVehicles();
+      addPoints(320);
+      tickets += 5;
+      resBadge.textContent = leg === 1 ? 'EVAC LEG 1 CLEAR · BRIDGE AHEAD' : 'EVAC LEG 2 CLEAR · FINAL STAND';
+      resBadge.className = 'text-xs font-mono uppercase tracking-widest mb-1 text-emerald-400';
+      resTitle.textContent = leg === 1
+        ? '🚨 红岸基地成功突围！全军向 2100m 跨海长桥撤离！'
+        : '🌉 跨海长桥反向南渡成功！全军进入攀升撤离点！';
+      const regBadges = EVAC_REGIMENTS.map(r => {
+        const al = evacState.regiments[r.id] ? evacState.regiments[r.id].alive : 0;
+        return al > 0
+          ? `<span class="text-emerald-300">${r.short} ${al}/3✔</span>`
+          : `<span class="text-rose-400">${r.short} 0/3✖</span>`;
+      }).join(' · ');
+      resStats.innerHTML = `
+        <div>存活技能连队：<span class="text-emerald-300 font-bold">${survReg}/6</span>（存活载具 <span class="text-white">${survVeh}/18</span>）· 补给 <span class="text-amber-300">+320分 / +5票</span></div>
+        <div class="text-[11px]">${regBadges}</div>
+        <div class="text-sky-300">✨ 战间整备规则：所有存活护送车辆进入下一段将自动【回满血量与外甲】，已阵亡车辆不会复活！</div>
+        <div>${leg === 1
+          ? '下一段：护送存活车队反向南渡 2100m 跨海长桥，严防东西海道敌炮艇与两栖突击车截击！'
+          : '最终决战【攻防转换】：全军在攀升撤离点构筑环形防线，抵挡北方敌军猛攻并坚守 01:30 倒计时结束！'}</div>
+      `;
+      btnResPrimary.textContent = leg === 1
+        ? '进入第二段 → 反向南渡 2100m 跨海长桥 (Enter)'
+        : '进入最终决战 → 攀升撤离点 01:30 攻防坚守 (Enter)';
+      if (btnResForceD) btnResForceD.classList.add('hidden');
+      if (btnResBridgeNext) btnResBridgeNext.classList.add('hidden');
+      overlayResult.classList.remove('hidden');
+      updateHUD();
+    }
+
+    function updateEvacuation(dt) {
+      if (!evacState.active) return;
+      const survReg = getSurvivingEvacRegiments();
+      if (survReg < evacState.minRegimentsRequired) {
+        evacState.failed = true;
+        triggerGameOver(`全军撤离失败 · 存活技能代表连队仅剩 ${survReg}/6 支（需保住 ≥${evacState.minRegimentsRequired} 支）`);
+        return;
+      }
+
+      // Periodic Pursuit / Offensive Assault Waves
+      evacState.pursuitTimer -= dt;
+      if (evacState.pursuitTimer <= 0) {
+        spawnEvacPursuitWave();
+        evacState.pursuitTimer = evacState.leg === 3
+          ? (difficultyKey === 'hard' ? 8.2 : 10.5)
+          : (difficultyKey === 'hard' ? 9.5 : 12.2);
+      }
+
+      if (evacState.leg === 1 || evacState.leg === 2) {
+        const onField = allies.filter(a => a.kind === 'evac_unit' && a.hp > 0 && !a.extracted);
+        if (onField.length === 0) {
+          triggerEvacLegClear();
+        }
+      } else if (evacState.leg === 3) {
+        evacState.holdoutTimer = Math.max(0, evacState.holdoutTimer - dt);
+        // Gentle Extraction Beach Field Logistics Repair inside perimeter (+2.2% HP/s)
+        if (evacState.perimeter) {
+          for (const a of allies) {
+            if (a.kind === 'evac_unit' && a.hp > 0 && dist(a.x, a.y, evacState.perimeter.x, evacState.perimeter.y) <= evacState.perimeter.r + 30) {
+              a.hp = Math.min(a.maxHp, a.hp + a.maxHp * 0.022 * dt);
+              a.armor = Math.min(a.maxArmor, a.armor + a.maxArmor * 0.03 * dt);
+            }
+          }
+        }
+        if (evacState.holdoutTimer <= 60 && !evacState.milestone60) {
+          evacState.milestone60 = true;
+          audio.siren();
+          addPopup(820, 1980, '⚠ 坚守倒计时 01:00！敌军武装直升机与反甲集群从北高地压境！', '#fbbf24');
+          spawnEvacPursuitWave();
+        }
+        if (evacState.holdoutTimer <= 40 && !evacState.milestone40) {
+          evacState.milestone40 = true;
+          audio.horn();
+          spawnEnemyBehemoth(820, 1580);
+          addPopup(820, 1920, '☠ 警报 00:40！敌方战争巨兽加入强攻！用存活技能与火力死守撤离点！', '#f43f5e');
+        }
+        if (evacState.holdoutTimer <= 15 && !evacState.milestone15) {
+          evacState.milestone15 = true;
+          audio.capture();
+          addPopup(820, 1960, '🚁 最后 15 秒！撤离运输舰队已进入近岸，顶住最后一波冲锋！', '#4ade80');
+          spawnEvacPursuitWave();
+        }
+        if (evacState.holdoutTimer <= 0) {
+          evacState.completed = true;
+          triggerEvacVictoryCinematic(false);
+        }
+      }
+    }
+
+    function clearCinematicTimers() {
+      while (cinematicTimers.length > 0) clearTimeout(cinematicTimers.pop());
+    }
+
+    function playVictoryFanfare() {
+      // Uplifting triumphant brass-like WebAudio chord progression!
+      if (!audio.enabled || !audio.ctx) return;
+      try {
+        const notes = [261.63, 329.63, 392.0, 523.25, 659.25];
+        notes.forEach((f, idx) => {
+          const osc = audio.ctx.createOscillator();
+          const gain = audio.ctx.createGain();
+          const t0 = audio.ctx.currentTime + idx * 0.14;
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, t0);
+          gain.gain.setValueAtTime(0.001, t0);
+          gain.gain.exponentialRampToValueAtTime(0.09, t0 + 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.001, t0 + 1.15);
+          osc.connect(gain); gain.connect(audio.ctx.destination);
+          osc.start(t0); osc.stop(t0 + 1.2);
+        });
+      } catch {}
+    }
+
+    function triggerEvacVictoryCinematic(jumpFinal = false) {
+      state = 'victory';
+      clearCinematicTimers();
+      overlayResult.classList.add('hidden');
+      overlayPause.classList.add('hidden');
+      overlayRespawn.classList.add('hidden');
+      if (!overlayCinematic) { triggerAscensionVictory(false); return; }
+
+      const survReg = getSurvivingEvacRegiments();
+      const survVeh = getSurvivingEvacVehicles();
+      // Populate live match regiment honor roll (撤离成功 vs 未撤离)
+      if (cinTributeGrid) {
+        cinTributeGrid.innerHTML = EVAC_REGIMENTS.map(r => {
+          const st = evacState.regiments[r.id] || { alive: 0, total: r.total };
+          const ok = st.alive > 0;
+          return `
+            <div class="cin-card flex items-center justify-between gap-2 px-3 py-2 rounded-md border ${ok ? 'border-emerald-400/50 bg-emerald-950/35' : 'border-rose-500/45 bg-rose-950/35'} text-left">
+              <div class="min-w-0">
+                <div class="font-bold text-xs sm:text-sm ${ok ? 'text-white' : 'text-slate-400'} truncate">${r.name}</div>
+                <div class="text-[11px] font-mono text-slate-400 truncate">${r.unitLabel} · ${r.skillNames}</div>
+              </div>
+              <div class="shrink-0 text-right font-mono text-xs font-bold ${ok ? 'text-emerald-300' : 'text-rose-400'}">
+                ${ok ? `✔ 撤离成功 (${st.alive}/${r.total})` : '✖ 未撤离'}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+      if (cinFinalStats) {
+        cinFinalStats.textContent = `撤离成功连队 ${survReg}/6 · 生还护送载具 ${survVeh}/18 · 累计击毁敌军 ${totalKills} · 难度 ${getDiff().label}`;
+      }
+
+      // Reset all scenes cleanly
+      [cinScene1, cinScene2, cinScene3, cinScene4].forEach(sc => sc && sc.classList.remove('active'));
+      [cinCmdLine1, cinCmdLine2, cinEpilogue1, cinEpilogue2, cinFinalStats, cinFinalActions].forEach(el => el && el.classList.remove('show'));
+      if (cinTributeGrid) cinTributeGrid.querySelectorAll('.cin-card').forEach(el => el.classList.remove('show'));
+      if (btnCinSkip) btnCinSkip.classList.remove('hidden');
+      overlayCinematic.classList.remove('hidden');
+      playVictoryFanfare();
+
+      const showScene4 = () => {
+        [cinScene1, cinScene2, cinScene3].forEach(sc => sc && sc.classList.remove('active'));
+        if (cinScene4) cinScene4.classList.add('active');
+        if (btnCinSkip) btnCinSkip.classList.add('hidden');
+        playVictoryFanfare();
+        cinematicTimers.push(setTimeout(() => { if (cinEpilogue1) cinEpilogue1.classList.add('show'); }, 550));
+        cinematicTimers.push(setTimeout(() => { if (cinEpilogue2) cinEpilogue2.classList.add('show'); }, 1150));
+        cinematicTimers.push(setTimeout(() => { if (cinFinalStats) cinFinalStats.classList.add('show'); }, 1650));
+        cinematicTimers.push(setTimeout(() => { if (cinFinalActions) cinFinalActions.classList.add('show'); }, 2050));
+      };
+
+      if (jumpFinal) {
+        showScene4();
+        return;
+      }
+
+      // Non-scrolling sequential cross-fade choreography!
+      if (cinScene1) cinScene1.classList.add('active');
+      cinematicTimers.push(setTimeout(() => {
+        if (cinScene1) cinScene1.classList.remove('active');
+        if (cinScene2) cinScene2.classList.add('active');
+        const cards = cinTributeGrid ? Array.from(cinTributeGrid.querySelectorAll('.cin-card')) : [];
+        cards.forEach((card, idx) => {
+          cinematicTimers.push(setTimeout(() => card.classList.add('show'), 280 + idx * 520));
+        });
+      }, 2600));
+
+      cinematicTimers.push(setTimeout(() => {
+        if (cinScene2) cinScene2.classList.remove('active');
+        if (cinScene3) cinScene3.classList.add('active');
+        cinematicTimers.push(setTimeout(() => { if (cinCmdLine1) cinCmdLine1.classList.add('show'); }, 350));
+        cinematicTimers.push(setTimeout(() => { if (cinCmdLine2) cinCmdLine2.classList.add('show'); }, 1700));
+      }, 8800));
+
+      cinematicTimers.push(setTimeout(showScene4, 13000));
+      updateHUD();
+    }
+
     function startStage(num, fullReset = false) {
       stageNum = num;
       const map = getMap();
+      WORLD_W = map.worldW;
+      WORLD_H = map.worldH;
       const diff = getDiff();
       let apocResetNotice = false;
       if (fullReset || num === 1) {
@@ -4382,13 +5034,23 @@
       const fixed = repairAllMods(player);
       audio.repair();
       if (getMap().id === 'bridge_assault') {
-        const nearTrucks = allies.filter(a => a.kind === 'demo_truck' && a.hp > 0 && dist(player.x, player.y, a.x, a.y) <= 300);
+        const nearTrucks = allies.filter(a => a.kind === 'demo_truck' && a.hp > 0 && dist(player.x, player.y, a.x, a.y) <= 340);
         if (nearTrucks.length > 0) {
           for (const dtUnit of nearTrucks) {
-            dtUnit.hp = Math.min(dtUnit.maxHp, dtUnit.hp + 240);
-            dtUnit.armor = Math.min(dtUnit.maxArmor, dtUnit.armor + 120);
+            dtUnit.hp = Math.min(dtUnit.maxHp, dtUnit.hp + 340);
+            dtUnit.armor = Math.min(dtUnit.maxArmor, dtUnit.armor + 200);
           }
-          addPopup(player.x, player.y - 54, `🔧 战地联动群修：${nearTrucks.length} 辆爆破车 +240血 / +120甲！`, '#4ade80');
+          addPopup(player.x, player.y - 54, `🔧 战地联动群修：${nearTrucks.length} 辆爆破车 +340血 / +200甲！`, '#4ade80');
+        }
+      }
+      if (evacState.active) {
+        const nearEscorts = allies.filter(a => a.kind === 'evac_unit' && a.hp > 0 && !a.extracted && dist(player.x, player.y, a.x, a.y) <= 320);
+        if (nearEscorts.length > 0) {
+          for (const eu of nearEscorts) {
+            eu.hp = Math.min(eu.maxHp, eu.hp + 260);
+            eu.armor = Math.min(eu.maxArmor, eu.armor + 140);
+          }
+          addPopup(player.x, player.y - 56, `🔧 撤离车队联动抢修：${nearEscorts.length} 辆技能战车 +260血 / +140甲！`, '#4ade80');
         }
       }
       addPopup(player.x, player.y - 34, fixed ? '战地维修启动 · 受损部位已修复!' : '战地维修启动!', '#4ade80');
@@ -4635,6 +5297,9 @@
       if (proj.fromPlayer && target.isNaval && player && player.veh && player.veh.navalDmgMult) {
         mult *= player.veh.navalDmgMult;
       }
+      if (target.kind === 'evac_unit' && hasDemoEscortBonus()) {
+        mult *= 0.82; // Iron Fist Demolition Regiment active defensive fortification buff!
+      }
       if (target.kind === 'stronghold' && target.isStoneGate) {
         if (!proj.isStrategic && !proj.isDemoBlast) {
           mult *= 0.45;
@@ -4833,6 +5498,24 @@
           const aliveLeft = allies.filter(a => a.kind === 'demo_truck' && a.hp > 0).length;
           addPopup(target.x, target.y - 36, `💥 爆破车 #${target.convoyIdx || ''} 被毁！剩余存活 ${aliveLeft} 辆 · 已爆 ${bridgeState.demoDetonated}/${bridgeState.demoNeeded}`, '#fb7185');
           checkDemoConvoyStatus(target.x, target.y);
+          return;
+        }
+        if (target.kind === 'evac_unit') {
+          audio.hugeBoom();
+          shake = Math.max(shake, 0.58);
+          spawnExplosion(target.x, target.y, 82);
+          const idx = allies.indexOf(target);
+          if (idx !== -1) allies.splice(idx, 1);
+          const st = evacState.regiments[target.regId];
+          if (st && st.alive > 0) st.alive -= 1;
+          const reg = EVAC_REGIMENTS.find(r => r.id === target.regId);
+          if (st && st.alive <= 0 && reg) {
+            audio.siren();
+            addPopup(target.x, target.y - 44, `☠ ${reg.name} 全员阵亡！技能【${reg.skillNames}】已永久禁用！`, '#f43f5e');
+          } else if (reg) {
+            addPopup(target.x, target.y - 36, `💥 ${reg.short} #${target.regIdx} 阵亡！剩余 ${st ? st.alive : 0}/${reg.total} 辆`, '#fb7185');
+          }
+          updateHUD();
           return;
         }
         if (target.kind === 'stronghold') {
@@ -5349,8 +6032,8 @@
         }
       }
 
-      // 2. Spawn Enemies in Coordinated Combined-Arms Squads (paused during Bridge Act pre-launch Rest Period!)
-      if (getMap().id === 'bridge_assault') {
+      // 2. Spawn Enemies in Coordinated Combined-Arms Squads (paused during Bridge Act pre-launch Rest Period or Act 4 Evacuation!)
+      if (!evacState.active && getMap().id === 'bridge_assault') {
         if (bridgeState.restTimer > 0) {
           bridgeState.restTimer = Math.max(0, bridgeState.restTimer - dt);
           if (bridgeState.restTimer <= 0) {
@@ -5372,7 +6055,7 @@
         addPopup(player.x, player.y - 38, '⚠ 靠近桥缘断栏！小心坠海！（05式两栖战车可自由下海）', '#fbbf24');
       }
       const maxSim = Math.min(9, diff.maxSimultaneousBase + stageNum);
-      if (enemySpawnQueue.length > 0 && enemies.length < maxSim && !(getMap().id === 'bridge_assault' && bridgeState.restTimer > 0)) {
+      if (!evacState.active && enemySpawnQueue.length > 0 && enemies.length < maxSim && !(getMap().id === 'bridge_assault' && bridgeState.restTimer > 0)) {
         enemySpawnTimer -= dt;
         if (enemySpawnTimer <= 0) {
           spawnEnemy(enemySpawnQueue.shift());
@@ -5382,7 +6065,7 @@
           enemySpawnTimer = difficultyKey === 'hard' ? 2.6 : 3.5;
           updateHUD();
         }
-      } else if (isBreakthrough() && enemySpawnQueue.length === 0 && enemies.length < (difficultyKey === 'hard' ? 5 : 3)) {
+      } else if (!evacState.active && isBreakthrough() && enemySpawnQueue.length === 0 && enemies.length < (difficultyKey === 'hard' ? 5 : 3)) {
         const secIdx = stageNum - 1;
         if (!isSectorComplete(secIdx)) {
           enemySpawnTimer -= dt;
@@ -5457,8 +6140,10 @@
         if (s.life <= 0) smokes.splice(i, 1);
       }
 
-      // 8. Sector / Wave Completion Check
-      if (isBreakthrough()) {
+      // 8. Sector / Wave / Evacuation Completion Check
+      if (evacState.active) {
+        updateEvacuation(dt);
+      } else if (isBreakthrough()) {
         const secIdx = stageNum - 1;
         if (isSectorComplete(secIdx)) {
           const map = getMap();
@@ -5900,6 +6585,10 @@
           });
         }
       }
+      // 05式两栖战车水冷自修 (+35 HP/s while swimming in deep sea!)
+      if (player.veh && player.veh.isAmphibious && isUnitInBridgeSea(player) && player.hp < player.maxHp) {
+        player.hp = Math.min(player.maxHp, player.hp + 35 * dt);
+      }
 
       const up = keys['KeyW'] || keys['ArrowUp'] || touchKeys.up;
       const down = keys['KeyS'] || keys['ArrowDown'] || touchKeys.down;
@@ -6143,7 +6832,7 @@
           if (a.missileTimer > 0) a.missileTimer = Math.max(0, a.missileTimer - dt);
         }
 
-        // 0. AC-130 Ghost Heavy Aerial Gunship (High-Altitude Orbit: 30mm Gatling + 105mm M102 Heavy Howitzer!)
+        // 0. AC-130 Ghost Precision Attack Gunship (Single-Target Lock-On: 25mm MG + 40mm Autocannon + Air-Launched Cruise Missile!)
         if (a.kind === 'ally_gunship') {
           a.life -= dt;
           if (a.life <= 0) {
@@ -6151,51 +6840,82 @@
             allies.splice(i, 1);
             continue;
           }
-          if (a.gatlingCd > 0) a.gatlingCd -= dt;
-          if (a.cannonCd > 0) a.cannonCd -= dt;
-          // Gently track active combat zone center while orbiting wide at high altitude
-          const focusObj = enemies.find(e => e.hp > 0 && (e.kind === 'enemy_destroyer' || e.kind === 'redcoast_boss' || e.kind === 'enemy_gunboat'))
-            || strongholds.find(s => s.active && s.hp > 0)
-            || enemies[0]
-            || (player && player.hp > 0 ? player : null);
-          if (focusObj) {
-            a.orbitX += (clamp(focusObj.x, 260, WORLD_W - 260) - a.orbitX) * Math.min(1, dt * 0.45);
-            a.orbitY += (clamp(focusObj.y, 260, WORLD_H - 260) - a.orbitY) * Math.min(1, dt * 0.45);
+          if (a.mgCd > 0) a.mgCd -= dt;
+          if (a.autocannonCd > 0) a.autocannonCd -= dt;
+          if (a.cruiseCd > 0) a.cruiseCd -= dt;
+
+          // Single-Target Precision Lock-On: hold current locked target until destroyed, then snap to next highest-priority threat!
+          const validTarget = (t) => t && t.hp > 0 && enemyTargets.includes(t) && dist(a.x, a.y, t.x, t.y) <= a.range + 160;
+          if (!validTarget(a.lockedTarget)) {
+            const cands = enemyTargets.filter(e => e.hp > 0);
+            if (cands.length > 0) {
+              if (player && player.lockTarget && validTarget(player.lockTarget)) {
+                a.lockedTarget = player.lockTarget;
+              } else {
+                const prioScore = (e) => {
+                  const baseP = (e.kind === 'redcoast_boss' || e.kind === 'enemy_destroyer') ? 0.25
+                    : (e.kind === 'stronghold' || e.kind === 'enemy_behemoth' || e.kind === 'enemy_train' ? 0.38
+                    : (e.kind === 'enemy_gunboat' || e.archKey === 'heavy' ? 0.52 : 1.0));
+                  return dist(a.x, a.y, e.x, e.y) * baseP;
+                };
+                a.lockedTarget = cands.reduce((best, cur) => (!best || prioScore(cur) < prioScore(best)) ? cur : best, null);
+              }
+            } else {
+              a.lockedTarget = null;
+            }
           }
-          a.orbitAng = (a.orbitAng || 0) + dt * 0.72;
+
+          const focusObj = a.lockedTarget || (player && player.hp > 0 ? player : null);
+          if (focusObj) {
+            a.orbitX += (clamp(focusObj.x, 240, WORLD_W - 240) - a.orbitX) * Math.min(1, dt * 0.95);
+            a.orbitY += (clamp(focusObj.y, 240, WORLD_H - 240) - a.orbitY) * Math.min(1, dt * 0.95);
+          }
+          a.orbitAng = (a.orbitAng || 0) + dt * 0.78;
           const nx = clamp(a.orbitX + Math.cos(a.orbitAng) * a.orbitR, 80, WORLD_W - 80);
           const ny = clamp(a.orbitY + Math.sin(a.orbitAng) * a.orbitR, 80, WORLD_H - 80);
           a.hullAngle = Math.atan2(ny - a.y, nx - a.x);
           a.x = nx; a.y = ny;
 
-          const inRange = enemyTargets.filter(e => e.hp > 0 && dist(a.x, a.y, e.x, e.y) <= a.range);
-          if (inRange.length > 0) {
-            // 30mm Rapid Rotary Gatling shreds drones, helis, infantry & gunboats
-            if (a.gatlingCd <= 0) {
-              a.gatlingCd = 0.14;
-              const gt = inRange.find(e => e.isAir || e.kind === 'enemy_gunboat' || e.kind === 'infantry') || inRange[0];
-              const gAng = Math.atan2(gt.y - a.y, gt.x - a.x) + (Math.random() - 0.5) * 0.06;
-              a.turretAngle = gAng;
+          const lt = a.lockedTarget;
+          if (lt && lt.hp > 0 && dist(a.x, a.y, lt.x, lt.y) <= a.range) {
+            const aimAng = Math.atan2(lt.y - a.y, lt.x - a.x);
+            a.turretAngle = aimAng;
+            // Weapon 1: 25mm Rapid Machine Gun Stream
+            if (a.mgCd <= 0) {
+              a.mgCd = 0.10;
+              const sp = aimAng + (Math.random() - 0.5) * 0.04;
               projectiles.push({
-                x: a.x, y: a.y, vx: Math.cos(gAng) * 860, vy: Math.sin(gAng) * 860,
-                angle: gAng, speed: 860, damage: 62, pen: 0.55,
-                armorMult: 1.25, splash: 22, isMissile: false, side: 'friendly', fromPlayer: false,
-                originTier: 3, antiAir: !!gt.isAir, life: 1.35, color: '#38bdf8',
+                x: a.x, y: a.y, vx: Math.cos(sp) * 920, vy: Math.sin(sp) * 920,
+                angle: sp, speed: 920, damage: 34, pen: 0.50,
+                armorMult: 1.25, splash: 14, isMissile: false, side: 'friendly', fromPlayer: false,
+                originTier: 3, antiAir: !!lt.isAir, life: 1.25, color: '#38bdf8',
               });
             }
-            // 105mm M102 Heavy Side-Firing Siege Howitzer pounds tanks, gunboats, destroyers & Stone Gate!
-            if (a.cannonCd <= 0) {
-              a.cannonCd = 1.55;
-              const ht = inRange.reduce((b, cur) => (!b || cur.hp > b.hp) ? cur : b, null);
-              const hAng = Math.atan2(ht.y - a.y, ht.x - a.x);
-              audio.shoot('howitzer');
+            // Weapon 2: 40mm Bofors Rapid Explosive Autocannon
+            if (a.autocannonCd <= 0) {
+              a.autocannonCd = 0.48;
+              audio.shoot('autocannon');
               projectiles.push({
-                x: a.x, y: a.y, vx: Math.cos(hAng) * a.shellSpeed, vy: Math.sin(hAng) * a.shellSpeed,
-                angle: hAng, speed: a.shellSpeed, damage: a.damage, pen: a.pen,
-                armorMult: 1.9, splash: 92, antiShipMult: ht.kind === 'enemy_destroyer' ? 1.65 : 0,
+                x: a.x, y: a.y, vx: Math.cos(aimAng) * a.shellSpeed, vy: Math.sin(aimAng) * a.shellSpeed,
+                angle: aimAng, speed: a.shellSpeed, damage: a.damage, pen: a.pen,
+                armorMult: 1.6, splash: 42, antiShipMult: lt.kind === 'enemy_destroyer' ? 1.45 : 0,
                 isMissile: false, isStrategic: true, side: 'friendly', fromPlayer: false,
-                originTier: 3, antiAir: !!ht.isAir, life: 1.85, color: '#facc15', isSpecial: true,
+                originTier: 3, antiAir: !!lt.isAir, life: 1.65, color: '#facc15', isSpecial: true,
               });
+            }
+            // Weapon 3: Air-Launched Homing Precision Cruise Missile!
+            if (a.cruiseCd <= 0) {
+              a.cruiseCd = 3.4;
+              audio.missile();
+              projectiles.push({
+                x: a.x, y: a.y, vx: Math.cos(aimAng) * 340, vy: Math.sin(aimAng) * 340,
+                angle: aimAng, speed: 480, turnRate: 6.2,
+                damage: 420, pen: 0.90, armorMult: 2.2, splash: 110,
+                antiShipMult: lt.kind === 'enemy_destroyer' ? 1.85 : 0,
+                isMissile: true, isStrategic: true, side: 'friendly', fromPlayer: false,
+                originTier: 3, antiAir: !!lt.isAir, target: lt, life: 3.5, color: '#fb7185', isSpecial: true,
+              });
+              addPopup(lt.x, lt.y - 44, '✈ AC-130 锁定发射精准巡航弹！', '#fb7185');
             }
           }
           continue;
@@ -6353,10 +7073,91 @@
           a.hullAngle = turnToward(a.hullAngle, angD, a.turnSpeed * dt);
           a.turretAngle = a.hullAngle;
           resolveGroundMove(a, a.x + Math.cos(a.hullAngle) * a.speed * dt, a.y + Math.sin(a.hullAngle) * a.speed * dt);
+          // Roof-mounted Auto Self-Defense Heavy Machine Gun (自卫反击机枪!) shreds nearby drones, infantry, boats & armor!
+          if (a.mgCd > 0) a.mgCd -= dt;
+          const mgTarget = enemies.find(e => e.hp > 0 && dist(a.x, a.y, e.x, e.y) <= 450);
+          if (mgTarget) {
+            const mAng = Math.atan2(mgTarget.y - a.y, mgTarget.x - a.x);
+            a.mgAngle = turnToward(a.mgAngle !== undefined ? a.mgAngle : a.hullAngle, mAng, 7.5 * dt);
+            if (a.mgCd <= 0 && Math.abs(normAngle(mAng - a.mgAngle)) < 0.35) {
+              a.mgCd = 0.24;
+              const sp = a.mgAngle + (Math.random() - 0.5) * 0.06;
+              projectiles.push({
+                x: a.x + Math.cos(sp) * 16, y: a.y + Math.sin(sp) * 16,
+                vx: Math.cos(sp) * 780, vy: Math.sin(sp) * 780,
+                angle: sp, speed: 780, damage: 26, pen: 0.36,
+                armorMult: 1.05, splash: 0, isMissile: false, side: 'friendly', fromPlayer: false,
+                originTier: aElev, antiAir: !!mgTarget.isAir, life: 0.85, color: '#fde047',
+              });
+            }
+          }
           if (isDemoTruckAtStoneGate(a, gate)) {
             a.detonateTimer = 2.4;
             audio.siren();
             addPopup(a.x, a.y - 50, `💣 爆破车 #${a.convoyIdx || ''} 抵近石门 20m · 2.4秒后聚能引爆！`, '#facc15');
+          }
+          continue;
+        }
+
+        // 1d. Act 4 Skill-Representative Evacuation Escort Vehicles (Legs 1-2 Southward Convoy, Leg 3 Ascension Perimeter Defense!)
+        if (a.kind === 'evac_unit') {
+          if (a.extracted) continue;
+          const spdMult = hasDemoEscortBonus() ? 1.15 : 1.0;
+          if (evacState.leg === 1 || evacState.leg === 2) {
+            // Iron Fist Demolition Regiment automatically clears blocking brick/wall obstacles along the escape route!
+            if (hasDemoEscortBonus()) {
+              for (let oi = obstacles.length - 1; oi >= 0; oi--) {
+                const o = obstacles[oi];
+                if (o.dest && circleRectHit(a.x, a.y, 76, o)) {
+                  damageDestructibleObstacle(oi, 9999, 'friendly', false);
+                }
+              }
+            }
+            const rawGoal = { x: evacState.leg === 2 ? clamp(a.laneX || 820, 685, 955) : clamp(a.laneX || 820, 480, 1160), y: evacState.extractY + 40 };
+            const navGoal = evacState.leg === 1 ? getRampGuidedGoal(a, rawGoal) : rawGoal;
+            const angE = Math.atan2(navGoal.y - a.y, navGoal.x - a.x);
+            a.hullAngle = turnToward(a.hullAngle, angE, a.turnSpeed * dt);
+            // Gently wait if way ahead of player, otherwise keep marching south steadily!
+            const waitPlayer = player && player.hp > 0 && (a.y - player.y > 520);
+            const moveSpd = waitPlayer ? (a.speed * 0.35) : (a.speed * spdMult);
+            resolveGroundMove(a, a.x + Math.cos(a.hullAngle) * moveSpd * dt, a.y + Math.sin(a.hullAngle) * moveSpd * dt);
+            if (evacState.leg === 2 && isBridgeSpanY(a.y)) {
+              a.x = clamp(a.x, BRIDGE_GEO.xMin + 95, BRIDGE_GEO.xMax - 95);
+            }
+            if (a.y >= evacState.extractY) {
+              a.extracted = true;
+              if (evacState.regiments[a.regId]) evacState.regiments[a.regId].extractedThisLeg += 1;
+              audio.pickup();
+              addPoints(40, a.x, a.y - 34, `✔ ${a.regShort} #${a.regIdx} 撤至集结区! +{n}分`);
+              continue;
+            }
+          } else {
+            // Leg 3: Hold defensive perimeter slot facing North!
+            const dHold = dist(a.x, a.y, a.holdX, a.holdY);
+            if (dHold > 18) {
+              const angH = Math.atan2(a.holdY - a.y, a.holdX - a.x);
+              a.hullAngle = turnToward(a.hullAngle, angH, a.turnSpeed * dt);
+              resolveGroundMove(a, a.x + Math.cos(a.hullAngle) * a.speed * dt, a.y + Math.sin(a.hullAngle) * a.speed * dt);
+            } else {
+              a.hullAngle = turnToward(a.hullAngle, -Math.PI / 2, a.turnSpeed * dt);
+            }
+          }
+          // Self-defense light turret fires back at nearby pursuing enemies
+          if (shootTarget && dist(a.x, a.y, shootTarget.x, shootTarget.y) <= a.range) {
+            const angF = Math.atan2(shootTarget.y - a.y, shootTarget.x - a.x);
+            a.turretAngle = turnToward(a.turretAngle, angF, 4.6 * dt);
+            if (a.reloadTimer <= 0 && Math.abs(normAngle(angF - a.turretAngle)) < 0.25) {
+              a.reloadTimer = 1.45; a.recoil = 3;
+              projectiles.push({
+                x: a.x + Math.cos(a.turretAngle) * 18, y: a.y + Math.sin(a.turretAngle) * 18,
+                vx: Math.cos(a.turretAngle) * a.shellSpeed, vy: Math.sin(a.turretAngle) * a.shellSpeed,
+                angle: a.turretAngle, speed: a.shellSpeed, damage: a.damage, pen: a.pen,
+                armorMult: 1.1, splash: 0, isMissile: false, side: 'friendly', fromPlayer: false,
+                originTier: aElev, antiAir: !!shootTarget.isAir, life: 1.3, color: a.accent,
+              });
+            }
+          } else {
+            a.turretAngle = turnToward(a.turretAngle, evacState.leg === 3 ? -Math.PI / 2 : a.hullAngle, 3.0 * dt);
           }
           continue;
         }
@@ -6538,10 +7339,10 @@
           if (!playerInBush || dist(e.x, e.y, player.x, player.y) <= 250) candidates.push(player);
         }
         for (const a of allies) {
-          if (a.hp > 0 && !isObscuredBySmoke(e.x, e.y, a.x, a.y)) candidates.push(a);
+          if (a.hp > 0 && !a.extracted && !isObscuredBySmoke(e.x, e.y, a.x, a.y)) candidates.push(a);
         }
 
-        // Enemies aggressively focus nearby turrets/allies AND on Bridge Assault hunt Demolition Trucks to defeat single-tank aggro exploits!
+        // Enemies aggressively focus nearby turrets/allies AND on Bridge Assault hunt Demolition Trucks (and Evacuation Escort Convoys in Act 4!)
         const eElev = getUnitElevation(e);
         const isBridgeHunter = getMap().id === 'bridge_assault' && (e.archKey === 'atgm' || e.archKey === 'drone' || e.archKey === 'heli' || e.kind === 'enemy_gunboat' || e.isAmphibious);
         let target = null, bestMetric = Infinity;
@@ -6549,7 +7350,7 @@
         for (const c of candidates) {
           const d = dist(e.x, e.y, c.x, c.y);
           const turretBias = (c.kind === 'fort_turret' && (e.archKey === 'atgm' || e.archKey === 'mbt' || e.archKey === 'heli')) ? 0.72 : 1.0;
-          const convoyBias = (isBridgeHunter && c.kind === 'demo_truck') ? 0.50 : 1.0;
+          const convoyBias = (isBridgeHunter && c.kind === 'demo_truck') ? 0.68 : ((evacState.active && c.kind === 'evac_unit') ? 0.72 : 1.0);
           const m = d * turretBias * convoyBias;
           if (m < bestMetric) { bestMetric = m; target = c; }
           if (canShootByElevation(e, c) && m < bestShootMetric) { bestShootMetric = m; shootTarget = c; }
@@ -6715,12 +7516,12 @@
               });
             }
             if (e.missileTimer <= 0) {
-              e.missileTimer = 5.4 * diff.enemyReload;
+              e.missileTimer = 7.6 * diff.enemyReload;
               audio.missile();
               projectiles.push({
-                x: e.x, y: e.y, vx: Math.cos(angG) * 240, vy: Math.sin(angG) * 240,
-                angle: angG, speed: 325, turnRate: 3.0,
-                damage: Math.round(115 * e.dmgScale), pen: 0.56, armorMult: 1.45, splash: 42,
+                x: e.x, y: e.y, vx: Math.cos(angG) * 230, vy: Math.sin(angG) * 230,
+                angle: angG, speed: 305, turnRate: 2.6,
+                damage: Math.round(88 * e.dmgScale), pen: 0.50, armorMult: 1.35, splash: 38,
                 isMissile: true, side: 'enemy', fromPlayer: false,
                 originTier: 2, antiAir: !!boatTgt.isAir, target: boatTgt, life: 4.0, color: '#fb7185',
               });
@@ -7049,7 +7850,9 @@
         const dToF = fireTarget ? dist(e.x, e.y, fireTarget.x, fireTarget.y) : Infinity;
         const canSee = fireTarget && canShootByElevation(e, fireTarget) && (fireTarget.isAir || !segmentBlockedByObstacles(e.x, e.y, fireTarget.x, fireTarget.y, eElev));
         const holdingHighGround = isBreakthrough() && canSee && !fireTarget.isAir && eElev > getGroundTier(fireTarget.x, fireTarget.y) && dToF <= e.arch.range;
-        const capToContest = capturePoints.find(c => c.active && c.owner === 'friendly') || capturePoints.find(c => c.active);
+        const capToContest = evacState.active
+          ? (evacState.leg === 3 && evacState.perimeter ? evacState.perimeter : (allies.find(a => a.kind === 'evac_unit' && a.hp > 0 && !a.extracted) || player))
+          : (capturePoints.find(c => c.active && c.owner === 'friendly') || capturePoints.find(c => c.active));
         const rawNav = (canSee && dToF < 440) ? fireTarget : (capToContest || target || { x: WORLD_W / 2, y: WORLD_H / 2 });
         const navGoal = getRampGuidedGoal(e, rawNav);
         const angToNav = Math.atan2(navGoal.y - e.y, navGoal.x - e.x);
@@ -7401,7 +8204,9 @@
             : '你顶住了 C区通信警报触发的标枪999饱和打击与堡垒最高红色警戒，杀入 D区核心禁区、轰破气密主闸门，彻底斩杀了全新双形态反扑终极Boss「红岸极光 · 炽红天罚歼灭者」！')
           : '你已攻破四层立体海陆防线、击败装甲列车与双战争巨兽，并依托岸防反舰工事击沉了敌方导弹驱逐舰！'}</div>
       `;
-      btnResPrimary.textContent = '再战一局 (Enter)';
+      btnResPrimary.textContent = isRC
+        ? '🚨 启动第四幕 · 护送技能代表连队全军大撤退 (Enter)'
+        : '再战一局 (Enter)';
       if (btnResForceD) {
         if (isRC && isRCSilentClear) btnResForceD.classList.remove('hidden');
         else btnResForceD.classList.add('hidden');
@@ -8343,7 +9148,24 @@
         GL3D.cyl(cp.x, y, cp.y, 8, 28, 6, [col[0], col[1], col[2], 0.9]);
       }
 
-      // 5. 3D Field Repair & Refit Stations!
+      // 5. 3D Field Repair & Refit Stations + Act 4 Evacuation Extraction Beacons & Defense Perimeter!
+      if (evacState.active) {
+        if (evacState.leg === 3 && evacState.perimeter) {
+          const ep = evacState.perimeter;
+          const ey = getWorldHeight(ep.x, ep.y) + 2.5;
+          const pPulse = 0.55 + Math.sin(elapsed * 5) * 0.25;
+          GL3D.ring(ep.x, ey, ep.y, ep.r - 12, ep.r, 40, [0.22, 0.90, 0.52, pPulse]);
+          GL3D.ring(ep.x, ey + 1.5, ep.y, 44, 54, 24, [0.29, 0.87, 0.50, 0.82]);
+          GL3D.cyl(ep.x, ey, ep.y, 12, 180, 10, [0.22, 0.92, 0.55, 0.22], true);
+        } else {
+          const ey = getWorldHeight(WORLD_W / 2, evacState.extractY) + 2.5;
+          GL3D.quad(true, [160, ey, evacState.extractY], [WORLD_W - 160, ey, evacState.extractY], [WORLD_W - 160, ey, evacState.extractY + 90], [160, ey, evacState.extractY + 90], [0, 1, 0], [0.16, 0.85, 0.48, 0.24]);
+          GL3D.beam(160, ey + 2, evacState.extractY, WORLD_W - 160, ey + 2, evacState.extractY, 5, [0.29, 0.92, 0.55, 0.92]);
+          for (const bx of [420, 820, 1220]) {
+            GL3D.cyl(bx, ey, evacState.extractY + 25, 10, 110, 8, [0.22, 0.92, 0.55, 0.28], true);
+          }
+        }
+      }
       for (const dp of repairDepots) {
         const y = getWorldHeight(dp.x, dp.y);
         const activeCol = dp.active ? [0.20, 0.83, 0.60, 0.82] : [0.32, 0.38, 0.45, 0.35];
@@ -8511,10 +9333,50 @@
           GL3D.box(u.x, gy + 11.5, u.y, 54, 13, 27, u.hullAngle, [0.85, 0.47, 0.04, 1], [0.98, 0.80, 0.08, 1]);
           const [cabX, cabZ] = ptD(15, 0);
           GL3D.box(cabX, gy + 20.5, cabZ, 19, 10.5, 23, u.hullAngle, [0.22, 0.27, 0.34, 1], [0.98, 0.80, 0.08, 1]);
+          // Roof-mounted self-defense machine gun turret!
+          const mgA = u.mgAngle !== undefined ? u.mgAngle : u.hullAngle;
+          GL3D.cyl(cabX, gy + 26, cabZ, 4.5, 4, 8, [0.16, 0.20, 0.26, 1]);
+          GL3D.box(cabX + Math.cos(mgA) * 9, gy + 29, cabZ + Math.sin(mgA) * 9, 16, 2.6, 2.6, mgA, [0.98, 0.80, 0.08, 1]);
           const pulse = (u.detonateTimer || 0) > 0 ? (Math.floor(elapsed * 14) % 2 === 0 ? [1.0, 0.22, 0.18, 1] : [1.0, 0.92, 0.24, 1]) : [0.96, 0.26, 0.24, 1];
           const [bedX, bedZ] = ptD(-12, 0);
           GL3D.box(bedX, gy + 21.5, bedZ, 24, 10.5, 20, u.hullAngle, pulse);
           GL3D.ring(u.x, gy + 1.4, u.y, 26, 31, 18, (u.detonateTimer || 0) > 0 ? [0.98, 0.25, 0.32, 0.85] : [0.98, 0.80, 0.08, 0.68]);
+        } else if (u.kind === 'evac_unit') {
+          if (u.extracted) return;
+          const ca = Math.cos(u.hullAngle), sa = Math.sin(u.hullAngle);
+          const ptE = (lx, lz) => [u.x + lx * ca - lz * sa, u.y + lx * sa + lz * ca];
+          const cMain = hexToRgba(u.color, 1), cDark = hexToRgba(u.dark, 1), cAcc = hexToRgba(u.accent, 1);
+          GL3D.box(u.x, gy + 0.55, u.y, 64, 0.25, 36, u.hullAngle, [0, 0, 0, 0.42], [0, 0, 0, 0.42], true);
+          for (const sd of [-1, 1]) {
+            for (const fr of [-17, 0, 17]) {
+              const [wx, wz] = ptE(fr, sd * 14.5);
+              GL3D.box(wx, gy + 4.2, wz, 10, 8.4, 5, u.hullAngle, [0.09, 0.11, 0.15, 1]);
+            }
+          }
+          GL3D.box(u.x, gy + 11.2, u.y, 52, 12, 26, u.hullAngle, cMain, cAcc);
+          const [cabX, cabZ] = ptE(15, 0);
+          GL3D.box(cabX, gy + 19.5, cabZ, 17, 9.5, 22, u.hullAngle, cDark, cAcc);
+          const [rearX, rearZ] = ptE(-10, 0);
+          if (u.regId === 'missile') {
+            for (const sd of [-6, 6]) {
+              const [mx, mz] = ptE(-8, sd);
+              GL3D.box(mx, gy + 21.5, mz, 36, 7, 6.5, u.hullAngle, [0.92, 0.94, 0.98, 1], [0.96, 0.24, 0.36, 1]);
+            }
+          } else if (u.regId === 'artillery') {
+            GL3D.box(rearX, gy + 23.5, rearZ, 24, 11, 20, u.turretAngle, cDark, [0.98, 0.80, 0.08, 1]);
+          } else if (u.regId === 'air') {
+            GL3D.box(rearX, gy + 20.5, rearZ, 24, 10, 21, u.hullAngle, cDark, cAcc);
+            GL3D.box(rearX, gy + 29.5, rearZ, 22, 4, 4, elapsed * 4.5, cAcc);
+          } else if (u.regId === 'engineer') {
+            GL3D.box(rearX, gy + 20, rearZ, 26, 9, 21, u.hullAngle, [0.16, 0.26, 0.36, 1], cAcc);
+            GL3D.box(rearX, gy + 26, rearZ, 28, 3.5, 5, u.hullAngle + 0.25, [0.98, 0.80, 0.08, 1]);
+          } else if (u.regId === 'demo') {
+            GL3D.box(rearX, gy + 21, rearZ, 24, 10, 20, u.hullAngle, [0.96, 0.26, 0.24, 1], [0.98, 0.80, 0.08, 1]);
+          } else {
+            GL3D.box(rearX, gy + 20.5, rearZ, 24, 9, 20, u.turretAngle, cDark, cAcc);
+            GL3D.box(rearX + Math.cos(u.turretAngle) * 14, gy + 21, rearZ + Math.sin(u.turretAngle) * 14, 18, 3.2, 3.2, u.turretAngle, cAcc);
+          }
+          GL3D.ring(u.x, gy + 1.5, u.y, 26, 30, 18, [cMain[0], cMain[1], cMain[2], 0.72]);
         } else if (u.kind === 'infantry' || u.kind === 'ally_infantry') {
           const isF = u.side === 'friendly';
           const bc = isF ? [0.10, 0.65, 0.42, 1] : [0.95, 0.48, 0.16, 1];
@@ -8727,9 +9589,15 @@
             const [px, pz] = ptG(24, wy);
             GL3D.box(px, ay + 2, pz, 2.5, 16, 3, elapsed * 26 + wy, [0.85, 0.94, 1.0, 0.78], null, true);
           }
-          // Glowing port-side 105mm M102 + 30mm gatling gun pods
+          // Glowing port-side 25mm MG + 40mm autocannon + AGM cruise missile rack & Single-Target Aerial Lock Laser!
           const [gpX, gpZ] = ptG(-4, -10);
           GL3D.box(gpX, ay - 4, gpZ, 26, 4.5, 5, u.hullAngle, [0.98, 0.80, 0.08, 1]);
+          if (u.lockedTarget && u.lockedTarget.hp > 0) {
+            const lt = u.lockedTarget;
+            const lty = getWorldHeight(lt.x, lt.y) + (lt.isAir ? 112 : 20);
+            GL3D.beam(u.x, ay - 5, u.y, lt.x, lty, lt.y, 2.2, [0.98, 0.30, 0.45, 0.72]);
+            GL3D.ring(lt.x, lty + 2, lt.y, 24 + Math.sin(elapsed * 10) * 4, 30 + Math.sin(elapsed * 10) * 4, 20, [0.98, 0.28, 0.42, 0.85]);
+          }
           return;
         }
         const ay = gy + 112;
@@ -8884,6 +9752,7 @@
       };
 
       for (const cp of capturePoints) {
+        if (evacState.active) continue;
         const p = GL3D.project(cp.x, getWorldHeight(cp.x, cp.y) + 34, cp.y);
         if (!p.visible) continue;
         const col = !cp.active ? '#94a3b8' : (cp.owner === 'friendly' ? '#4ade80' : (cp.owner === 'enemy' ? '#f87171' : '#e2e8f0'));
@@ -8921,13 +9790,15 @@
         }
       }
       for (const a of allies) {
-        if (a.hp <= 0) continue;
+        if (a.hp <= 0 || a.extracted) continue;
         const alt = a.kind === 'behemoth' ? 52 : (a.kind === 'ally_train' ? ((isBreakthrough() && (a.railY === 1115 || (getMap().id === 'redcoast' && a.railY === 1400)) ? 56 : 0) - getWorldHeight(a.x, a.y) + 48) : (a.isAir ? 26 : 36));
-        const lbl = a.kind === 'demo_truck'
-          ? ((a.detonateTimer || 0) > 0 ? `💣 #${a.convoyIdx || ''} 引爆 ${a.detonateTimer.toFixed(1)}s!` : `🚚 爆破车 #${a.convoyIdx || ''}`)
-          : (a.kind === 'ally_gunship' ? `✈ AC-130 炮艇 (${Math.ceil(a.life)}s)`
-          : (a.kind === 'behemoth' ? '★ 友军战争巨兽' : (a.kind === 'ally_train' ? '🚂 友军装甲列车' : (a.isAntiShip ? '⚓ 岸防反舰工事' : (a.isAir ? '武直-10' : null)))));
-        drawProjectedBar(a, alt, lbl, a.kind === 'demo_truck' ? '#fde047' : ((a.kind === 'ally_train' || a.kind === 'ally_gunship') ? '#38bdf8' : '#fde047'));
+        const lbl = a.kind === 'evac_unit'
+          ? `🛡 ${a.regShort}#${a.regIdx}`
+          : (a.kind === 'demo_truck'
+            ? ((a.detonateTimer || 0) > 0 ? `💣 #${a.convoyIdx || ''} 引爆 ${a.detonateTimer.toFixed(1)}s!` : `🚚 爆破车 #${a.convoyIdx || ''}`)
+            : (a.kind === 'ally_gunship' ? `✈ AC-130 炮艇 (${Math.ceil(a.life)}s)`
+            : (a.kind === 'behemoth' ? '★ 友军战争巨兽' : (a.kind === 'ally_train' ? '🚂 友军装甲列车' : (a.isAntiShip ? '⚓ 岸防反舰工事' : (a.isAir ? '武直-10' : null))))));
+        drawProjectedBar(a, alt, lbl, a.kind === 'evac_unit' ? a.accent : (a.kind === 'demo_truck' ? '#fde047' : ((a.kind === 'ally_train' || a.kind === 'ally_gunship') ? '#38bdf8' : '#fde047')));
       }
       for (const e of enemies) {
         if (e.hp <= 0) continue;
@@ -9234,7 +10105,29 @@
       ctx.strokeStyle = 'rgba(248,113,113,0.45)'; ctx.lineWidth = 4;
       ctx.strokeRect(4, 4, WORLD_W - 8, WORLD_H - 8);
 
-      // 2. Capture Points, Repair Depots & Destroyable Enemy Strongholds
+      // 2. Capture Points, Repair Depots, Strongholds & Act 4 Evacuation Extraction Beacons (2D)
+      if (evacState.active) {
+        ctx.save();
+        if (evacState.leg === 3 && evacState.perimeter) {
+          const ep = evacState.perimeter;
+          ctx.fillStyle = 'rgba(34,197,94,0.12)';
+          ctx.beginPath(); ctx.arc(ep.x, ep.y, ep.r, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 3.5; ctx.setLineDash([14, 8]);
+          ctx.beginPath(); ctx.arc(ep.x, ep.y, ep.r, elapsed * 0.4, elapsed * 0.4 + Math.PI * 2); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#86efac'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('🛡 攀升撤离防守圈 · 攻防转换坚守阵地', ep.x, ep.y - ep.r - 12);
+        } else {
+          ctx.fillStyle = 'rgba(34,197,94,0.18)';
+          ctx.fillRect(140, evacState.extractY, WORLD_W - 280, 95);
+          ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 4; ctx.setLineDash([14, 8]);
+          ctx.beginPath(); ctx.moveTo(140, evacState.extractY); ctx.lineTo(WORLD_W - 140, evacState.extractY); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#86efac'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('▼ 护送技能代表连队越过此绿线撤离 ▼', WORLD_W / 2, evacState.extractY + 34);
+        }
+        ctx.restore();
+      }
       for (const cp of capturePoints) drawCapturePoint(cp);
       for (const dp of repairDepots) drawRepairDepot(dp);
       for (const sh of strongholds) drawStronghold(sh);
@@ -9743,7 +10636,9 @@
     }
 
     function drawUnit(u) {
-      if (u.kind === 'infantry' || u.kind === 'ally_infantry') drawInfantrySquad(u);
+      if (u.extracted) return;
+      if (u.kind === 'evac_unit') drawEvacUnit2D(u);
+      else if (u.kind === 'infantry' || u.kind === 'ally_infantry') drawInfantrySquad(u);
       else if (u.kind === 'fort_turret') drawFortificationTurret(u);
       else if (u.kind === 'ally_train' || u.kind === 'enemy_train') drawArmoredTrain2D(u);
       else if (u.kind === 'enemy_destroyer') drawDestroyer2D(u);
@@ -10028,6 +10923,15 @@
         ctx.fillStyle = '#facc15'; ctx.fillRect(-10, -10, 22, 3);
         ctx.fillStyle = 'rgba(224,242,254,0.8)';
         for (const py of [-34, -18, 18, 34]) ctx.fillRect(12, py - 5, 3, 10);
+        if (u.lockedTarget && u.lockedTarget.hp > 0) {
+          ctx.restore();
+          ctx.save();
+          ctx.strokeStyle = 'rgba(244,63,94,0.75)'; ctx.lineWidth = 2; ctx.setLineDash([8, 5]);
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(u.lockedTarget.x - u.x, u.lockedTarget.y - u.y); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 2.4;
+          ctx.beginPath(); ctx.arc(u.lockedTarget.x - u.x, u.lockedTarget.y - u.y, 26 + Math.sin(elapsed * 10) * 3, 0, Math.PI * 2); ctx.stroke();
+        }
       } else if (u.arch && u.arch.isKamikaze) {
         ctx.strokeStyle = '#fda4af'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(-10, -10); ctx.lineTo(10, 10); ctx.moveTo(10, -10); ctx.lineTo(-10, 10); ctx.stroke();
@@ -10058,6 +10962,35 @@
       ctx.fillStyle = isF ? '#34d399' : '#f43f5e'; ctx.fillRect(-bw / 2, -33, bw * clamp(u.hp / u.maxHp, 0, 1), 5);
       ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = isF ? '#6ee7b7' : '#fda4af';
       ctx.fillText(u.kind === 'ally_gunship' ? `✈ AC-130 炮艇 (${Math.ceil(u.life)}s)` : (isF ? '武直支援' : (u.arch.isKamikaze ? '无人机' : '敌武直')), 0, -39);
+      ctx.restore();
+    }
+
+    function drawEvacUnit2D(u) {
+      ctx.save(); ctx.translate(u.x, u.y);
+      ctx.strokeStyle = u.color; ctx.lineWidth = 1.6; ctx.globalAlpha = 0.55;
+      ctx.beginPath(); ctx.arc(0, 0, 27, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1;
+      ctx.save(); ctx.rotate(u.hullAngle);
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(-26, -16, 52, 32);
+      ctx.fillStyle = u.color; ctx.fillRect(-24, -13, 48, 26);
+      ctx.fillStyle = u.dark; ctx.fillRect(8, -10, 14, 20);
+      if (u.regId === 'missile') {
+        ctx.fillStyle = '#f8fafc'; ctx.fillRect(-22, -8, 28, 6); ctx.fillRect(-22, 2, 28, 6);
+        ctx.fillStyle = '#f43f5e'; ctx.fillRect(2, -8, 6, 6); ctx.fillRect(2, 2, 6, 6);
+      } else if (u.regId === 'artillery') {
+        ctx.fillStyle = '#fde047'; ctx.fillRect(-20, -9, 22, 18);
+      } else if (u.regId === 'air') {
+        ctx.save(); ctx.translate(-10, 0); ctx.rotate(elapsed * 4.5);
+        ctx.fillStyle = '#e9d5ff'; ctx.fillRect(-10, -2, 20, 4); ctx.restore();
+      } else {
+        ctx.fillStyle = u.accent; ctx.fillRect(-18, -7, 20, 14);
+      }
+      ctx.restore();
+      const bw = 48, bx = -bw / 2, by = -32;
+      ctx.fillStyle = 'rgba(15,23,42,0.92)'; ctx.fillRect(bx - 1, by - 1, bw + 2, 11);
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(bx, by, bw * clamp(u.armor / Math.max(1, u.maxArmor), 0, 1), 3.5);
+      ctx.fillStyle = '#4ade80'; ctx.fillRect(bx, by + 4.5, bw * clamp(u.hp / u.maxHp, 0, 1), 4.5);
+      ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = u.accent;
+      ctx.fillText(`🛡 ${u.regShort}#${u.regIdx}`, 0, by - 4);
       ctx.restore();
     }
 
@@ -10464,7 +11397,7 @@
       } else if (loanDebt > 0) {
         badges.push({ text: `💳 战地借贷待还：下回合自动 1.5倍扣除 -${loanDebt} 积分`, bg: 'rgba(12,74,110,0.88)', fg: '#7dd3fc' });
       }
-      if (isBreakthrough()) {
+      if (isBreakthrough() && !evacState.active) {
         const secIdx = stageNum - 1;
         const secDef = getMap().sectors[secIdx];
         if (secDef && secDef.isNavalFinale) {
@@ -10510,7 +11443,7 @@
           const isBR = getMap().id === 'bridge_assault';
           const terTag = ter === 'road' ? ' · 战备路加速' : (ter === 'mud' ? (isRC ? ' · 深雪减速' : ' · 泥沼减速') : (ter === 'bush' ? ' · 林带隐蔽' : ''));
           if (isBR) {
-            if (isUnitInBridgeSea(player)) badges.push({ text: '🌊 05式两栖战车海面航行中 · 反舰火力 +35%（可击沉炮艇/055驱逐舰）', bg: 'rgba(14,116,144,0.92)', fg: '#7dd3fc' });
+            if (isUnitInBridgeSea(player)) badges.push({ text: '🌊 05式两栖战车海面喷水推进中 (+24%海速 · 水冷+35血/秒 · 反舰+65%)', bg: 'rgba(14,116,144,0.92)', fg: '#7dd3fc' });
             else if (player.y < BRIDGE_GEO.yNorth + 10) badges.push({ text: `🏔️ 桥北岸防阵地${terTag} · [5]建反舰工事`, bg: 'rgba(12,74,110,0.88)', fg: '#7dd3fc' });
             else if (player.y < BRIDGE_GEO.ySouth + 10) badges.push({ text: `🌉 2100m 跨海钢桥面${terTag} · 防4段红标断栏坠海`, bg: 'rgba(6,78,59,0.86)', fg: '#6ee7b7' });
             else badges.push({ text: `⚓ 南岸桥头集结地${terTag} · 免费维修改装 / 两侧两栖下水坡道`, bg: 'rgba(69,26,3,0.86)', fg: '#fcd34d' });
@@ -10622,7 +11555,7 @@
       }
 
       // Bridge Escort Top-Center Status Banner (Rest Timer / 5-Truck Convoy Escort / 2nd 055 Destroyer Alert!)
-      if (getMap().id === 'bridge_assault') {
+      if (getMap().id === 'bridge_assault' && !evacState.active) {
         const aliveDemos = allies.filter(a => a.kind === 'demo_truck' && a.hp > 0);
         const armingDemos = aliveDemos.filter(a => (a.detonateTimer || 0) > 0);
         const leadDemo = aliveDemos.reduce((best, cur) => (!best || cur.y < best.y) ? cur : best, null);
@@ -10684,6 +11617,70 @@
         ctx.restore();
       }
 
+      // Act 4 Grand Evacuation Top-Center Banner (Legs 1-2 Convoy Status / Leg 3 01:30 Offense-Defense Holdout Countdown!)
+      if (evacState.active) {
+        const survReg = getSurvivingEvacRegiments();
+        const survVeh = getSurvivingEvacVehicles();
+        const isHold = evacState.leg === 3;
+        ctx.save();
+        const bw = Math.min(520, VIEW_W - 210), bh = isHold ? 74 : 62;
+        const bx = VIEW_W >= 960 ? Math.min(VIEW_W - 170 - bw, Math.max(400, (VIEW_W - bw) / 2 + 65)) : (VIEW_W - bw) / 2;
+        const by = document.fullscreenElement ? 50 : 10;
+        const urgentFinal = isHold && evacState.holdoutTimer <= 15;
+        ctx.fillStyle = isHold
+          ? (urgentFinal && Math.floor(elapsed * 5) % 2 === 0 ? 'rgba(6,78,59,0.95)' : 'rgba(15,23,42,0.94)')
+          : 'rgba(15,23,42,0.92)';
+        ctx.fillRect(bx, by, bw, bh);
+        ctx.strokeStyle = survReg <= 3 ? '#f43f5e' : (isHold ? '#4ade80' : '#facc15');
+        ctx.lineWidth = isHold ? 2.5 : 2;
+        ctx.strokeRect(bx, by, bw, bh);
+
+        if (isHold) {
+          const secs = Math.ceil(Math.max(0, evacState.holdoutTimer));
+          const mm = String(Math.floor(secs / 60)).padStart(2, '0');
+          const ss = String(secs % 60).padStart(2, '0');
+          ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'left'; ctx.fillStyle = '#86efac';
+          ctx.fillText(`🛡 攻防转换 · 坚守攀升撤离点（存活连队 ${survReg}/6 · 需≥3）`, bx + 12, by + 19);
+          ctx.font = 'bold 20px monospace'; ctx.textAlign = 'right';
+          ctx.fillStyle = urgentFinal ? '#4ade80' : '#fde047';
+          ctx.fillText(`${mm}:${ss}`, bx + bw - 12, by + 23);
+          const barX = bx + 12, barW = bw - 24;
+          ctx.fillStyle = '#1e293b'; ctx.fillRect(barX, by + 30, barW, 8);
+          const holdPct = clamp(1 - evacState.holdoutTimer / Math.max(1, evacState.holdoutMax), 0, 1);
+          ctx.fillStyle = urgentFinal ? '#4ade80' : '#22c55e';
+          ctx.fillRect(barX, by + 30, barW * holdPct, 8);
+          ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center';
+          const strip = EVAC_REGIMENTS.map(r => {
+            const al = evacState.regiments[r.id] ? evacState.regiments[r.id].alive : 0;
+            return `${r.short}${al > 0 ? `${al}/3` : '✖禁'}`;
+          }).join(' · ');
+          ctx.fillStyle = '#e2e8f0';
+          ctx.fillText(strip, bx + bw / 2, by + 53);
+          ctx.font = 'bold 10px sans-serif'; ctx.fillStyle = '#94a3b8';
+          ctx.fillText('靠近护送连队按 [Q] 群体抢修 · 倒计时归零自动进入全军胜利致敬动画！', bx + bw / 2, by + 68);
+        } else {
+          const onField = allies.filter(a => a.kind === 'evac_unit' && a.hp > 0 && !a.extracted).length;
+          const extDone = Math.max(0, survVeh - onField);
+          const legLabel = evacState.leg === 1 ? '红岸基地南撤突围 (1/3)' : '2100m 跨海长桥南渡 (2/3)';
+          ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left'; ctx.fillStyle = '#fde047';
+          ctx.fillText(`🚨 第四幕 · ${legLabel} · 存活连队 ${survReg}/6（≥3成功）`, bx + 10, by + 18);
+          ctx.textAlign = 'right'; ctx.fillStyle = '#6ee7b7';
+          ctx.fillText(`已抵集结区 ${extDone}/${survVeh}`, bx + bw - 10, by + 18);
+          const barX = bx + 10, barW = bw - 20;
+          ctx.fillStyle = '#1e293b'; ctx.fillRect(barX, by + 24, barW, 7);
+          ctx.fillStyle = '#22c55e'; ctx.fillRect(barX, by + 24, barW * (survVeh > 0 ? extDone / survVeh : 0), 7);
+          ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center'; ctx.fillStyle = '#e2e8f0';
+          const strip = EVAC_REGIMENTS.map(r => {
+            const al = evacState.regiments[r.id] ? evacState.regiments[r.id].alive : 0;
+            return `${r.short}${al > 0 ? `${al}/3` : '✖禁'}`;
+          }).join(' · ');
+          ctx.fillText(strip, bx + bw / 2, by + 44);
+          ctx.font = 'bold 10px sans-serif'; ctx.fillStyle = '#94a3b8';
+          ctx.fillText('任一技能代表连队全灭将永久禁用该技能 · 靠近按 [Q] 群修护送车队！', bx + bw / 2, by + 57);
+        }
+        ctx.restore();
+      }
+
       // Blinding Full-Screen Nuclear Thermal Flash Overlay!
       if (nukeFlash > 0) {
         ctx.save();
@@ -10736,6 +11733,9 @@
 
       if (state === 'hangar') {
         hudWave.textContent = '战前整备车库';
+      } else if (evacState.active) {
+        const legNames = ['', '第四幕(1/3) · 红岸基地南撤突围', '第四幕(2/3) · 2100m 跨海长桥反向南渡', '第四幕(3/3) · 攀升撤离点 01:30 攻防坚守'];
+        hudWave.textContent = legNames[evacState.leg] || '第四幕 · 全军大撤退';
       } else if (isBreakthrough()) {
         hudWave.textContent = map.sectors[Math.min(stageNum - 1, map.sectors.length - 1)].name;
       } else {
@@ -10748,7 +11748,14 @@
       hudAllies.textContent = anchors > 0 ? `${anchors}(可复活)` : '0(无复活)';
       hudAllies.className = anchors > 0 ? 'text-[var(--success)] font-mono' : 'text-[var(--error)] font-mono';
 
-      if (isBreakthrough()) {
+      if (evacState.active) {
+        if (evacState.leg === 3) {
+          const s = Math.ceil(Math.max(0, evacState.holdoutTimer));
+          hudCaps.textContent = `坚守 ${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+        } else {
+          hudCaps.textContent = `连队 ${getSurvivingEvacRegiments()}/6`;
+        }
+      } else if (isBreakthrough()) {
         const secIdx = stageNum - 1;
         const secDef = map.sectors[secIdx];
         if (secDef && secDef.isNavalFinale) {
@@ -10833,6 +11840,15 @@
     function updateDeployButtonStates() {
       for (const k of Object.keys(SUPPORT_DEFS)) {
         const el = depEls[k];
+        const lockedReg = getLockedSupportRegiment(k);
+        if (lockedReg) {
+          el.cd.style.height = '100%';
+          el.cost.textContent = '已禁用';
+          el.btn.style.opacity = '0.35';
+          el.btn.style.borderColor = '#f43f5e';
+          continue;
+        }
+        el.btn.style.borderColor = '';
         const cd = cheatMode ? 0 : supportCds[k];
         const maxCd = Math.max(0.1, getSupportCd(k));
         const cost = getSupportCost(k);
@@ -10948,7 +11964,15 @@
           bridgeState.restTimer = 0.01;
         } else if (state === 'stage_clear') {
           btnResPrimary.click();
-        } else if (state === 'gameover' || state === 'victory') startCampaign();
+        } else if (state === 'victory' && overlayCinematic && !overlayCinematic.classList.contains('hidden')) {
+          if (btnCinAgain) btnCinAgain.click();
+        } else if (state === 'gameover' || state === 'victory') {
+          if (state === 'victory' && getMap().id === 'redcoast' && !evacState.active) {
+            startEvacuationCampaign(true);
+          } else {
+            startCampaign();
+          }
+        }
         return;
       }
       if (e.code === 'Escape' && state === 'refit') {
@@ -11108,9 +12132,15 @@
     mapButtons.forEach(b => b.addEventListener('click', () => {
       if (b.dataset.map === 'grand') {
         grandCampaignActive = true;
+        evacModeSelected = false;
         selectedMapIdx = 0;
+      } else if (b.dataset.map === 'evac') {
+        grandCampaignActive = true;
+        evacModeSelected = true;
+        selectedMapIdx = 3;
       } else {
         grandCampaignActive = false;
+        evacModeSelected = false;
         selectedMapIdx = parseInt(b.dataset.map, 10);
       }
       renderHangarUI();
@@ -11155,6 +12185,10 @@
     btnResPrimary.addEventListener('click', () => {
       audio.unlock();
       if (state === 'stage_clear') {
+        if (evacState.active) {
+          startEvacuationLeg(evacState.leg + 1);
+          return;
+        }
         const map = getMap();
         if (map.id === 'ascension' && stageNum >= map.sectors.length && grandCampaignActive) {
           transitionToNextAct(4, 450, 8, true);
@@ -11163,10 +12197,25 @@
         } else {
           startStage(stageNum + 1, false);
         }
+      } else if (state === 'victory' && getMap().id === 'redcoast' && !evacState.active) {
+        startEvacuationCampaign(true);
       } else {
         startCampaign();
       }
     });
+    if (btnCinSkip) btnCinSkip.addEventListener('click', () => { audio.unlock(); triggerEvacVictoryCinematic(true); });
+    if (btnCinReplay) btnCinReplay.addEventListener('click', () => { audio.unlock(); triggerEvacVictoryCinematic(false); });
+    if (btnCinAgain) btnCinAgain.addEventListener('click', () => {
+      audio.unlock();
+      clearCinematicTimers();
+      if (overlayCinematic) overlayCinematic.classList.add('hidden');
+      evacState.active = false;
+      evacModeSelected = false;
+      grandCampaignActive = true;
+      selectedMapIdx = 0;
+      startCampaign();
+    });
+    if (btnCinHangar) btnCinHangar.addEventListener('click', () => { audio.unlock(); openHangar(); });
     if (btnResBridgeNext) {
       btnResBridgeNext.addEventListener('click', () => {
         audio.unlock();
