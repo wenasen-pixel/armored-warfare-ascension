@@ -725,7 +725,7 @@
         <span class="inline-flex items-center gap-1.5 font-semibold text-[var(--foreground)]">
           <span class="inline-block w-2.5 h-2.5 rounded-sm bg-[var(--primary)]"></span>
           <span id="hud-wave">战前整备车库</span>
-          <span id="hud-ver-badge" class="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-mono text-[10px]">v2.0.1</span>
+          <span id="hud-ver-badge" class="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-mono text-[10px]">v2.1</span>
         </span>
         <span class="text-[var(--muted-foreground)]">兵力 <strong id="hud-tickets" class="text-[var(--success)] font-mono">16票</strong></span>
         <span class="text-[var(--muted-foreground)]">积分 <strong id="hud-pts" class="text-[var(--warning)] font-mono">150</strong></span>
@@ -900,12 +900,12 @@
       <!-- Version Stamp & Update Notes Strip (Always Visible in Hangar!) -->
       <div class="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-md border border-emerald-500/35 bg-emerald-950/30 text-[11px] leading-snug">
         <div class="flex items-center gap-2 flex-wrap">
-          <span class="px-1.5 py-0.5 rounded bg-emerald-500/25 border border-emerald-400/60 text-emerald-300 font-mono font-bold">当前版本 v2.0.1</span>
-          <span class="text-slate-200 font-semibold">3D 工业立体建模重塑 · AC-130 空投复活锚点 · 全四幕审核修复版</span>
+          <span class="px-1.5 py-0.5 rounded bg-emerald-500/25 border border-emerald-400/60 text-emerald-300 font-mono font-bold">当前版本 v2.1</span>
+          <span class="text-slate-200 font-semibold">3D 立体建模重塑 · AC-130 空投锚点 · 攀升海岸翻山撤离+01:30死守</span>
           <span class="text-slate-400 font-mono">2027.01.01</span>
         </div>
         <div class="text-slate-300">
-          更新：① 全系战车、055驱逐舰、炮艇、战争巨兽、装甲列车与 AC-130 3D 重塑 + 跨海大桥 4 座斜拉索钢塔、3D 松林、维修站龙门架及海港/红岸建筑细节 ② AC-130 新增免费空投「战地复活锚点+补给箱」（盘旋期再按[C]投放，着陆永久可复活+维修光环，返航/阵亡自动保底空投）③ 修复跨海战间修整期敌方炮兵误轰炸、敌我装甲列车同轨重合穿模（改为相撞弹开），并彻底消除第四幕撤离车队互相拥堵、卡掩体与集结区隐形空气墙问题！
+          更新：① 第四幕(3/3) 攀升路线完整地理衔接：跨海大桥南渡后抵达攀升北港海岸，先护送全军爬坡登顶 C区峰顶再沿山路下撤至南岸撤离点，全员就位后再正式开启 01:30 攻防死守终局 ② 全系战车/055驱逐舰/炮艇/巨兽/列车/AC-130 3D 重塑 + 跨海斜拉索钢塔、3D松林、维修龙门架与海港/红岸建筑 ③ AC-130 免费空投「战地复活锚点+补给箱」④ 彻底解决撤离车队互相拥堵、卡掩体与集结区空气墙，并修复修整期敌炮误轰与装甲列车同轨重合！
         </div>
       </div>
     </div>
@@ -1537,8 +1537,8 @@
           { type: 'mud',  x: 440,  y: 2065, w: 320, h: 165,  label: '海岸泥沼 (-28%速)' },
           { type: 'mud',  x: 1120, y: 1140, w: 105, h: 130 },
           { type: 'bush', x: 115,  y: 1145, w: 210, h: 155,  label: '高地林带(隐蔽)' },
-          { type: 'bush', x: 465,  y: 1745, w: 225, h: 115,  label: '崖下林带(隐蔽)' },
-          { type: 'bush', x: 965,  y: 1120, w: 105, h: 125,  label: '坡前林带(隐蔽)' },
+          { type: 'bush', x: 420,  y: 1898, w: 210, h: 92,   label: '崖下林带(隐蔽)' },
+          { type: 'bush', x: 920,  y: 1120, w: 105, h: 125,  label: '坡前林带(隐蔽)' },
           { type: 'bush', x: 120,  y: 575,  w: 200, h: 135,  label: '山脊林带(隐蔽)' },
         ],
         ramps: [
@@ -1573,7 +1573,7 @@
           // Sector A Cover + Low-Ground Ramp Approach Bunkers + Explosive Barrels
           { x: 360,  y: 2015, w: 190, h: 30, dest: true,  hp: 250, type: 'brick' },
           { x: 840,  y: 1945, w: 150, h: 48, dest: false, type: 'bunker' },
-          { x: 525,  y: 1790, w: 130, h: 36, dest: false, type: 'bunker' },
+          { x: 525,  y: 1844, w: 130, h: 36, dest: false, type: 'bunker' },
           { x: 1120, y: 2085, w: 160, h: 32, dest: true,  hp: 250, type: 'brick' },
           { x: 1035, y: 1925, w: 34,  h: 34, dest: true,  hp: 65,  type: 'barrel' },
           { x: 645,  y: 1865, w: 34,  h: 34, dest: true,  hp: 65,  type: 'barrel' },
@@ -1592,9 +1592,9 @@
           { x: 1265, y: 785,  w: 165, h: 36, dest: true,  hp: 310, type: 'brick' },
           { x: 965,  y: 715,  w: 34,  h: 34, dest: true,  hp: 65,  type: 'barrel' },
           { x: 615,  y: 650,  w: 34,  h: 34, dest: true,  hp: 65,  type: 'barrel' },
-          // Sector D Coastal Quay Protective Bunkers
-          { x: 580,  y: 335,  w: 110, h: 34, dest: false, type: 'bunker' },
-          { x: 950,  y: 335,  w: 110, h: 34, dest: false, type: 'bunker' },
+          // Sector D Coastal Quay Protective Bunkers (clear of y=388 railway!)
+          { x: 580,  y: 318,  w: 110, h: 34, dest: false, type: 'bunker' },
+          { x: 950,  y: 318,  w: 110, h: 34, dest: false, type: 'bunker' },
         ],
         sectors: [
           {
@@ -1658,9 +1658,9 @@
         ],
         obstacles: [
           { x: 320,  y: 220, w: 160, h: 42, dest: false, type: 'concrete' },
-          { x: 320,  y: 262, w: 42,  h: 120, dest: true, hp: 260, type: 'brick' },
+          { x: 320,  y: 262, w: 42,  h: 104, dest: true, hp: 260, type: 'brick' },
           { x: 1440, y: 220, w: 160, h: 42, dest: false, type: 'concrete' },
-          { x: 1558, y: 262, w: 42,  h: 120, dest: true, hp: 260, type: 'brick' },
+          { x: 1558, y: 262, w: 42,  h: 104, dest: true, hp: 260, type: 'brick' },
           { x: 830,  y: 185, w: 260, h: 40, dest: false, type: 'concrete' },
           { x: 585,  y: 515, w: 48,  h: 150, dest: true, hp: 300, type: 'brick' },
           { x: 1295, y: 515, w: 48,  h: 150, dest: true, hp: 300, type: 'brick' },
@@ -1707,7 +1707,7 @@
           { type: 'road', x: 650,  y: 515, w: 620, h: 130, label: '红沙主跑道 (+16%速)' },
           { type: 'mud',  x: 190,  y: 330, w: 210, h: 145, label: '软沙流沙区 (-28%速)' },
           { type: 'mud',  x: 1520, y: 710, w: 220, h: 135 },
-          { type: 'bush', x: 1310, y: 350, w: 180, h: 110, label: '绿洲灌木' },
+          { type: 'bush', x: 1310, y: 420, w: 180, h: 110, label: '绿洲灌木' },
         ],
         obstacles: [
           { x: 430,  y: 250, w: 210, h: 52, dest: false, type: 'bunker' },
@@ -1766,9 +1766,9 @@
           { type: 'road', x: 740,  y: 1280, w: 160, h: 1320, label: '红岸盘山战备路 (+16%速)' },
           { type: 'mud',  x: 180,  y: 2310, w: 260, h: 145,  label: '深雪积坑 (-28%速)' },
           { type: 'mud',  x: 1210, y: 2305, w: 250, h: 145,  label: '深雪积坑 (-28%速)' },
-          { type: 'bush', x: 470,  y: 2020, w: 210, h: 120,  label: '兴安松林(隐蔽)' },
-          { type: 'bush', x: 960,  y: 2020, w: 210, h: 120,  label: '兴安松林(隐蔽)' },
-          { type: 'bush', x: 605,  y: 1350, w: 120, h: 150,  label: '峡谷雪林(隐蔽)' },
+          { type: 'bush', x: 470,  y: 2106, w: 210, h: 105,  label: '兴安松林(隐蔽)' },
+          { type: 'bush', x: 960,  y: 2106, w: 210, h: 105,  label: '兴安松林(隐蔽)' },
+          { type: 'bush', x: 605,  y: 1438, w: 120, h: 132,  label: '峡谷雪林(隐蔽)' },
           { type: 'bush', x: 110,  y: 840,  w: 190, h: 130,  label: '主峰松林(隐蔽)' },
         ],
         ramps: [
@@ -4321,7 +4321,7 @@
         for (const k in supportCds) supportCds[k] = 0;
       }
       evacState = {
-        active: true, leg: 1, holdoutTimer: 90.0, holdoutMax: 90.0,
+        active: true, leg: 1, leg3Phase: 'march', holdoutTimer: 90.0, holdoutMax: 90.0,
         regiments: initEvacRegiments(), pursuitTimer: 3.0, waveCount: 0,
         extractY: 2440, perimeter: null, minRegimentsRequired: 3,
         milestone60: false, milestone40: false, milestone15: false,
@@ -4399,6 +4399,7 @@
         addPopup(820, 610, '🌉 第四幕(2/3)：存活载具已回满血甲（阵亡不复活）！全军经 2100m 跨海长桥反向南渡！', '#6ee7b7');
       } else {
         evacState.extractY = 2360;
+        evacState.leg3Phase = 'march';
         evacState.holdoutTimer = 90.0;
         evacState.holdoutMax = 90.0;
         evacState.perimeter = { x: 820, y: 2155, r: 285 };
@@ -4409,8 +4410,9 @@
             obstacles.splice(oi, 1);
           }
         }
-        player.x = 820; player.y = 1920; player.hullAngle = -Math.PI / 2; player.turretAngle = -Math.PI / 2;
-        addPopup(820, 1860, '🛡 第四幕(3/3) 终局攻防转换：已抵达攀升撤离点！死守 01:30 迎接撤离舰队！', '#4ade80');
+        // True geographic continuity: arriving from Cross-Sea Bridge onto Ascension North Coast Harbor (D-Port), climb to Summit & descend to South Beach Extraction Point!
+        player.x = 820; player.y = 355; player.hullAngle = Math.PI / 2; player.turretAngle = -Math.PI / 2;
+        addPopup(820, 315, '🚨 第四幕(3/3) 攀升海岸撤离：护送全军从北港爬坡登顶再下山抵南岸撤离点，就位后开启 01:30 死守！', '#fde047');
       }
 
       player.stuckAnchorX = player.x;
@@ -4453,7 +4455,7 @@
           sx = laneX;
           sy = 460 + row * 48;
         } else {
-          // Leg 3: Clean semicircular defensive formation inside Ascension South Beach Extraction Perimeter!
+          // Leg 3: Spawn along Ascension North Coast Harbor (aligned with West & East North Climb Ramps!), with final defensive slots at South Beach Extraction Perimeter!
           const ring = sIdx < 9 ? 0 : 1;
           const inRingIdx = ring === 0 ? sIdx : (sIdx - 9);
           const ringCount = ring === 0 ? Math.min(9, total) : Math.max(1, total - 9);
@@ -4461,7 +4463,13 @@
           const rad = ring === 0 ? 185 : 112;
           holdX = evacState.perimeter.x + Math.cos(ang) * rad;
           holdY = evacState.perimeter.y + Math.sin(ang) * rad + 25;
-          sx = holdX; sy = holdY; laneX = holdX;
+          const westCol = sIdx % 2 === 0;
+          const subIdx = Math.floor(sIdx / 2);
+          const cCol = subIdx % 3;
+          const cRow = Math.floor(subIdx / 3);
+          sx = (westCol ? 440 : 1040) + cCol * 78;
+          sy = 290 + cRow * 44;
+          laneX = sx;
         }
         allies.push({
           id: `evac_${reg.id}_${idx}_${Math.random().toString(36).slice(2, 6)}`,
@@ -4469,7 +4477,7 @@
           name: `${reg.short} #${idx}`,
           regId: reg.id, regName: reg.name, regShort: reg.short, regIdx: idx, unitLabel: reg.unitLabel,
           x: sx, y: sy, laneX, holdX: holdX || sx, holdY: holdY || sy,
-          hullAngle: leg === 3 ? -Math.PI / 2 : Math.PI / 2,
+          hullAngle: Math.PI / 2,
           turretAngle: leg === 3 ? -Math.PI / 2 : Math.PI / 2,
           hp: reg.hp, maxHp: reg.hp, armor: reg.armor, maxArmor: reg.armor,
           speed: reg.speed, turnSpeed: 2.8, hullW: 54, hullH: 30,
@@ -4478,7 +4486,7 @@
           damage: reg.id === 'artillery' || reg.id === 'missile' ? 42 : 34,
           pen: 0.42, shellSpeed: 580, range: 360,
           color: reg.color, dark: reg.dark, accent: reg.accent,
-          isAir: false, isPlayer: false, extracted: false, deployedSector: 0,
+          isAir: false, isPlayer: false, extracted: false, arrivedHold: false, deployedSector: 0,
         });
       });
     }
@@ -4516,8 +4524,13 @@
         if (evacState.waveCount % 2 === 0 && enemies.filter(e => e.isAmphibious).length < 2) {
           spawnEnemyAmphib(evacState.waveCount % 4 === 0 ? 'west' : 'east', seaY + 80);
         }
+      } else if (evacState.leg3Phase === 'march') {
+        // Leg 3 Phase A: Pursuit waves chasing the convoy from Ascension North Coast up to Summit & down the mountain!
+        const sy = Math.max(275, minY - 220);
+        const pool = difficultyKey === 'hard' ? ['mbt', 'atgm', 'drone', 'heli'] : ['scout', 'mbt', 'drone'];
+        pool.forEach((k, idx) => pushEnemyAt(k, 460 + idx * 210 + (Math.random() - 0.5) * 60, sy));
       } else {
-        // Leg 3: Ascension Offense-Defense Reversal — Northern Enemy Offensive Waves storming South!
+        // Leg 3 Phase B: Ascension Offense-Defense Reversal — Northern Enemy Offensive Waves storming South!
         const lanes = [340, 740, 1260];
         const pool = evacState.holdoutTimer <= 35
           ? ['heavy', 'mbt', 'atgm', 'heli', 'drone']
@@ -4558,11 +4571,11 @@
         <div class="text-sky-300">✨ 战间整备规则：所有存活护送车辆进入下一段将自动【回满血量与外甲】，已阵亡车辆不会复活！</div>
         <div>${leg === 1
           ? '下一段：护送存活车队反向南渡 2100m 跨海长桥，严防东西海道敌炮艇与两栖突击车截击！'
-          : '最终决战【攻防转换】：全军在攀升撤离点构筑环形防线，抵挡北方敌军猛攻并坚守 01:30 倒计时结束！'}</div>
+          : '最终决战【翻越攀升 + 攻防死守】：从攀升北港海岸出发，先护送全军爬坡登顶峰顶再沿山路下撤至南岸撤离点，全员就位后开启 01:30 攻防转换死守！'}</div>
       `;
       btnResPrimary.textContent = leg === 1
         ? '进入第二段 → 反向南渡 2100m 跨海长桥 (Enter)'
-        : '进入最终决战 → 攀升撤离点 01:30 攻防坚守 (Enter)';
+        : '进入最终段 → 攀升北港翻山南撤 + 01:30 死守 (Enter)';
       if (btnResForceD) btnResForceD.classList.add('hidden');
       if (btnResBridgeNext) btnResBridgeNext.classList.add('hidden');
       overlayResult.classList.remove('hidden');
@@ -4593,6 +4606,26 @@
           triggerEvacLegClear();
         }
       } else if (evacState.leg === 3) {
+        if (evacState.leg3Phase === 'march') {
+          // Phase 3A: Wait until all surviving convoy vehicles descend from North Coast -> Summit -> South Beach Extraction Perimeter!
+          const aliveEsc = allies.filter(a => a.kind === 'evac_unit' && a.hp > 0);
+          if (aliveEsc.length > 0 && aliveEsc.every(a => a.arrivedHold)) {
+            evacState.leg3Phase = 'holdout';
+            evacState.holdoutTimer = 90.0;
+            evacState.holdoutMax = 90.0;
+            evacState.pursuitTimer = 2.0;
+            for (const a of aliveEsc) {
+              a.hp = Math.min(a.maxHp, a.hp + a.maxHp * 0.25);
+              a.armor = Math.min(a.maxArmor, a.armor + a.maxArmor * 0.35);
+            }
+            audio.horn();
+            audio.capture();
+            addPopup(820, 1980, '🛡 全军已翻越攀升山顶全部抵达撤离点！正式开启 01:30 攻防转换死守！', '#4ade80');
+            spawnEvacPursuitWave();
+            updateHUD();
+          }
+          return;
+        }
         evacState.holdoutTimer = Math.max(0, evacState.holdoutTimer - dt);
         // Gentle Extraction Beach Field Logistics Repair inside perimeter (+2.2% HP/s)
         if (evacState.perimeter) {
@@ -7317,14 +7350,59 @@
               continue;
             }
           } else {
-            // Leg 3: Hold defensive perimeter slot facing North!
-            const dHold = dist(a.x, a.y, a.holdX, a.holdY);
-            if (dHold > 18) {
-              const angH = Math.atan2(a.holdY - a.y, a.holdX - a.x);
-              a.hullAngle = turnToward(a.hullAngle, angH, a.turnSpeed * dt);
-              resolveGroundMove(a, a.x + Math.cos(a.hullAngle) * a.speed * dt, a.y + Math.sin(a.hullAngle) * a.speed * dt);
+            // Leg 3: Phase A = Full Ascension North Coast -> Summit -> Descent to South Beach Extraction Perimeter; Phase B = Hold Perimeter facing North!
+            if (evacState.leg3Phase === 'march' && !a.arrivedHold) {
+              if (hasDemoEscortBonus()) {
+                for (let oi = obstacles.length - 1; oi >= 0; oi--) {
+                  const o = obstacles[oi];
+                  if (o.dest && circleRectHit(a.x, a.y, 72, o)) {
+                    damageDestructibleObstacle(oi, 9999, 'friendly', false);
+                  }
+                }
+              }
+              const rawHoldGoal = { x: a.holdX, y: a.holdY };
+              let navGoal = getRampGuidedGoal(a, rawHoldGoal);
+              const preAng = Math.atan2(navGoal.y - a.y, navGoal.x - a.x);
+              const aheadHit3 = obstacles.find(o => o.type !== 'cliff' && !o.isSeaSlipway && circleRectHit(a.x + Math.cos(preAng) * 40, a.y + Math.sin(preAng) * 40, a.radius + 6, o));
+              if (aheadHit3) {
+                const lOpt = aheadHit3.x - (a.radius + 20), rOpt = aheadHit3.x + aheadHit3.w + (a.radius + 20);
+                navGoal = { x: (Math.abs(a.x - lOpt) <= Math.abs(a.x - rOpt) && lOpt > 90) ? lOpt : Math.min(WORLD_W - 90, rOpt), y: navGoal.y };
+              }
+              const angM = Math.atan2(navGoal.y - a.y, navGoal.x - a.x);
+              a.hullAngle = turnToward(a.hullAngle, angM, a.turnSpeed * dt);
+              const waitP3 = player && player.hp > 0 && (a.y - player.y > 560);
+              const moveSpd3 = waitP3 ? (a.speed * 0.42) : (a.speed * spdMult * 1.08);
+              resolveGroundMove(a, a.x + Math.cos(a.hullAngle) * moveSpd3 * dt, a.y + Math.sin(a.hullAngle) * moveSpd3 * dt);
+              // Anti-stuck progress monitor for full mountain climb & descent!
+              const dToHold = dist(a.x, a.y, a.holdX, a.holdY);
+              if (a.leg3BestDist === undefined || dToHold < a.leg3BestDist - 12) {
+                a.leg3BestDist = dToHold;
+                a.evacStuckTime = 0;
+              } else if (!waitP3) {
+                a.evacStuckTime = (a.evacStuckTime || 0) + dt;
+                if (a.evacStuckTime >= 1.8) {
+                  const stepAng = Math.atan2(navGoal.y - a.y, navGoal.x - a.x);
+                  const safeNext = findSafeGroundPoint(clamp(a.x + Math.cos(stepAng) * 62, 90, WORLD_W - 90), clamp(a.y + Math.sin(stepAng) * 62, 260, WORLD_H - 90), a.radius);
+                  a.x = safeNext.x; a.y = safeNext.y;
+                  a.evacStuckTime = 0;
+                  a.leg3BestDist = dist(a.x, a.y, a.holdX, a.holdY);
+                }
+              }
+              if (dist(a.x, a.y, a.holdX, a.holdY) <= 44 || (evacState.perimeter && dist(a.x, a.y, evacState.perimeter.x, evacState.perimeter.y) <= evacState.perimeter.r - 24 && a.y >= 1940)) {
+                a.arrivedHold = true;
+                audio.pickup();
+                addPoints(35, a.x, a.y - 34, `✔ ${a.regShort} #${a.regIdx} 翻山抵达攀升撤离点! +{n}分`);
+              }
             } else {
-              a.hullAngle = turnToward(a.hullAngle, -Math.PI / 2, a.turnSpeed * dt);
+              // Arrived at Beach Extraction Perimeter: slide into defensive slot facing North!
+              const dHold = dist(a.x, a.y, a.holdX, a.holdY);
+              if (dHold > 18) {
+                const angH = Math.atan2(a.holdY - a.y, a.holdX - a.x);
+                a.hullAngle = turnToward(a.hullAngle, angH, a.turnSpeed * dt);
+                resolveGroundMove(a, a.x + Math.cos(a.hullAngle) * a.speed * dt, a.y + Math.sin(a.hullAngle) * a.speed * dt);
+              } else {
+                a.hullAngle = turnToward(a.hullAngle, -Math.PI / 2, a.turnSpeed * dt);
+              }
             }
           }
           // Self-defense light turret fires back at nearby pursuing enemies
@@ -9522,8 +9600,15 @@
           } else if (z.type === 'bush') {
             const isSnow = map.id === 'redcoast';
             const isDesert = map.id === 'desert';
+            const mapRails = map.railYs || [];
+            const mapRamps = map.ramps || [];
             for (let bx = z.x + 28; bx < z.x + z.w - 14; bx += 54) {
               for (let bz = z.y + 28; bz < z.y + z.h - 14; bz += 54) {
+                // Zero-clipping guard: never spawn 3D trees inside bunkers, cliffs, railway tracks, ramps, or repair pads!
+                if (mapRails.some(ry => Math.abs(bz - ry) < 30)) continue;
+                if (obstacles.some(o => circleRectHit(bx, bz, 22, o))) continue;
+                if (mapRamps.some(rm => circleRectHit(bx, bz, 22, rm))) continue;
+                if (repairDepots.some(dp => dist(bx, bz, dp.x, dp.y) < dp.r + 14)) continue;
                 const bh = getWorldHeight(bx, bz);
                 const sVar = 0.84 + ((Math.round(bx * 7 + bz * 13) & 7) * 0.05);
                 if (isDesert) {
@@ -12302,7 +12387,7 @@
       if (evacState.active) {
         const survReg = getSurvivingEvacRegiments();
         const survVeh = getSurvivingEvacVehicles();
-        const isHold = evacState.leg === 3;
+        const isHold = evacState.leg === 3 && evacState.leg3Phase === 'holdout';
         ctx.save();
         const bw = Math.min(520, VIEW_W - 210), bh = isHold ? 74 : 62;
         const bx = VIEW_W >= 960 ? Math.min(VIEW_W - 170 - bw, Math.max(400, (VIEW_W - bw) / 2 + 65)) : (VIEW_W - bw) / 2;
@@ -12340,13 +12425,17 @@
           ctx.font = 'bold 10px sans-serif'; ctx.fillStyle = '#94a3b8';
           ctx.fillText('靠近护送连队按 [Q] 群体抢修 · 倒计时归零自动进入全军胜利致敬动画！', bx + bw / 2, by + 68);
         } else {
-          const onField = allies.filter(a => a.kind === 'evac_unit' && a.hp > 0 && !a.extracted).length;
-          const extDone = Math.max(0, survVeh - onField);
-          const legLabel = evacState.leg === 1 ? '红岸基地南撤突围 (1/3)' : '2100m 跨海长桥南渡 (2/3)';
+          const isLeg3March = evacState.leg === 3;
+          const extDone = isLeg3March
+            ? allies.filter(a => a.kind === 'evac_unit' && a.hp > 0 && a.arrivedHold).length
+            : Math.max(0, survVeh - allies.filter(a => a.kind === 'evac_unit' && a.hp > 0 && !a.extracted).length);
+          const legLabel = evacState.leg === 1
+            ? '红岸基地南撤突围 (1/3)'
+            : (evacState.leg === 2 ? '2100m 跨海长桥南渡 (2/3)' : '攀升北港→峰顶→南岸撤离点 (3/3)');
           ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left'; ctx.fillStyle = '#fde047';
           ctx.fillText(`🚨 第四幕 · ${legLabel} · 存活连队 ${survReg}/6（≥3成功）`, bx + 10, by + 18);
           ctx.textAlign = 'right'; ctx.fillStyle = '#6ee7b7';
-          ctx.fillText(`已抵集结区 ${extDone}/${survVeh}`, bx + bw - 10, by + 18);
+          ctx.fillText(`${isLeg3March ? '已抵撤离点' : '已抵集结区'} ${extDone}/${survVeh}`, bx + bw - 10, by + 18);
           const barX = bx + 10, barW = bw - 20;
           ctx.fillStyle = '#1e293b'; ctx.fillRect(barX, by + 24, barW, 7);
           ctx.fillStyle = '#22c55e'; ctx.fillRect(barX, by + 24, barW * (survVeh > 0 ? extDone / survVeh : 0), 7);
@@ -12357,7 +12446,9 @@
           }).join(' · ');
           ctx.fillText(strip, bx + bw / 2, by + 44);
           ctx.font = 'bold 10px sans-serif'; ctx.fillStyle = '#94a3b8';
-          ctx.fillText('任一技能代表连队全灭将永久禁用该技能 · 靠近按 [Q] 群修护送车队！', bx + bw / 2, by + 57);
+          ctx.fillText(isLeg3March
+            ? '先护送车队从北港爬坡登顶再沿山路下撤至南岸绿圈，全员就位即开启 01:30 攻防死守！'
+            : '任一技能代表连队全灭将永久禁用该技能 · 靠近按 [Q] 群修护送车队！', bx + bw / 2, by + 57);
         }
         ctx.restore();
       }
@@ -12415,7 +12506,8 @@
       if (state === 'hangar') {
         hudWave.textContent = '战前整备车库';
       } else if (evacState.active) {
-        const legNames = ['', '第四幕(1/3) · 红岸基地南撤突围', '第四幕(2/3) · 2100m 跨海长桥反向南渡', '第四幕(3/3) · 攀升撤离点 01:30 攻防坚守'];
+        const leg3Title = evacState.leg3Phase === 'march' ? '第四幕(3/3) · 攀升北港翻山南撤抵达撤离点' : '第四幕(3/3) · 攀升撤离点 01:30 攻防坚守';
+        const legNames = ['', '第四幕(1/3) · 红岸基地南撤突围', '第四幕(2/3) · 2100m 跨海长桥反向南渡', leg3Title];
         hudWave.textContent = legNames[evacState.leg] || '第四幕 · 全军大撤退';
       } else if (isBreakthrough()) {
         hudWave.textContent = map.sectors[Math.min(stageNum - 1, map.sectors.length - 1)].name;
@@ -12431,8 +12523,14 @@
 
       if (evacState.active) {
         if (evacState.leg === 3) {
-          const s = Math.ceil(Math.max(0, evacState.holdoutTimer));
-          hudCaps.textContent = `坚守 ${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+          if (evacState.leg3Phase === 'march') {
+            const alv = allies.filter(a => a.kind === 'evac_unit' && a.hp > 0);
+            const arr = alv.filter(a => a.arrivedHold).length;
+            hudCaps.textContent = `抵点 ${arr}/${alv.length}`;
+          } else {
+            const s = Math.ceil(Math.max(0, evacState.holdoutTimer));
+            hudCaps.textContent = `坚守 ${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+          }
         } else {
           hudCaps.textContent = `连队 ${getSurvivingEvacRegiments()}/6`;
         }
