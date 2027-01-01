@@ -725,7 +725,7 @@
         <span class="inline-flex items-center gap-1.5 font-semibold text-[var(--foreground)]">
           <span class="inline-block w-2.5 h-2.5 rounded-sm bg-[var(--primary)]"></span>
           <span id="hud-wave">战前整备车库</span>
-          <span id="hud-ver-badge" class="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-mono text-[10px]">v1.8</span>
+          <span id="hud-ver-badge" class="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-mono text-[10px]">v2.0</span>
         </span>
         <span class="text-[var(--muted-foreground)]">兵力 <strong id="hud-tickets" class="text-[var(--success)] font-mono">16票</strong></span>
         <span class="text-[var(--muted-foreground)]">积分 <strong id="hud-pts" class="text-[var(--warning)] font-mono">150</strong></span>
@@ -900,12 +900,12 @@
       <!-- Version Stamp & Update Notes Strip (Always Visible in Hangar!) -->
       <div class="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-md border border-emerald-500/35 bg-emerald-950/30 text-[11px] leading-snug">
         <div class="flex items-center gap-2 flex-wrap">
-          <span class="px-1.5 py-0.5 rounded bg-emerald-500/25 border border-emerald-400/60 text-emerald-300 font-mono font-bold">当前版本 v1.8</span>
-          <span class="text-slate-200 font-semibold">联合战役终章 · 技能实体化全军大撤退 · 01:30攻防转换版</span>
-          <span class="text-slate-400 font-mono">2026.12.30</span>
+          <span class="px-1.5 py-0.5 rounded bg-emerald-500/25 border border-emerald-400/60 text-emerald-300 font-mono font-bold">当前版本 v2.0</span>
+          <span class="text-slate-200 font-semibold">3D 工业立体建模重塑 · AC-130 空投复活锚点 · 全四幕审核修复版</span>
+          <span class="text-slate-400 font-mono">2027.01.01</span>
         </div>
         <div class="text-slate-300">
-          更新：① 新增第四幕「红岸全军大撤退」（红岸南撤→跨海长桥南渡→攀升01:30攻防转换坚守），6支技能连队各3辆实体车，全灭即禁用对应技能，段间存活满血不复活，保住≥3支触发非滚动战友鸣谢与霓虹绿「胜利」闪动终局 ② 跨海长桥减压：新增中段补给站，爆破车强化至1480血/560甲并加装车顶自卫反击机枪 ③ 05两栖定型为全地形反舰王牌（无视泥雪、海速+24%、水中自修、对舰+65%）④ AC-130 升级单目标精准锁定打击（机枪+机炮+空射巡航弹，呼叫580分，敌炮艇击沉赏240分；复活机制保持不变）！
+          更新：① 全系战车、055驱逐舰、炮艇、战争巨兽、装甲列车与 AC-130 3D 重塑（倾斜首上楔甲、炮管抽烟装置、05两栖尖艏喷水、055相控阵面板与停机坪）+ 跨海大桥 4 座斜拉索钢塔、3D 松林、维修站龙门架及海港起重机/红岸营房油罐 ② AC-130 新增免费空投「战地复活锚点+补给箱」（盘旋期再按[C]投放，着陆永久可复活+维修光环，返航/阵亡自动保底空投）③ 修复跨海战间修整期敌方炮兵误轰炸、敌我装甲列车同轨重合穿模（改为相撞弹开）及第四幕撤离车队堵塞/卡碉堡问题！
         </div>
       </div>
     </div>
@@ -1215,7 +1215,7 @@
             <span id="cost-train" class="relative z-10 font-mono text-[var(--warning)] shrink-0">520</span>
           </button>
 
-          <button id="dep-gunship" type="button" title="呼叫「AC-130 幽灵空中炮艇机」：单目标精准锁定打击 30 秒，同步倾泻 25mm机枪 + 40mm重机炮 + 空射精准巡航导弹！(C)"
+          <button id="dep-gunship" type="button" title="呼叫「AC-130 幽灵空中炮艇机」：单目标精准锁定打击 30 秒（25mm机枪+40mm机炮+空射巡航弹）；盘旋期间再按 [C] 可免费空投「战地复活锚点+补给箱」（着陆后永久可复活+周边维修光环；返航前未投或玩家阵亡将自动紧急空投！）"
             class="skill-btn dep-btn touch-btn px-1.5 py-1 rounded border border-sky-400/70 bg-[var(--card)] hover:bg-[var(--secondary)] flex items-center justify-between gap-0.5 cursor-pointer">
             <div class="skill-cd-fill" id="cd-gunship" style="height:0%"></div>
             <span class="relative z-10 truncate"><strong class="font-mono text-sky-300">C</strong>炮艇机</span>
@@ -2714,7 +2714,7 @@
       return null;
     }
     function getAliveRespawnAnchors() {
-      return allies.filter(a => (a.kind === 'ally_tank' || a.kind === 'behemoth' || a.kind === 'ally_train') && a.hp > 0);
+      return allies.filter(a => (a.kind === 'ally_tank' || a.kind === 'behemoth' || a.kind === 'ally_train' || a.kind === 'respawn_beacon') && a.hp > 0);
     }
 
     function circleRectHit(cx, cy, cr, r) {
@@ -3968,8 +3968,64 @@
         mgCd: 0.12, autocannonCd: 0.48, cruiseCd: 1.8, lockedTarget: null, recoil: 0,
         damage: 112, pen: 0.68, shellSpeed: 820, range: 860,
         color: '#475569', dark: '#1e293b', accent: '#38bdf8',
-        isAir: true, isPlayer: false, life: 30.0,
+        isAir: true, isPlayer: false, life: 30.0, beaconDropsLeft: 1,
       });
+    }
+
+    function dropGunshipRespawnBeacon(gunship, forcePos = null) {
+      if (!gunship || gunship.hp <= 0 || (gunship.beaconDropsLeft || 0) <= 0) return null;
+      const map = getMap();
+      let tx, ty;
+      if (forcePos) {
+        tx = forcePos.x; ty = forcePos.y;
+      } else if (player && player.hp > 0) {
+        const useMouse = mouse && Number.isFinite(mouse.worldX) && Number.isFinite(mouse.worldY) && dist(player.x, player.y, mouse.worldX, mouse.worldY) <= 520;
+        tx = useMouse ? mouse.worldX : (player.x + Math.cos(player.turretAngle) * 70);
+        ty = useMouse ? mouse.worldY : (player.y + Math.sin(player.turretAngle) * 70);
+      } else {
+        tx = gunship.orbitX || gunship.x;
+        ty = gunship.orbitY || gunship.y;
+      }
+      const secMinY = isBreakthrough() ? getActiveSectorMinY() : 0;
+      const minLandY = Math.max(map.seaY ? map.seaY + 66 : 84, secMinY > 0 ? secMinY + 52 : 84);
+      ty = clamp(ty, minLandY, WORLD_H - 92);
+      if (map.id === 'bridge_assault' && isBridgeSpanY(ty)) {
+        tx = clamp(tx, BRIDGE_GEO.xMin + 95, BRIDGE_GEO.xMax - 95);
+      } else {
+        tx = clamp(tx, 110, WORLD_W - 110);
+      }
+      const safePos = findSafeGroundPoint(tx, ty, 24, { checkUnits: true });
+      const beaconCap = cheatMode ? 4 : 2;
+      const existingBeacons = allies.filter(a => a.kind === 'respawn_beacon' && a.hp > 0);
+      if (existingBeacons.length >= beaconCap) {
+        const oldestIdx = allies.indexOf(existingBeacons[0]);
+        if (oldestIdx !== -1) allies.splice(oldestIdx, 1);
+      }
+      const beacon = {
+        id: Math.random().toString(36).slice(2),
+        kind: 'respawn_beacon', side: 'friendly', name: '空投复活锚点',
+        x: safePos.x, y: safePos.y, hullAngle: -Math.PI / 2, turretAngle: -Math.PI / 2,
+        hp: 1150, maxHp: 1150, armor: 420, maxArmor: 420,
+        speed: 0, turnSpeed: 0, hullW: 36, hullH: 36,
+        frontRed: 0.42, sideRed: 0.42, rearMult: 1.0, radius: 22,
+        isAir: false, isPlayer: false, isBeacon: true, dropAlt: 185,
+        deployedSector: stageNum - 1,
+      };
+      allies.push(beacon);
+      // Companion Tactical Airdrop: simultaneously parachute 1 Medkit + 1 Special Ammo Crate beside the beacon!
+      const medPos = findSafeGroundPoint(safePos.x + 48, safePos.y + 10, 14);
+      medkits.push({ x: medPos.x, y: medPos.y, life: 28, bob: 0 });
+      if (ammoCrates.length < 5 && SPECIAL_AMMO.length > 0) {
+        const cratePos = findSafeGroundPoint(safePos.x - 48, safePos.y + 10, 16);
+        const def = SPECIAL_AMMO[Math.floor(Math.random() * SPECIAL_AMMO.length)];
+        ammoCrates.push({ x: cratePos.x, y: cratePos.y, def, bob: Math.random() * 6 });
+      }
+      gunship.beaconDropsLeft = Math.max(0, (gunship.beaconDropsLeft || 0) - 1);
+      audio.deploy();
+      spawnSparks(safePos.x, safePos.y, '#22d3ee', 16, 110);
+      addPopup(safePos.x, safePos.y - 46, '🪂 AC-130 空投「战地复活锚点」+ 补给箱！（着陆永久可复活+维修光环）', '#22d3ee');
+      updateHUD();
+      return beacon;
     }
 
     function spawnAllyHeli(x, y) {
@@ -4040,6 +4096,14 @@
         audio.warnBeep();
         addPopup(player.x, player.y - 38, `❌ ${lockedReg.name} 已全员阵亡 · 对应技能永久禁用！`, '#f43f5e');
         return;
+      }
+      // If an AC-130 Gunship is already airborne with a Respawn Beacon loaded, pressing [C] drops it for FREE!
+      if (kind === 'gunship') {
+        const flyingGs = allies.find(a => a.kind === 'ally_gunship' && a.hp > 0 && (a.beaconDropsLeft || 0) > 0);
+        if (flyingGs) {
+          dropGunshipRespawnBeacon(flyingGs);
+          return;
+        }
       }
       if (!cheatMode && supportCds[kind] > 0) {
         addPopup(player.x, player.y - 34, `冷却中 (${supportCds[kind].toFixed(1)}s)`, '#94a3b8');
@@ -4132,7 +4196,7 @@
       } else if (kind === 'gunship') {
         const pt = pickStrategicTargetPoint();
         spawnAllyGunship(pt.x, pt.y);
-        addPopup(pt.x, pt.y - 54, '✈ AC-130 幽灵空中炮艇机入场盘旋！30mm加特林 + 105mm重炮支援！', '#38bdf8');
+        addPopup(pt.x, pt.y - 54, '✈ AC-130 幽灵炮艇机入场！单目标锁定打击 · 再按 [C] 免费空投复活锚点+补给！', '#38bdf8');
       } else if (kind === 'nuke') {
         const pt = pickStrategicTargetPoint();
         audio.siren();
@@ -5591,11 +5655,19 @@
 
     function handlePlayerDestroyed() {
       btnStuckFloat.classList.add('hidden');
-      const anchors = getAliveRespawnAnchors();
+      let anchors = getAliveRespawnAnchors();
+      // Failsafe: if an AC-130 is overhead carrying an undropped Respawn Anchor, emergency-drop it to save player respawn!
+      if (anchors.length === 0) {
+        const flyingGs = allies.find(a => a.kind === 'ally_gunship' && a.hp > 0 && (a.beaconDropsLeft || 0) > 0);
+        if (flyingGs) {
+          dropGunshipRespawnBeacon(flyingGs, { x: player.x, y: player.y });
+          anchors = getAliveRespawnAnchors();
+        }
+      }
       if (anchors.length > 0) {
         respawnTimer = 2.6;
         overlayRespawn.classList.remove('hidden');
-        addPopup(player.x, player.y - 40, '友军装甲尚存 · 即将复活!', '#4ade80');
+        addPopup(player.x, player.y - 40, '友军装甲/锚点尚存 · 即将复活!', '#4ade80');
       } else {
         triggerGameOver();
       }
@@ -5795,7 +5867,7 @@
         if (!hitAny) break;
       }
 
-      const groundUnits = [player, ...allies, ...enemies].filter(u => u && u !== unit && u.hp > 0 && !u.isAir && !u.isNaval);
+      const groundUnits = [player, ...allies, ...enemies].filter(u => u && u !== unit && u.hp > 0 && !u.isAir && !u.isNaval && !u.extracted);
       const uElev = getUnitElevation(unit);
       const isHeavyShover = (unit.isPlayer && unit.veh && unit.veh.isPlayerBehemoth) || unit.kind === 'behemoth';
       let pushedByUnit = false;
@@ -6010,7 +6082,7 @@
           triggerGameOver();
           return;
         }
-        const preferredAnchor = anchors.find(a => a.kind !== 'ally_train') || anchors[0];
+        const preferredAnchor = anchors.find(a => a.kind === 'respawn_beacon') || anchors.find(a => a.kind !== 'ally_train') || anchors[0];
         respawnTimer -= dt;
         respawnCountdownEl.textContent = `依托 ${preferredAnchor.name} 空投新载具：${Math.max(0, respawnTimer).toFixed(1)}s`;
         cam.x += (clamp(preferredAnchor.x - VIEW_W / 2, 0, WORLD_W - VIEW_W) - cam.x) * Math.min(1, dt * 6);
@@ -6055,7 +6127,8 @@
         addPopup(player.x, player.y - 38, '⚠ 靠近桥缘断栏！小心坠海！（05式两栖战车可自由下海）', '#fbbf24');
       }
       const maxSim = Math.min(9, diff.maxSimultaneousBase + stageNum);
-      if (!evacState.active && enemySpawnQueue.length > 0 && enemies.length < maxSim && !(getMap().id === 'bridge_assault' && bridgeState.restTimer > 0)) {
+      const inBridgeRest = getMap().id === 'bridge_assault' && bridgeState.restTimer > 0;
+      if (!evacState.active && enemySpawnQueue.length > 0 && enemies.length < maxSim && !inBridgeRest) {
         enemySpawnTimer -= dt;
         if (enemySpawnTimer <= 0) {
           spawnEnemy(enemySpawnQueue.shift());
@@ -6065,7 +6138,7 @@
           enemySpawnTimer = difficultyKey === 'hard' ? 2.6 : 3.5;
           updateHUD();
         }
-      } else if (!evacState.active && isBreakthrough() && enemySpawnQueue.length === 0 && enemies.length < (difficultyKey === 'hard' ? 5 : 3)) {
+      } else if (!evacState.active && !inBridgeRest && isBreakthrough() && enemySpawnQueue.length === 0 && enemies.length < (difficultyKey === 'hard' ? 5 : 3)) {
         const secIdx = stageNum - 1;
         if (!isSectorComplete(secIdx)) {
           enemySpawnTimer -= dt;
@@ -6081,8 +6154,10 @@
         }
       }
 
-      // 2b. Enemy Counter-Artillery Barrage (Punishes camping & turret spam!)
-      if ((stageNum >= 2 || difficultyKey === 'hard' || allies.length >= 3) && (enemies.length > 0 || strongholds.some(s => s.active && s.hp > 0))) {
+      // 2b. Enemy Counter-Artillery Barrage (Strictly paused during Bridge Rest Period & cleared sectors; active combat pacing preserved!)
+      if (inBridgeRest) {
+        enemyArtTimer = Math.max(enemyArtTimer, diff.enemyArtCd * 0.75);
+      } else if ((stageNum >= 2 || difficultyKey === 'hard' || allies.length >= 3) && (enemies.length > 0 || strongholds.some(s => s.active && s.hp > 0 && !s.isStoneGate)) && !(isBreakthrough() && !evacState.active && isSectorComplete(stageNum - 1))) {
         enemyArtTimer -= dt;
         if (enemyArtTimer <= 0) {
           enemyArtTimer = diff.enemyArtCd * (0.85 + Math.random() * 0.35);
@@ -6832,9 +6907,12 @@
           if (a.missileTimer > 0) a.missileTimer = Math.max(0, a.missileTimer - dt);
         }
 
-        // 0. AC-130 Ghost Precision Attack Gunship (Single-Target Lock-On: 25mm MG + 40mm Autocannon + Air-Launched Cruise Missile!)
+        // 0. AC-130 Ghost Precision Attack Gunship (Single-Target Lock-On + Air-Dropped Respawn Beacon & Supply Pod!)
         if (a.kind === 'ally_gunship') {
           a.life -= dt;
+          if ((a.beaconDropsLeft || 0) > 0 && a.life <= 4.0) {
+            dropGunshipRespawnBeacon(a, player && player.hp > 0 ? { x: player.x, y: player.y } : { x: a.orbitX, y: a.orbitY });
+          }
           if (a.life <= 0) {
             addPopup(a.x, a.y - 30, '✈ AC-130 幽灵炮艇机弹药耗尽返航', '#7dd3fc');
             allies.splice(i, 1);
@@ -6921,6 +6999,26 @@
           continue;
         }
 
+        // 0b. AC-130 Air-Dropped Tactical Respawn Anchor (Parachute Descent -> Permanent Ground Respawn Anchor + Maintenance Aura!)
+        if (a.kind === 'respawn_beacon') {
+          if ((a.dropAlt || 0) > 0) {
+            a.dropAlt = Math.max(0, a.dropAlt - 140 * dt);
+            if (a.dropAlt <= 0) {
+              audio.deploy();
+              spawnSparks(a.x, a.y, '#34d399', 14, 95);
+              addPopup(a.x, a.y - 34, '⚓ 空投复活锚点着陆激活！（可复活 + 维修光环）', '#34d399');
+            }
+          } else {
+            // Subtle tactical maintenance field: +14 HP/s & +8 Armor/s to nearby friendly ground vehicles within 145px!
+            const healList = [player, ...allies].filter(u => u && u !== a && u.hp > 0 && !u.isAir && !u.extracted && u.kind !== 'respawn_beacon' && dist(a.x, a.y, u.x, u.y) <= 145);
+            for (const hu of healList) {
+              hu.hp = Math.min(hu.maxHp, hu.hp + 14 * dt);
+              if (hu.maxArmor > 0) hu.armor = Math.min(hu.maxArmor, hu.armor + 8 * dt);
+            }
+          }
+          continue;
+        }
+
         // Pick best enemy target (frontline ground allies NEVER chase rear-sector A-point stragglers!)
         const aElev = getUnitElevation(a);
         const onFrontline = isBreakthrough() && !a.isAir && a.kind !== 'fort_turret' && a.kind !== 'ally_train'
@@ -6972,13 +7070,40 @@
           continue;
         }
 
-        // 1b. Friendly Armored Train (3-Car Rail Patrol: Twin 152mm Cannon + AA Flak + Auto-Mortar!)
+        // 1b. Friendly Armored Train (3-Car Rail Patrol + Anti-Overlap Track Separation & Head-On Clash Rebound!)
         if (a.kind === 'ally_train') {
           if (a.aaTimer > 0) a.aaTimer -= dt;
           if (a.mortarTimer > 0) a.mortarTimer -= dt;
+          if ((a.ramCd || 0) > 0) a.ramCd -= dt;
           a.x += a.dir * a.speed * dt;
           if (a.x > WORLD_W - 190) { a.x = WORLD_W - 190; a.dir = -1; }
           if (a.x < 190) { a.x = 190; a.dir = 1; }
+          // Prevent same-track overlap with Enemy or other Friendly Armored Trains (3-car min clearance = 214px!)
+          for (const ot of [...allies, ...enemies]) {
+            if (ot === a || ot.hp <= 0 || (ot.kind !== 'ally_train' && ot.kind !== 'enemy_train')) continue;
+            if (Math.abs((ot.railY || ot.y) - a.railY) > 32) continue;
+            const dxT = a.x - ot.x;
+            const minSep = 214;
+            if (Math.abs(dxT) < minSep) {
+              const sign = dxT === 0 ? (a.side === 'friendly' ? -1 : 1) : Math.sign(dxT);
+              const overlap = minSep - Math.abs(dxT);
+              a.x = clamp(a.x + sign * overlap * 0.52, 190, WORLD_W - 190);
+              ot.x = clamp(ot.x - sign * overlap * 0.52, 190, WORLD_W - 190);
+              a.dir = sign;
+              ot.dir = -sign;
+              if (ot.side !== a.side && (a.ramCd || 0) <= 0) {
+                a.ramCd = 2.0; ot.ramCd = 2.0;
+                const midX = (a.x + ot.x) * 0.5;
+                spawnExplosion(midX, a.railY, 44);
+                spawnSparks(midX, a.railY, '#fde047', 22, 190);
+                shake = Math.max(shake, 0.35);
+                audio.explode(true);
+                applyDamage(ot, { damage: 180, pen: 0.65, armorMult: 1.4, vx: -sign * 100, vy: 0, side: 'friendly', fromPlayer: false, isSplash: false });
+                applyDamage(a, { damage: 160, pen: 0.60, armorMult: 1.3, vx: sign * 100, vy: 0, side: 'enemy', fromPlayer: false, isSplash: false });
+                addPopup(midX, a.railY - 46, '💥 敌我装甲列车同轨相撞弹开！', '#facc15');
+              }
+            }
+          }
           a.hullAngle = a.dir > 0 ? 0 : Math.PI;
           a.y = a.railY;
           if (shootTarget && dist(a.x, a.y, shootTarget.x, shootTarget.y) <= a.range) {
@@ -7113,22 +7238,44 @@
                 }
               }
             }
-            const rawGoal = { x: evacState.leg === 2 ? clamp(a.laneX || 820, 685, 955) : clamp(a.laneX || 820, 480, 1160), y: evacState.extractY + 40 };
+            if ((a.detourTimer || 0) > 0) a.detourTimer = Math.max(0, a.detourTimer - dt);
+            const targetLaneX = ((evacState.leg === 1 || evacState.leg === 2) && (a.detourTimer || 0) > 0)
+              ? 820
+              : (evacState.leg === 2 ? clamp(a.laneX || 820, 685, 955) : clamp(a.laneX || 820, 480, 1160));
+            const rawGoal = { x: targetLaneX, y: evacState.extractY + 40 };
             const navGoal = evacState.leg === 1 ? getRampGuidedGoal(a, rawGoal) : rawGoal;
             const angE = Math.atan2(navGoal.y - a.y, navGoal.x - a.x);
             a.hullAngle = turnToward(a.hullAngle, angE, a.turnSpeed * dt);
             // Gently wait if way ahead of player, otherwise keep marching south steadily!
             const waitPlayer = player && player.hp > 0 && (a.y - player.y > 520);
             const moveSpd = waitPlayer ? (a.speed * 0.35) : (a.speed * spdMult);
+            const prevEy = a.y;
             resolveGroundMove(a, a.x + Math.cos(a.hullAngle) * moveSpd * dt, a.y + Math.sin(a.hullAngle) * moveSpd * dt);
+            // Mid-map bunker detour anti-snag: if Leg 1 or Leg 2 southward movement stalls against a concrete bunker, glide toward clear central highway!
+            if ((evacState.leg === 1 || evacState.leg === 2) && !waitPlayer) {
+              if (a.y - prevEy < 0.25) {
+                a.blockTimer = (a.blockTimer || 0) + dt;
+                if (a.blockTimer > 0.45) {
+                  a.detourTimer = 1.45;
+                  a.blockTimer = 0;
+                  const nudgeDir = a.x >= 820 ? -1 : 1;
+                  resolveGroundMove(a, a.x + nudgeDir * a.speed * 0.75 * dt, a.y + a.speed * 0.25 * dt);
+                }
+              } else {
+                a.blockTimer = Math.max(0, (a.blockTimer || 0) - dt);
+              }
+            }
             if (evacState.leg === 2 && isBridgeSpanY(a.y)) {
               a.x = clamp(a.x, BRIDGE_GEO.xMin + 95, BRIDGE_GEO.xMax - 95);
             }
             if (a.y >= evacState.extractY) {
               a.extracted = true;
+              const exX = a.x, exY = a.y;
+              // Move extracted truck out of collision space so trailing convoy vehicles NEVER jam behind it!
+              a.x = -999; a.y = WORLD_H + 260;
               if (evacState.regiments[a.regId]) evacState.regiments[a.regId].extractedThisLeg += 1;
               audio.pickup();
-              addPoints(40, a.x, a.y - 34, `✔ ${a.regShort} #${a.regIdx} 撤至集结区! +{n}分`);
+              addPoints(40, exX, exY - 34, `✔ ${a.regShort} #${a.regIdx} 撤至集结区! +{n}分`);
               continue;
             }
           } else {
@@ -7425,13 +7572,39 @@
           continue;
         }
 
-        // Enemy Armored Train AI (3-Car Heavy Rail Patrol!)
+        // Enemy Armored Train AI (3-Car Heavy Rail Patrol + Anti-Overlap Track Separation!)
         if (e.kind === 'enemy_train') {
           if (e.aaTimer > 0) e.aaTimer -= dt;
           if (e.mortarTimer > 0) e.mortarTimer -= dt;
+          if ((e.ramCd || 0) > 0) e.ramCd -= dt;
           e.x += e.dir * e.arch.speed * dt;
           if (e.x > WORLD_W - 190) { e.x = WORLD_W - 190; e.dir = -1; }
           if (e.x < 190) { e.x = 190; e.dir = 1; }
+          for (const ot of [...allies, ...enemies]) {
+            if (ot === e || ot.hp <= 0 || (ot.kind !== 'ally_train' && ot.kind !== 'enemy_train')) continue;
+            if (Math.abs((ot.railY || ot.y) - e.railY) > 32) continue;
+            const dxT = e.x - ot.x;
+            const minSep = 214;
+            if (Math.abs(dxT) < minSep) {
+              const sign = dxT === 0 ? 1 : Math.sign(dxT);
+              const overlap = minSep - Math.abs(dxT);
+              e.x = clamp(e.x + sign * overlap * 0.52, 190, WORLD_W - 190);
+              ot.x = clamp(ot.x - sign * overlap * 0.52, 190, WORLD_W - 190);
+              e.dir = sign;
+              ot.dir = -sign;
+              if (ot.side !== e.side && (e.ramCd || 0) <= 0) {
+                e.ramCd = 2.0; ot.ramCd = 2.0;
+                const midX = (e.x + ot.x) * 0.5;
+                spawnExplosion(midX, e.railY, 44);
+                spawnSparks(midX, e.railY, '#fde047', 22, 190);
+                shake = Math.max(shake, 0.35);
+                audio.explode(true);
+                applyDamage(ot, { damage: 160, pen: 0.60, armorMult: 1.3, vx: -sign * 100, vy: 0, side: 'enemy', fromPlayer: false, isSplash: false });
+                applyDamage(e, { damage: 180, pen: 0.65, armorMult: 1.4, vx: sign * 100, vy: 0, side: 'friendly', fromPlayer: false, isSplash: false });
+                addPopup(midX, e.railY - 46, '💥 敌我装甲列车同轨相撞弹开！', '#facc15');
+              }
+            }
+          }
           e.hullAngle = e.dir > 0 ? 0 : Math.PI;
           e.y = e.railY;
           if (shootTarget && dist(e.x, e.y, shootTarget.x, shootTarget.y) <= e.arch.range) {
@@ -8307,8 +8480,8 @@
 
     const GL3D = {
       gl: null, prog: null, bufO: null, bufT: null, ready: false,
-      opData: new Float32Array(78000 * 10), opCnt: 0,
-      trData: new Float32Array(42000 * 10), trCnt: 0,
+      opData: new Float32Array(150000 * 10), opCnt: 0,
+      trData: new Float32Array(60000 * 10), trCnt: 0,
       vp: new Float32Array(16), invVp: null,
       eye: [820, 270, 1900], locs: {},
 
@@ -8358,11 +8531,15 @@
               vec3 N = vNorm / nLen;
               vec3 L = normalize(uSunDir);
               float diff = max(dot(N, L), 0.0);
+              float fillDiff = max(dot(N, normalize(vec3(0.55, 0.35, -0.75))), 0.0) * 0.16;
               vec3 H = normalize(L + V);
-              float spec = pow(max(dot(N, H), 0.0001), 28.0) * 0.24;
-              vec3 hemi = mix(vec3(0.28, 0.31, 0.38), vec3(0.58, 0.63, 0.72), N.y * 0.5 + 0.5);
-              float rim = pow(max(1.0 - max(dot(N, V), 0.0), 0.0001), 3.0) * 0.16;
-              lit = base * (hemi + vec3(0.78, 0.75, 0.68) * diff) + vec3(0.95, 0.96, 1.0) * spec + vec3(0.45, 0.64, 0.88) * rim;
+              float spec = pow(max(dot(N, H), 0.0001), 38.0) * 0.32;
+              vec3 hemi = mix(vec3(0.24, 0.27, 0.35), vec3(0.62, 0.69, 0.80), N.y * 0.5 + 0.5);
+              float rim = pow(max(1.0 - max(dot(N, V), 0.0), 0.0001), 3.2) * 0.18;
+              float micro = sin(vWorld.x * 0.19) * sin(vWorld.z * 0.19) * 0.026 + sin((vWorld.x + vWorld.z) * 0.062) * 0.016;
+              float gAo = vWorld.y > -2.0 ? mix(0.88, 1.0, clamp(vWorld.y / 22.0, 0.0, 1.0)) : 1.0;
+              vec3 modBase = clamp(base + vec3(micro), 0.0, 1.0);
+              lit = modBase * (hemi + vec3(0.84, 0.79, 0.70) * diff + vec3(0.42, 0.54, 0.72) * fillDiff) * gAo + vec3(0.96, 0.98, 1.0) * spec + vec3(0.42, 0.68, 0.96) * rim;
             }
             float fog = clamp((distKm - 0.62) / 1.38, 0.0, 0.58);
             gl_FragColor = vec4(mix(lit, uFogCol, fog), vCol.a);
@@ -8412,7 +8589,7 @@
 
       v(isTr, x, y, z, nx, ny, nz, c) {
         const arr = isTr ? this.trData : this.opData;
-        const cap = isTr ? 27996 : 71996;
+        const cap = isTr ? 59994 : 149994;
         let idx = isTr ? this.trCnt : this.opCnt;
         if (idx >= cap) return;
         const o = idx * 10;
@@ -8465,6 +8642,83 @@
           this.quad(isTr, [x0, yTop, z0], [x1, yTop, z1], [x1, yBot, z1], [x0, yBot, z0], n, col);
           this.tri(isTr, [cx, yTop, cz], [x0, yTop, z0], [x1, yTop, z1], [0, 1, 0], tc);
         }
+      },
+
+      wedge(cx, cy, cz, sx, sy, sz, yaw, col, topCol = null, isTr = false) {
+        // Sloped armor wedge: high at local -hx, tapers smoothly down to sharp edge at +hx!
+        const hx = sx * 0.5, hy = sy * 0.5, hz = sz * 0.5;
+        const ca = Math.cos(yaw), sa = Math.sin(yaw);
+        const pt = (lx, ly, lz) => [cx + lx * ca - lz * sa, cy + ly, cz + lx * sa + lz * ca];
+        const bt0 = pt(-hx, hy, -hz), bt1 = pt(-hx, hy, hz);
+        const bb0 = pt(-hx, -hy, -hz), bb1 = pt(-hx, -hy, hz);
+        const fb0 = pt(hx, -hy, -hz), fb1 = pt(hx, -hy, hz);
+        const tc = topCol || shadeRgba(col, 1.14);
+        const sc = shadeRgba(col, 0.88);
+        const slLen = Math.hypot(sx, sy) || 1;
+        const snx = sy / slLen, sny = sx / slLen;
+        // Sloped top glacis face
+        this.quad(isTr, bt0, fb0, fb1, bt1, [snx * ca, sny, snx * sa], tc);
+        // Back vertical face (-X)
+        this.quad(isTr, bt1, bb1, bb0, bt0, [-ca, 0, -sa], sc);
+        // Right (+Z) & Left (-Z) triangular cheeks
+        this.tri(isTr, bt1, fb1, bb1, [-sa, 0, ca], col);
+        this.tri(isTr, bt0, bb0, fb0, [sa, 0, -ca], sc);
+      },
+
+      prow(cx, cy, cz, sx, sy, sz, yaw, col, topCol = null, isTr = false) {
+        // Pointed horizontal V-bow / stealth glacis prow: wide base at -hx, sharp raked tip at +hx!
+        const hx = sx * 0.5, hy = sy * 0.5, hz = sz * 0.5;
+        const ca = Math.cos(yaw), sa = Math.sin(yaw);
+        const pt = (lx, ly, lz) => [cx + lx * ca - lz * sa, cy + ly, cz + lx * sa + lz * ca];
+        const tL = pt(-hx, hy, -hz), tR = pt(-hx, hy, hz), tTip = pt(hx * 1.12, hy, 0);
+        const bL = pt(-hx, -hy, -hz), bR = pt(-hx, -hy, hz), bTip = pt(hx * 0.92, -hy, 0);
+        const tc = topCol || shadeRgba(col, 1.14);
+        const sc = shadeRgba(col, 0.88);
+        const flLen = Math.hypot(sx, hz) || 1;
+        const fnx = hz / flLen, fnz = sx / flLen;
+        // Top deck triangle
+        this.tri(isTr, tL, tTip, tR, [0, 1, 0], tc);
+        // Right starboard bow flank (+Z outward)
+        this.quad(isTr, tTip, bTip, bR, tR, [fnx * ca - fnz * sa, 0.12, fnx * sa + fnz * ca], col);
+        // Left port bow flank (-Z outward)
+        this.quad(isTr, tL, bL, bTip, tTip, [fnx * ca + fnz * sa, 0.12, fnx * sa - fnz * ca], sc);
+        // Back transom (-X)
+        this.quad(isTr, tR, bR, bL, tL, [-ca, 0, -sa], sc);
+      },
+
+      cone(cx, yBot, cz, rBot, rTop, h, segs, col, isTr = false) {
+        const tc = shadeRgba(col, 1.16);
+        const yTop = yBot + h;
+        const dr = rBot - rTop;
+        const nl = Math.hypot(h, dr) || 1;
+        const nr = h / nl, ny = dr / nl;
+        for (let i = 0; i < segs; i++) {
+          const a0 = (i / segs) * Math.PI * 2, a1 = ((i + 1) / segs) * Math.PI * 2;
+          const c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1);
+          const am = (a0 + a1) * 0.5;
+          const n = [Math.cos(am) * nr, ny, Math.sin(am) * nr];
+          if (rTop <= 0.05) {
+            this.tri(isTr, [cx, yTop, cz], [cx + c1 * rBot, yBot, cz + s1 * rBot], [cx + c0 * rBot, yBot, cz + s0 * rBot], n, col);
+          } else {
+            this.quad(isTr,
+              [cx + c0 * rTop, yTop, cz + s0 * rTop], [cx + c1 * rTop, yTop, cz + s1 * rTop],
+              [cx + c1 * rBot, yBot, cz + s1 * rBot], [cx + c0 * rBot, yBot, cz + s0 * rBot],
+              n, col
+            );
+            this.tri(isTr, [cx, yTop, cz], [cx + c0 * rTop, yTop, cz + s0 * rTop], [cx + c1 * rTop, yTop, cz + s1 * rTop], [0, 1, 0], tc);
+          }
+        }
+      },
+
+      tree3D(cx, gy, cz, scale = 1, snowCap = false) {
+        // Multi-tier conifer pine tree (brown trunk + 3 tapered foliage cones, snow-capped on Red Coast!)
+        this.cyl(cx, gy, cz, 2.8 * scale, 10 * scale, 5, [0.28, 0.20, 0.13, 1]);
+        const c1 = snowCap ? [0.11, 0.28, 0.22, 1] : [0.08, 0.34, 0.18, 1];
+        const c2 = snowCap ? [0.16, 0.36, 0.28, 1] : [0.11, 0.44, 0.22, 1];
+        const c3 = snowCap ? [0.84, 0.89, 0.95, 1] : [0.16, 0.54, 0.26, 1];
+        this.cone(cx, gy + 7 * scale, cz, 15 * scale, 3.5 * scale, 15 * scale, 6, c1);
+        this.cone(cx, gy + 17 * scale, cz, 12 * scale, 2.4 * scale, 14 * scale, 6, c2);
+        this.cone(cx, gy + 26 * scale, cz, 8.5 * scale, 0, 12 * scale, 6, c3);
       },
 
       ring(cx, y, cz, rIn, rOut, segs, col) {
@@ -8697,11 +8951,15 @@
         }
       }
 
-      // 2. Central Heavy Armored Chassis + Stepped Upper Deck + Reactive ERA Glacis
+      // 2. Central Heavy Armored Chassis + Sloped Reactive Glacis Wedge + Headlights
       const hy = gy + 13.5 + suspBob;
-      GL3D.box(t.x, hy, t.y, hw * 0.88, 13, hh * 0.72, t.hullAngle, gunmetal, slateTop);
-      const [gx, gz] = ptH(hw * 0.36, 0);
-      GL3D.box(gx, hy + 1, gz, 12, 11, hh * 0.68, t.hullAngle, t.armor > 0 ? [0.18, 0.54, 0.78, 1] : crimson);
+      GL3D.box(t.x, hy, t.y, hw * 0.84, 13, hh * 0.72, t.hullAngle, gunmetal, slateTop);
+      const [gx, gz] = ptH(hw * 0.44, 0);
+      GL3D.wedge(gx, hy - 0.5, gz, 16, 12.5, hh * 0.70, t.hullAngle, t.armor > 0 ? [0.18, 0.54, 0.78, 1] : crimson, slateTop);
+      for (const hzOff of [-hh * 0.25, hh * 0.25]) {
+        const [hlx, hlz] = ptH(hw * 0.46, hzOff);
+        GL3D.box(hlx, hy + 2.5, hlz, 3.2, 2.8, 3.6, t.hullAngle, [1.0, 0.92, 0.62, 1]);
+      }
 
       // 3. Aggressive Serrated Front Grinder / Dozer Ram Blade (matches wall-crushing!)
       const [ramX, ramZ] = ptH(hw * 0.54, 0);
@@ -8721,9 +8979,11 @@
         GL3D.cyl(ex, hy + 4, ezz, 2.6, 11, 6, darkSteel);
       }
 
-      // 5. Multi-Tier Sculpted Heavy Citadel Turret (Gunmetal + Crimson Cheek Plates + Red Optics!)
+      // 5. Multi-Tier Sculpted Heavy Citadel Turret (Sloped Glacis Cheek Wedges + Crimson Trim + Red Optics!)
       const turY = hy + 11.5;
-      GL3D.box(t.x, turY, t.y, 34, 11, 28, t.turretAngle, gunmetal, slateTop);
+      GL3D.box(t.x, turY, t.y, 32, 11, 28, t.turretAngle, gunmetal, slateTop);
+      const [fchX, fchZ] = ptT(19, 0);
+      GL3D.wedge(fchX, turY, fchZ, 10, 10.5, 25, t.turretAngle, crimson, slateTop);
       const [topX, topZ] = ptT(-3, 0);
       GL3D.box(topX, turY + 7.5, topZ, 22, 6, 20, t.turretAngle, darkSteel, [0.34, 0.40, 0.48, 1]);
       // Crimson side armor cheek plates
@@ -8786,79 +9046,183 @@
         const darkCol = hexToRgba(cfg.dark, 1);
         const accCol = hexToRgba(cfg.accent, 1);
         const hw = cfg.hullW, hh = cfg.hullH;
-        const trackCol = [0.09, 0.11, 0.16, 1];
+        const trackCol = [0.08, 0.10, 0.14, 1];
+        const rimSteel = [0.24, 0.28, 0.36, 1];
+        const ptH = (lx, lz) => [t.x + lx * ca - lz * sa, t.y + lx * sa + lz * ca];
+        const ptT = (lx, lz) => [t.x + lx * tc - lz * ts, t.y + lx * ts + lz * tc];
+        const vid = cfg.id || '';
+        const isAmp = !!(cfg.isAmphibious || t.isAmphibious);
+        const isStealth = vid === 'stealth';
+        const isSpaa = vid === 'spaa';
+        const isTwinH = !!(t.isPlayer && cfg.twinShot);
         const inSeaNow = isUnitInBridgeSea(t);
+
         if (inSeaNow) {
           // Amphibious water-jet bow wave & twin glowing stern foam wakes on ocean surface!
           const wY = BRIDGE_GEO.seaH + 1.4;
-          const bw1x = t.x + ca * (hw * 0.55), bw1z = t.y + sa * (hw * 0.55);
-          GL3D.ring(bw1x, wY, bw1z, 10, 16 + Math.sin(elapsed * 10) * 2.5, 14, [0.75, 0.94, 1.0, 0.62]);
+          const bw1x = t.x + ca * (hw * 0.62), bw1z = t.y + sa * (hw * 0.62);
+          GL3D.ring(bw1x, wY, bw1z, 10, 17 + Math.sin(elapsed * 10) * 2.5, 14, [0.75, 0.94, 1.0, 0.66]);
           for (const side of [-1, 1]) {
-            const s1x = t.x - ca * (hw * 0.52) - sa * (side * 10), s1z = t.y - sa * (hw * 0.52) + ca * (side * 10);
-            const s2x = t.x - ca * (hw * 1.45) - sa * (side * 22), s2z = t.y - sa * (hw * 1.45) + ca * (side * 22);
-            GL3D.beam(s1x, wY, s1z, s2x, wY, s2z, 3.6, [0.80, 0.95, 1.0, 0.58]);
+            const s1x = t.x - ca * (hw * 0.54) - sa * (side * 10), s1z = t.y - sa * (hw * 0.54) + ca * (side * 10);
+            const s2x = t.x - ca * (hw * 1.50) - sa * (side * 22), s2z = t.y - sa * (hw * 1.50) + ca * (side * 22);
+            GL3D.beam(s1x, wY, s1z, s2x, wY, s2z, 3.8, [0.80, 0.95, 1.0, 0.60]);
           }
         } else {
-          // Ground contact shadow directly beneath treads/wheels
-          GL3D.box(t.x, gy + 0.55, t.y, hw + 6, 0.25, hh + 6, t.hullAngle, [0, 0, 0, 0.42], [0, 0, 0, 0.42], true);
+          // Crisp ground contact shadow beneath treads/wheels
+          GL3D.box(t.x, gy + 0.55, t.y, hw + 10, 0.25, hh + 8, t.hullAngle, [0, 0, 0, 0.44], [0, 0, 0, 0.44], true);
         }
+
+        // 1. Running Gear: 8x8 Armored Wheels with Hubcaps OR Tracked Assemblies with Road-Wheels + ERA Side Skirts!
         for (const side of [-1, 1]) {
           const lat = side * (hh * 0.46);
           const tx = t.x - sa * lat, tz = t.y + ca * lat;
           if (cfg.wheeled) {
             for (let wi = -1.5; wi <= 1.5; wi += 1) {
               const wx = tx + ca * (wi * hw * 0.25), wz = tz + sa * (wi * hw * 0.25);
-              GL3D.box(wx, gy + 4.5, wz, 9, 9, 6, t.hullAngle, trackCol);
+              GL3D.box(wx, gy + 4.8, wz, 9.5, 9.5, 5.8, t.hullAngle, trackCol, rimSteel);
+              const [hxW, hzW] = ptH(wi * hw * 0.25, side * (hh * 0.54));
+              GL3D.box(hxW, gy + 4.8, hzW, 4.4, 4.4, 1.6, t.hullAngle, accCol);
             }
+            // Armored wheel-arch fender skirt
+            const [fnX, fnZ] = ptH(0, side * (hh * 0.47));
+            GL3D.box(fnX, gy + 10.6 + suspBob * 0.6, fnZ, hw * 0.96, 3.2, 6.5, t.hullAngle, darkCol, hullCol);
           } else {
-            GL3D.box(tx, gy + 5.0, tz, hw + 2, 10, 7.5, t.hullAngle, trackCol, [0.16, 0.19, 0.25, 1]);
+            GL3D.box(tx, gy + 4.6, tz, hw + 2, 9.2, 7.6, t.hullAngle, trackCol, [0.15, 0.18, 0.24, 1]);
+            // Visible armored side skirt + segmented reactive ERA panels!
+            const [skX, skZ] = ptH(0, side * (hh * 0.51));
+            GL3D.box(skX, gy + 9.2 + suspBob * 0.7, skZ, hw * 0.96, 4.4, 3.2, t.hullAngle, darkCol, shadeRgba(hullCol, 1.05));
+            for (const erOff of [-hw * 0.28, 0, hw * 0.28]) {
+              const [ex, ez] = ptH(erOff, side * (hh * 0.56));
+              GL3D.box(ex, gy + 9.5 + suspBob * 0.7, ez, hw * 0.22, 3.4, 1.8, t.hullAngle, isTwinH ? [0.82, 0.22, 0.16, 1] : rimSteel);
+            }
           }
         }
-        const hy = gy + 11 + suspBob;
-        GL3D.box(t.x, hy, t.y, hw, 12, hh - 4, t.hullAngle, hullCol);
-        const fx = t.x + ca * (hw * 0.46), fz = t.y + sa * (hw * 0.46);
-        GL3D.box(fx, hy, fz, 7, 10, hh - 6, t.hullAngle, t.armor > 0 ? [0.22, 0.74, 0.97, 1] : accCol);
-        const rx = t.x - ca * (hw * 0.42), rz = t.y - sa * (hw * 0.42);
-        const engBad = t.mods && t.mods.engine > 0;
-        GL3D.box(rx, hy + 1, rz, 8, 9, hh - 10, t.hullAngle, engBad ? [0.95, 0.35, 0.12, 1] : darkCol);
 
+        // 2. Sculpted Main Armored Hull + Bespoke Sloped Glacis / Amphibious Wave-Breaker Prow + Rear Engine Deck!
+        const hy = gy + 11.2 + suspBob;
+        GL3D.box(t.x, hy, t.y, hw * 0.88, 11.2, hh - 4, t.hullAngle, hullCol, shadeRgba(hullCol, 1.12));
+        if (isAmp) {
+          // 05-Type Amphibious Pointed Wave-Breaker Prow Bow + Trim Vane + Twin Cyan Stern Water-Jet Thrusters!
+          const [prX, prZ] = ptH(hw * 0.52, 0);
+          GL3D.prow(prX, hy - 0.5, prZ, 18, 10.5, hh - 4, t.hullAngle, hullCol, t.armor > 0 ? [0.22, 0.85, 0.94, 1] : accCol);
+          const [vnX, vnZ] = ptH(hw * 0.45, 0);
+          GL3D.box(vnX, hy + 5.8, vnZ, 3.5, 4.2, hh - 6, t.hullAngle, [0.35, 0.92, 0.88, 1]);
+          for (const jz of [-7.5, 7.5]) {
+            const [jx, jzW] = ptH(-hw * 0.49, jz);
+            GL3D.box(jx, hy - 1.5, jzW, 7, 5.2, 5.2, t.hullAngle, [0.10, 0.16, 0.24, 1], [0.22, 0.86, 0.98, 1]);
+          }
+        } else if (isStealth) {
+          // ZTZ-100 Faceted Angular Stealth Prow & Angled Upper Hull Deck
+          const [prX, prZ] = ptH(hw * 0.50, 0);
+          GL3D.prow(prX, hy - 0.8, prZ, 16, 10.0, hh - 4, t.hullAngle, darkCol, [0.24, 0.72, 0.96, 1]);
+        } else {
+          // True Sloped Frontal Composite Glacis Wedge!
+          const [gx, gz] = ptH(hw * 0.48, 0);
+          GL3D.wedge(gx, hy - 0.6, gz, 13, 10.5, hh - 5, t.hullAngle, t.armor > 0 ? [0.22, 0.74, 0.97, 1] : accCol, shadeRgba(hullCol, 1.15));
+        }
+        // Twin warm front combat headlights
+        for (const hl of [-hh * 0.30, hh * 0.30]) {
+          const [lx, lz] = ptH(hw * 0.44, hl);
+          GL3D.box(lx, hy + 2.6, lz, 2.8, 2.4, 3.0, t.hullAngle, [1.0, 0.94, 0.65, 1]);
+        }
+        // Rear louvered turbo-diesel engine deck + dual exhaust pipes
+        const [rx, rz] = ptH(-hw * 0.38, 0);
+        const engBad = t.mods && t.mods.engine > 0;
+        GL3D.box(rx, hy + 1.8, rz, 10, 9.5, hh - 10, t.hullAngle, engBad ? [0.95, 0.35, 0.12, 1] : darkCol);
+        for (const ez of [-hh * 0.24, hh * 0.24]) {
+          const [ex, ezW] = ptH(-hw * 0.46, ez);
+          GL3D.box(ex, hy + 4.8, ezW, 6.5, 2.2, 3.6, t.hullAngle, engBad ? [0.98, 0.28, 0.14, 1] : rimSteel);
+        }
+
+        // 3. Sculpted Multi-Part Turret (Sloped Front Cheek Wedges + Commander Cupola + Rear Bustle + Antenna!)
         const rec = t.recoil || 0;
         const tStyle = t.isPlayer ? t.turret.style : 'fast';
-        const turH = tStyle === 'era' ? 11 : 9.5;
-        const turY = hy + 6 + turH * 0.5;
-        GL3D.box(t.x, turY, t.y, tStyle === 'era' ? 24 : 20, turH, tStyle === 'era' ? 21 : 17, t.turretAngle, darkCol, shadeRgba(hullCol, 1.15));
-        if (tStyle === 'era') {
-          GL3D.box(t.x + tc * 11, turY, t.y + ts * 11, 4, 8, 19, t.turretAngle, [0.22, 0.74, 0.97, 1]);
+        const turH = isTwinH ? 11.5 : (tStyle === 'era' ? 10.8 : (isSpaa ? 11.2 : 9.4));
+        const turW = isTwinH ? 28 : (tStyle === 'era' ? 23 : 20);
+        const turD = isTwinH ? 25 : (tStyle === 'era' ? 21 : 17);
+        const turY = hy + 5.6 + turH * 0.5;
+
+        if (isStealth) {
+          GL3D.box(t.x, turY, t.y, 20, turH - 1, 18, t.turretAngle, darkCol, [0.24, 0.32, 0.44, 1]);
+          const [stX, stZ] = ptT(13, 0);
+          GL3D.prow(stX, turY, stZ, 12, turH - 1.2, 18, t.turretAngle, darkCol, [0.22, 0.78, 0.98, 1]);
+        } else {
+          GL3D.box(t.x, turY, t.y, turW, turH, turD, t.turretAngle, darkCol, shadeRgba(hullCol, 1.16));
+          // Sloped composite turret front cheek wedge!
+          const [chX, chZ] = ptT(turW * 0.5 + 3.5, 0);
+          GL3D.wedge(chX, turY - 0.3, chZ, 8, turH - 0.8, turD - 1, t.turretAngle, tStyle === 'era' ? [0.22, 0.74, 0.97, 1] : hullCol, shadeRgba(hullCol, 1.2));
+        }
+        // Rear turret bustle ammo stowage basket + commander cupola hatch + whip radio antenna!
+        const [bsX, bsZ] = ptT(-turW * 0.5 - 4, 0);
+        GL3D.box(bsX, turY + 0.5, bsZ, 7, turH * 0.72, turD * 0.84, t.turretAngle, rimSteel, darkCol);
+        const [cpX, cpZ] = ptT(-3, -turD * 0.24);
+        GL3D.cyl(cpX, turY + turH * 0.5, cpZ, 3.8, 2.8, 6, rimSteel);
+        const [anX, anZ] = ptT(-turW * 0.45, turD * 0.34);
+        GL3D.cyl(anX, turY + turH * 0.5, anZ, 0.8, 15, 4, [0.75, 0.82, 0.90, 1]);
+
+        if (isSpaa) {
+          // SPAA Spinning Search-Radar Dish + Side SAM Pods
+          const [rdX, rdZ] = ptT(-5, 0);
+          GL3D.cyl(rdX, turY + turH * 0.5, rdZ, 3.4, 4.5, 6, rimSteel);
+          GL3D.box(rdX, turY + turH * 0.5 + 6.5, rdZ, 3.2, 6.2, 16, elapsed * 5.6, [0.22, 0.88, 0.96, 1]);
+          for (const sd of [-1, 1]) {
+            const [spX, spZ] = ptT(0, sd * (turD * 0.62));
+            GL3D.box(spX, turY + 1.5, spZ, 12, 6.5, 4.8, t.turretAngle, rimSteel, [0.98, 0.75, 0.14, 1]);
+          }
         } else if (tStyle === 'fcs') {
-          GL3D.box(t.x - tc * 5, turY + 7, t.y - ts * 5, 3, 7, 12, t.turretAngle + elapsed * 4.5, [0.22, 0.74, 0.97, 1]);
+          const [fcX, fcZ] = ptT(-5, 0);
+          GL3D.box(fcX, turY + 7.2, fcZ, 3.2, 6.8, 13, t.turretAngle + elapsed * 4.5, [0.22, 0.74, 0.97, 1]);
         }
 
+        // 4. Detailed Main Gun Barrels (Mantlet + Fume Extractor Bore Evacuator + Slotted Muzzle Brake!)
         const bStyle = t.isPlayer ? t.gun.barrelStyle : ((t.arch && t.arch.hasMissile) ? 'missile' : 'standard');
-        const isTwinTank = !!(t.isPlayer && cfg.twinShot);
-        const bY = turY + 1;
-        if (isTwinTank) {
-          const bTh = bStyle === 'heavy' ? 6 : 4.5;
+        const bY = turY + 0.8;
+        const [mtX, mtZ] = ptT(turW * 0.5 + 2, 0);
+        GL3D.box(mtX, bY, mtZ, 5, 6.5, isTwinH ? 18 : 10, t.turretAngle, rimSteel);
+        if (isTwinH) {
+          const bTh = bStyle === 'heavy' ? 5.6 : 4.2;
           const bCol = bStyle === 'rail' ? [0.22, 0.74, 0.97, 1] : accCol;
-          for (const off of [-6.5, 6.5]) {
-            GL3D.box(t.x + tc * (19 - rec) - ts * off, bY, t.y + ts * (19 - rec) + tc * off, 30, bTh, bTh, t.turretAngle, bCol);
+          for (const off of [-6.4, 6.4]) {
+            const [b1x, b1z] = ptT(22 - rec, off);
+            const [evX, evZ] = ptT(19 - rec, off);
+            const [mbX, mbZ] = ptT(37 - rec, off);
+            GL3D.box(b1x, bY, b1z, 31, bTh, bTh, t.turretAngle, bCol);
+            GL3D.box(evX, bY, evZ, 7, bTh + 2.2, bTh + 2.2, t.turretAngle, darkCol);
+            GL3D.box(mbX, bY, mbZ, 5, bTh + 2.0, bTh + 2.4, t.turretAngle, rimSteel);
           }
-        } else if (bStyle === 'twin') {
-          for (const off of [-4, 4]) {
-            GL3D.box(t.x + tc * (18 - rec) - ts * off, bY, t.y + ts * (18 - rec) + tc * off, 24, 3.2, 3.2, t.turretAngle, accCol);
+        } else if (bStyle === 'twin' || isSpaa) {
+          for (const off of [-4.2, 4.2]) {
+            const [bx, bz] = ptT(19 - rec, off);
+            const [shx, shz] = ptT(11 - rec * 0.5, off);
+            GL3D.box(shx, bY, shz, 10, 4.6, 4.6, t.turretAngle, rimSteel);
+            GL3D.box(bx, bY, bz, 25, 3.0, 3.0, t.turretAngle, accCol);
           }
         } else if (bStyle === 'heavy') {
-          GL3D.box(t.x + tc * (16 - rec), bY, t.y + ts * (16 - rec), 24, 8, 8, t.turretAngle, accCol);
-          GL3D.box(t.x + tc * (27 - rec), bY, t.y + ts * (27 - rec), 5, 10, 10, t.turretAngle, [0.1, 0.13, 0.18, 1]);
+          const [bx, bz] = ptT(17 - rec, 0);
+          const [mbX, mbZ] = ptT(29 - rec, 0);
+          GL3D.box(bx, bY, bz, 24, 7.6, 7.6, t.turretAngle, accCol);
+          GL3D.box(mbX, bY, mbZ, 5.5, 10.2, 10.2, t.turretAngle, [0.10, 0.13, 0.18, 1]);
         } else if (bStyle === 'rail') {
           for (const off of [-2.8, 2.8]) {
-            GL3D.box(t.x + tc * (21 - rec) - ts * off, bY, t.y + ts * (21 - rec) + tc * off, 30, 2.6, 2.6, t.turretAngle, [0.22, 0.74, 0.97, 1]);
+            const [bx, bz] = ptT(22 - rec, off);
+            GL3D.box(bx, bY, bz, 32, 2.6, 2.6, t.turretAngle, [0.22, 0.74, 0.97, 1]);
           }
+          const [clX, clZ] = ptT(16 - rec, 0);
+          GL3D.box(clX, bY, clZ, 12, 5.2, 7.6, t.turretAngle, darkCol, [0.35, 0.88, 1.0, 1]);
         } else if (bStyle === 'missile') {
-          for (const off of [-8.5, 8.5]) {
-            GL3D.box(t.x + tc * 2 - ts * off, bY + 2, t.y + ts * 2 + tc * off, 15, 6, 5.5, t.turretAngle, [0.66, 0.33, 0.97, 1]);
+          for (const off of [-8.8, 8.8]) {
+            const [px, pz] = ptT(2, off);
+            const [wx, wz] = ptT(10, off);
+            GL3D.box(px, bY + 2, pz, 16, 6.2, 5.8, t.turretAngle, [0.58, 0.25, 0.90, 1]);
+            GL3D.box(wx, bY + 2, wz, 3.2, 4.4, 4.4, t.turretAngle, [0.95, 0.88, 0.98, 1]);
           }
         } else {
-          GL3D.box(t.x + tc * (19 - rec), bY, t.y + ts * (19 - rec), 28, 4.4, 4.4, t.turretAngle, accCol);
+          const [bx, bz] = ptT(20 - rec, 0);
+          const [evX, evZ] = ptT(18 - rec, 0);
+          const [mbX, mbZ] = ptT(34 - rec, 0);
+          GL3D.box(bx, bY, bz, 29, 4.0, 4.0, t.turretAngle, accCol);
+          GL3D.box(evX, bY, evZ, 6.5, 6.0, 6.0, t.turretAngle, darkCol);
+          GL3D.box(mbX, bY, mbZ, 4.2, 5.4, 5.8, t.turretAngle, rimSteel);
         }
       }
 
@@ -8971,6 +9335,39 @@
               GL3D.box(bx0 + 30, pierMidY, py, 30, pierH, 34, 0, abutCol, girderCol);
               GL3D.box(bx1 - 30, pierMidY, py, 30, pierH, 34, 0, abutCol, girderCol);
               GL3D.box((bx0 + bx1) * 0.5, dh - 11, py, (bx1 - bx0) - 28, 7, 16, 0, girderCol);
+            }
+            // 4 Iconic Towering Steel Cable-Stayed Suspension Pylons + Diagonal Stay Cables + Aviation Beacons!
+            const pylonCol = [0.30, 0.36, 0.45, 1];
+            const pylonTop = [0.44, 0.52, 0.62, 1];
+            const cableCol = [0.76, 0.84, 0.94, 0.72];
+            const beaconPulse = Math.sin(elapsed * 5.5) > 0 ? [1.0, 0.22, 0.28, 1] : [0.55, 0.12, 0.16, 1];
+            for (const py of [1050, 1490, 1930, 2370]) {
+              if (py < ySN + 40 || py > ySS - 40) continue;
+              const tH = (dh + 172) - shSea;
+              const tMidY = shSea + tH * 0.5;
+              const lx = bx0 - 14, rx = bx1 + 14;
+              // Left & right main vertical steel H-pylons + foundation plinths
+              GL3D.box(lx, tMidY, py, 20, tH, 24, 0, pylonCol, pylonTop);
+              GL3D.box(rx, tMidY, py, 20, tH, 24, 0, pylonCol, pylonTop);
+              // High overhead cross-gantry beams (high clearance so chase camera road sightline stays 100% unobstructed!)
+              GL3D.box((lx + rx) * 0.5, dh + 132, py, (rx - lx) + 8, 9, 14, 0, girderCol, pylonTop);
+              GL3D.box((lx + rx) * 0.5, dh + 162, py, (rx - lx) + 12, 10, 16, 0, pylonCol, pylonTop);
+              // Aviation obstruction beacons on tower tips
+              GL3D.cyl(lx, dh + 172, py, 4.5, 9, 6, beaconPulse);
+              GL3D.cyl(rx, dh + 172, py, 4.5, 9, 6, beaconPulse);
+              // Symmetrical diagonal steel stay cables fanning north & south to deck edges!
+              for (const [hOff, spanOff] of [[158, 185], [130, 128], [102, 74]]) {
+                for (const dirS of [-1, 1]) {
+                  const tz = clamp(py + dirS * spanOff, ySN + 12, ySS - 12);
+                  GL3D.beam(lx + 4, dh + hOff, py, bx0 + 4, dh + 3, tz, 1.8, cableCol);
+                  GL3D.beam(rx - 4, dh + hOff, py, bx1 - 4, dh + 3, tz, 1.8, cableCol);
+                }
+              }
+            }
+            // Bridgehead scenic guardhouses & stacked logistics containers on outer staging shores (zero lane blockage)
+            for (const [cx, cz, colC] of [[190, 560, [0.16, 0.38, 0.58, 1]], [255, 560, [0.72, 0.24, 0.20, 1]], [1390, 560, [0.76, 0.52, 0.14, 1]], [195, 2940, [0.18, 0.44, 0.34, 1]], [1410, 2940, [0.16, 0.38, 0.58, 1]]]) {
+              GL3D.box(cx, 12, cz, 54, 24, 24, 0, colC, shadeRgba(colC, 1.15));
+              GL3D.box(cx + 8, 34, cz - 2, 48, 20, 22, 0.08, shadeRgba(colC, 0.85), shadeRgba(colC, 1.1));
             }
             // Rest-Period Holographic Bridgehead Departure Laser Barrier at y = ySouth (prevents pre-clearing!)
             if (bridgeState.restTimer > 0) {
@@ -9085,13 +9482,67 @@
             const zh = getWorldHeight(z.x + z.w / 2, z.y + z.h / 2) + 0.6;
             GL3D.quad(true, [z.x, zh + 0.4, z.y], [z.x + z.w, zh + 0.4, z.y], [z.x + z.w, zh + 0.4, z.y + z.h], [z.x, zh + 0.4, z.y + z.h], [0, 1, 0], [0.47, 0.30, 0.15, 0.52]);
           } else if (z.type === 'bush') {
-            for (let bx = z.x + 26; bx < z.x + z.w - 14; bx += 48) {
-              for (let bz = z.y + 26; bz < z.y + z.h - 14; bz += 48) {
+            const isSnow = map.id === 'redcoast';
+            const isDesert = map.id === 'desert';
+            for (let bx = z.x + 28; bx < z.x + z.w - 14; bx += 54) {
+              for (let bz = z.y + 28; bz < z.y + z.h - 14; bz += 54) {
                 const bh = getWorldHeight(bx, bz);
-                GL3D.cyl(bx, bh, bz, 17, 16, 6, [0.09, 0.38, 0.20, 0.72], true);
+                const sVar = 0.84 + ((Math.round(bx * 7 + bz * 13) & 7) * 0.05);
+                if (isDesert) {
+                  GL3D.cone(bx, bh, bz, 15 * sVar, 5 * sVar, 14 * sVar, 6, [0.56, 0.42, 0.28, 1]);
+                  GL3D.cone(bx + 9, bh, bz - 6, 9 * sVar, 2, 10 * sVar, 5, [0.36, 0.44, 0.20, 1]);
+                } else {
+                  GL3D.tree3D(bx, bh, bz, sVar, isSnow);
+                }
               }
             }
           }
+        }
+      }
+
+      // 2b. Map-Specific Scenic Industrial Landmarks (Ascension Harbor Gantry Cranes & Containers; Red Coast Barracks, Silos & Watchtowers!)
+      if (map.id === 'ascension') {
+        const craneSteel = [0.22, 0.30, 0.40, 1], craneYel = [0.92, 0.68, 0.12, 1];
+        for (const [gx, gz, sideDir] of [[78, 305, 1], [1562, 305, -1]]) {
+          const gyH = getWorldHeight(gx, gz);
+          // Tall harbor portal gantry crane
+          for (const dz of [-24, 24]) {
+            GL3D.box(gx - 18, gyH + 42, gz + dz, 8, 84, 8, 0, craneSteel);
+            GL3D.box(gx + 18, gyH + 42, gz + dz, 8, 84, 8, 0, craneSteel);
+          }
+          GL3D.box(gx, gyH + 86, gz, 46, 10, 62, 0, craneYel, [0.98, 0.80, 0.22, 1]);
+          GL3D.box(gx + sideDir * 24, gyH + 92, gz - 36, 12, 8, 124, 0, craneYel);
+          GL3D.box(gx, gyH + 106, gz + 16, 22, 16, 18, 0, craneSteel, craneYel);
+        }
+        // Wharf stacked shipping containers along outer flanks
+        for (const [cx, cz, cc] of [[72, 415, [0.14, 0.42, 0.68, 1]], [72, 452, [0.76, 0.22, 0.20, 1]], [1566, 415, [0.16, 0.50, 0.36, 1]], [1566, 452, [0.80, 0.52, 0.12, 1]]]) {
+          const ch = getWorldHeight(cx, cz);
+          GL3D.box(cx, ch + 11, cz, 56, 22, 24, 0, cc, shadeRgba(cc, 1.15));
+          GL3D.box(cx + 4, ch + 32, cz, 48, 20, 22, 0.06, shadeRgba(cc, 0.86));
+        }
+      } else if (map.id === 'redcoast') {
+        // Outer alpine ridge military barracks, domed fuel silos & perimeter watchtowers (well outside combat corridors!)
+        for (const [sx, sz] of [[68, 820], [68, 1780], [1572, 820], [1572, 1780]]) {
+          const sh = getWorldHeight(sx, sz);
+          // Twin domed industrial fuel silos
+          GL3D.cyl(sx, sh, sz - 24, 18, 30, 10, [0.68, 0.72, 0.78, 1]);
+          GL3D.cyl(sx, sh + 16, sz - 24, 18.6, 5, 10, [0.82, 0.18, 0.24, 1]);
+          GL3D.cone(sx, sh + 30, sz - 24, 18, 5, 10, 10, [0.82, 0.86, 0.92, 1]);
+          GL3D.cyl(sx, sh, sz + 22, 16, 26, 10, [0.62, 0.67, 0.74, 1]);
+          GL3D.cone(sx, sh + 26, sz + 22, 16, 4, 9, 10, [0.82, 0.86, 0.92, 1]);
+        }
+        for (const [bx, bz] of [[72, 1260], [1568, 1260], [72, 2180], [1568, 2180]]) {
+          const bh = getWorldHeight(bx, bz);
+          // Concrete military barracks + sloped roof + warm interior slit windows
+          GL3D.box(bx, bh + 16, bz, 48, 32, 92, 0, [0.34, 0.36, 0.42, 1], [0.76, 0.80, 0.86, 1]);
+          GL3D.wedge(bx, bh + 38, bz, 50, 12, 94, bx < 800 ? 0 : Math.PI, [0.46, 0.20, 0.22, 1], [0.84, 0.88, 0.94, 1]);
+          for (const wz of [-28, 0, 28]) {
+            GL3D.box(bx + (bx < 800 ? 24.5 : -24.5), bh + 20, bz + wz, 2, 7, 14, 0, [0.98, 0.84, 0.38, 1]);
+          }
+          // Corner perimeter watchtower
+          GL3D.box(bx, bh + 36, bz + 76, 22, 72, 22, 0, [0.24, 0.28, 0.34, 1]);
+          GL3D.box(bx, bh + 78, bz + 76, 30, 16, 30, 0, [0.34, 0.38, 0.46, 1], [0.86, 0.90, 0.95, 1]);
+          GL3D.box(bx, bh + 88, bz + 76, 18, 3, 4, elapsed * 2.8 + bz, [0.98, 0.32, 0.38, 1]);
         }
       }
 
@@ -9168,10 +9619,19 @@
       }
       for (const dp of repairDepots) {
         const y = getWorldHeight(dp.x, dp.y);
-        const activeCol = dp.active ? [0.20, 0.83, 0.60, 0.82] : [0.32, 0.38, 0.45, 0.35];
-        GL3D.box(dp.x, y + 3, dp.y, 44, 6, 44, 0, [0.06, 0.32, 0.24, 1], [0.08, 0.42, 0.32, 1]);
-        GL3D.box(dp.x, y + 7, dp.y, 26, 2.5, 8, 0, activeCol);
-        GL3D.box(dp.x, y + 7, dp.y, 8, 2.5, 26, 0, activeCol);
+        const activeCol = dp.active ? [0.20, 0.83, 0.60, 0.86] : [0.32, 0.38, 0.45, 0.35];
+        const steelCol = [0.14, 0.28, 0.24, 1];
+        // Concrete maintenance slab + glowing emerald repair cross
+        GL3D.box(dp.x, y + 3, dp.y, 48, 6, 48, 0, [0.06, 0.32, 0.24, 1], [0.08, 0.42, 0.32, 1]);
+        GL3D.box(dp.x, y + 7, dp.y, 28, 2.5, 8, 0, activeCol);
+        GL3D.box(dp.x, y + 7, dp.y, 8, 2.5, 28, 0, activeCol);
+        // 4-Pillar Overhead Armored Maintenance Gantry Arch + Beacon!
+        for (const [ox, oz] of [[-24, -22], [24, -22], [-24, 22], [24, 22]]) {
+          GL3D.box(dp.x + ox, y + 24, dp.y + oz, 5.5, 44, 5.5, 0, steelCol, [0.22, 0.46, 0.38, 1]);
+        }
+        GL3D.box(dp.x, y + 46, dp.y - 22, 56, 6, 8, 0, steelCol, activeCol);
+        GL3D.box(dp.x, y + 46, dp.y + 22, 56, 6, 8, 0, steelCol, activeCol);
+        GL3D.box(dp.x, y + 51, dp.y, 18, 4, 18, elapsed * 1.6, activeCol);
         GL3D.ring(dp.x, y + 2.5, dp.y, dp.r - 5, dp.r, 24, activeCol);
       }
 
@@ -9189,7 +9649,11 @@
         const cx = o.x + o.w / 2, cz = o.y + o.h / 2;
         if (o.type === 'cliff') {
           const topH = getCliffHighTier(o) === 2 ? 118 : 56;
-          GL3D.box(cx, topH * 0.5, cz, o.w, topH + 4, o.h, 0, [0.19, 0.25, 0.35, 1], [0.32, 0.39, 0.49, 1]);
+          const isSnowCliff = map.id === 'redcoast';
+          // Layered multi-strata rock face + weathered rim cap
+          GL3D.box(cx, topH * 0.28, cz, o.w + 4, topH * 0.56, o.h + 4, 0, [0.14, 0.18, 0.25, 1]);
+          GL3D.box(cx, topH * 0.72, cz, o.w, topH * 0.52, o.h, 0, [0.21, 0.27, 0.37, 1], isSnowCliff ? [0.76, 0.82, 0.89, 1] : [0.34, 0.41, 0.51, 1]);
+          GL3D.box(cx, topH + 1.5, cz, o.w + 2, 4, o.h + 2, 0, isSnowCliff ? [0.68, 0.74, 0.82, 1] : [0.28, 0.34, 0.44, 1], isSnowCliff ? [0.84, 0.89, 0.95, 1] : [0.38, 0.46, 0.56, 1]);
           // Subtle teal-green low-ground cliff-base dead-zone defilade shelter strip!
           if (o.orient === 'h' && o.y >= 700) {
             const loH = getWorldHeight(cx, o.y + o.h + 45) + 1.2;
@@ -9221,11 +9685,15 @@
         } else if (o.type === 'barrel') {
           const gy = getWorldHeight(cx, cz);
           GL3D.cyl(cx, gy, cz, o.w * 0.42, 24, 10, [0.88, 0.15, 0.18, 1]);
-          GL3D.cyl(cx, gy + 10, cz, o.w * 0.44, 4, 10, [0.98, 0.80, 0.08, 1]);
+          GL3D.cyl(cx, gy + 6, cz, o.w * 0.45, 2.6, 10, [0.18, 0.20, 0.25, 1]);
+          GL3D.cyl(cx, gy + 12, cz, o.w * 0.46, 4.2, 10, [0.98, 0.80, 0.08, 1]);
+          GL3D.cyl(cx, gy + 19, cz, o.w * 0.45, 2.6, 10, [0.18, 0.20, 0.25, 1]);
+          GL3D.cyl(cx + 3, gy + 24, cz, 2.8, 2.4, 6, [0.75, 0.78, 0.84, 1]);
         } else if (o.type === 'brick') {
           const gy = getWorldHeight(cx, cz);
           const h = 14 + 22 * clamp(o.hp / Math.max(1, o.maxHp), 0.25, 1);
           GL3D.box(cx, gy + h * 0.5, cz, o.w, h, o.h, 0, [0.68, 0.33, 0.08, 1], [0.78, 0.42, 0.14, 1]);
+          GL3D.box(cx, gy + h + 1.4, cz, o.w + 3, 3.2, o.h + 3, 0, [0.46, 0.49, 0.54, 1]);
         } else if (o.isSeaSlipway) {
           // Teal-Cyan Sloped Amphibious Beach Slipway connecting Shore (0) smoothly down into Deep Sea (-28)!
           const isNorth = o.y < 1400;
@@ -9236,8 +9704,16 @@
           GL3D.beam(o.x + o.w * 0.5, 2.5, zShore, o.x + o.w * 0.5, BRIDGE_GEO.seaH + 2.5, zWater, 4.0, [0.35, 0.94, 0.96, 0.78]);
         } else if (o.type === 'bunker') {
           const gy = getWorldHeight(cx, cz);
-          GL3D.box(cx, gy + 20, cz, o.w, 40, o.h, 0, [0.27, 0.34, 0.43, 1], [0.38, 0.46, 0.56, 1]);
-          GL3D.box(cx, gy + 42, cz, o.w + 6, 5, o.h + 6, 0, [0.42, 0.50, 0.60, 1]);
+          // Concrete base apron + armored bunker block + recessed dark firing embrasures + sloped cap + radio mast!
+          GL3D.box(cx, gy + 3, cz, o.w + 8, 6, o.h + 8, 0, [0.22, 0.27, 0.34, 1]);
+          GL3D.box(cx, gy + 21, cz, o.w, 36, o.h, 0, [0.28, 0.35, 0.44, 1], [0.40, 0.48, 0.58, 1]);
+          // Dark firing embrasure slits on front/back faces
+          GL3D.box(cx, gy + 28, cz + o.h * 0.5 + 0.8, o.w * 0.68, 6, 2.2, 0, [0.05, 0.07, 0.10, 1]);
+          GL3D.box(cx, gy + 28, cz - o.h * 0.5 - 0.8, o.w * 0.68, 6, 2.2, 0, [0.05, 0.07, 0.10, 1]);
+          // Reinforced overhanging armored roof slab + ventilator dome + radio antenna mast
+          GL3D.box(cx, gy + 41.5, cz, o.w + 7, 5.5, o.h + 7, 0, [0.42, 0.50, 0.60, 1], [0.52, 0.60, 0.70, 1]);
+          GL3D.cyl(cx - o.w * 0.22, gy + 44, cz, 5.5, 4.5, 6, [0.26, 0.32, 0.40, 1]);
+          GL3D.cyl(cx + o.w * 0.28, gy + 44, cz - o.h * 0.2, 1.2, 18, 4, [0.76, 0.82, 0.90, 1]);
         } else if (o.isBridgeRampRail) {
           // Sloped concrete bridgehead parapet guardrail hugging north/south approach ramps & anchored to bridge girder!
           const x0 = o.x, x1 = o.x + o.w, z0 = o.y, z1 = o.y + o.h;
@@ -9315,24 +9791,64 @@
         GL3D.box(mk.x, gy, mk.y, 18, 12, 18, elapsed, [0.05, 0.35, 0.16, 1], [0.29, 0.87, 0.50, 1]);
       }
 
-      // 9. 3D Ground Units (Allies, Enemies, Behemoths, Infantry, Fort Turrets & Player!)
+      // 9. 3D Ground Units (Allies, Enemies, Behemoths, Infantry, Fort Turrets, Air-Dropped Respawn Beacons & Player!)
       const drawGround3D = (u) => {
         const gy = getWorldHeight(u.x, u.y);
-        if (u.kind === 'demo_truck') {
+        if (u.kind === 'respawn_beacon') {
+          const dropY = gy + (u.dropAlt || 0);
+          const pulse = 0.55 + Math.sin(elapsed * 5.2) * 0.28;
+          const cyanG = [0.16, 0.86, 0.96, 1];
+          const emG = [0.22, 0.92, 0.56, 1];
+          const steel = [0.20, 0.26, 0.34, 1];
+          // Ground landing/respawn target ring
+          GL3D.ring(u.x, gy + 1.5, u.y, 26, 33, 24, [0.16, 0.88, 0.98, pulse]);
+          GL3D.ring(u.x, gy + 1.8, u.y, 44, 48, 28, [0.22, 0.90, 0.56, 0.28]);
+          // Parachute canopy + suspension lines while descending from AC-130!
+          if ((u.dropAlt || 0) > 2) {
+            const pY = dropY + 46;
+            GL3D.cone(u.x, pY, u.y, 28, 8, 16, 10, [0.92, 0.96, 1.0, 0.92]);
+            GL3D.cone(u.x, pY + 14, u.y, 8, 0, 5, 10, cyanG);
+            for (const [cx, cz] of [[18, 0], [-18, 0], [0, 18], [0, -18]]) {
+              GL3D.beam(u.x + cx, pY + 1, u.y + cz, u.x + cx * 0.25, dropY + 16, u.y + cz * 0.25, 1.2, [0.85, 0.93, 1.0, 0.8]);
+            }
+          } else {
+            // 4 Deployed steel stabilizer legs + ground contact shadow
+            GL3D.box(u.x, gy + 0.55, u.y, 42, 0.25, 42, 0.785, [0, 0, 0, 0.42], [0, 0, 0, 0.42], true);
+            for (let k = 0; k < 4; k++) {
+              const a = k * Math.PI * 0.5 + 0.785;
+              const lx = u.x + Math.cos(a) * 18, lz = u.y + Math.sin(a) * 18;
+              GL3D.beam(u.x, gy + 12, u.y, lx, gy + 1.8, lz, 3.2, steel);
+              GL3D.box(lx, gy + 2, lz, 7, 3.5, 7, a, [0.34, 0.42, 0.52, 1], cyanG);
+            }
+            // Vertical holographic sky-beam signaling tactical vehicle respawn anchor!
+            GL3D.cyl(u.x, gy + 24, u.y, 5.5, 135, 8, [0.16, 0.86, 0.96, 0.22 + Math.sin(elapsed * 4) * 0.08], true);
+          }
+          // Armored octagonal beacon drop-pod + telemetry glow core + spinning relay antenna
+          GL3D.cyl(u.x, dropY + 2, u.y, 13, 15, 8, steel);
+          GL3D.cyl(u.x, dropY + 16, u.y, 9.5, 7, 8, cyanG);
+          GL3D.cyl(u.x, dropY + 23, u.y, 3.5, 12, 6, [0.32, 0.40, 0.50, 1]);
+          GL3D.box(u.x, dropY + 35, u.y, 20, 3.0, 3.2, elapsed * 4.6, emG);
+        } else if (u.kind === 'demo_truck') {
           const ca = Math.cos(u.hullAngle), sa = Math.sin(u.hullAngle);
           const ptD = (lx, lz) => [u.x + lx * ca - lz * sa, u.y + lx * sa + lz * ca];
-          // Ground contact shadow + 6 heavy armored truck tires planted cleanly on deck/ramp (gy + 0.0)!
-          GL3D.box(u.x, gy + 0.55, u.y, 68, 0.25, 38, u.hullAngle, [0, 0, 0, 0.44], [0, 0, 0, 0.44], true);
+          // Ground contact shadow + 6 heavy armored truck tires with steel wheel hubs!
+          GL3D.box(u.x, gy + 0.55, u.y, 70, 0.25, 38, u.hullAngle, [0, 0, 0, 0.44], [0, 0, 0, 0.44], true);
           for (const side of [-1, 1]) {
             for (const fore of [-19, 0, 19]) {
               const [wx, wz] = ptD(fore, side * 15.5);
               GL3D.box(wx, gy + 4.5, wz, 11, 9, 5.5, u.hullAngle, [0.08, 0.10, 0.14, 1], [0.16, 0.19, 0.24, 1]);
+              const [hxW, hzW] = ptD(fore, side * 18.2);
+              GL3D.box(hxW, gy + 4.5, hzW, 4.5, 4.5, 1.5, u.hullAngle, [0.98, 0.80, 0.08, 1]);
             }
           }
-          // Armored chassis seated squarely on wheel axles + cab + shaped-charge C4 bed
+          // Armored chassis + front steel bullbar bumper + sloped armored cab windshield + headlights!
           GL3D.box(u.x, gy + 11.5, u.y, 54, 13, 27, u.hullAngle, [0.85, 0.47, 0.04, 1], [0.98, 0.80, 0.08, 1]);
+          const [bmX, bmZ] = ptD(29, 0);
+          GL3D.wedge(bmX, gy + 9.5, bmZ, 7, 9, 26, u.hullAngle, [0.18, 0.22, 0.28, 1], [0.98, 0.80, 0.08, 1]);
           const [cabX, cabZ] = ptD(15, 0);
-          GL3D.box(cabX, gy + 20.5, cabZ, 19, 10.5, 23, u.hullAngle, [0.22, 0.27, 0.34, 1], [0.98, 0.80, 0.08, 1]);
+          GL3D.box(cabX, gy + 20.5, cabZ, 18, 10.5, 23, u.hullAngle, [0.22, 0.27, 0.34, 1], [0.98, 0.80, 0.08, 1]);
+          const [wsX, wsZ] = ptD(25.5, 0);
+          GL3D.wedge(wsX, gy + 19.5, wsZ, 6, 9, 20, u.hullAngle, [0.22, 0.78, 0.98, 1]);
           // Roof-mounted self-defense machine gun turret!
           const mgA = u.mgAngle !== undefined ? u.mgAngle : u.hullAngle;
           GL3D.cyl(cabX, gy + 26, cabZ, 4.5, 4, 8, [0.16, 0.20, 0.26, 1]);
@@ -9396,82 +9912,123 @@
           const ty = (isBreakthrough() && (u.railY === 1115 || (getMap().id === 'redcoast' && u.railY === 1400))) ? 56 : gy;
           const hc = isF ? [0.08, 0.36, 0.45, 1] : [0.46, 0.09, 0.16, 1];
           const trm = isF ? [0.13, 0.83, 0.93, 1] : [0.98, 0.44, 0.52, 1];
-          // 3 Articulated Armored Railcars (Rear Mortar -58, Center Locomotive + AA 0, Front Twin Cannon +58)
+          const iron = [0.10, 0.12, 0.17, 1];
+          // 3 Articulated Armored Railcars + Wheel Bogies + Inter-Car Bellows Couplers + Front Wedge Cowcatcher!
           for (const cxOff of [-58, 0, 58]) {
             const cx = u.x + u.dir * cxOff;
-            GL3D.box(cx, ty + 12, u.y, 50, 16, 30, 0, hc, shadeRgba(hc, 1.15));
-            GL3D.box(cx, ty + 4, u.y, 52, 6, 32, 0, [0.10, 0.12, 0.17, 1]);
-            GL3D.box(cx, ty + 20.5, u.y, 44, 2, 26, 0, trm);
+            GL3D.box(cx, ty + 12.5, u.y, 50, 16, 30, 0, hc, shadeRgba(hc, 1.16));
+            GL3D.box(cx, ty + 4.5, u.y, 52, 6, 32, 0, iron);
+            for (const wx of [-17, 0, 17]) GL3D.box(cx + wx, ty + 2.5, u.y, 8, 5, 34, 0, [0.18, 0.22, 0.28, 1]);
+            GL3D.box(cx, ty + 21, u.y, 44, 2.2, 26, 0, trm);
           }
-          // Front Twin 152mm Cannon Turret
+          for (const cpOff of [-29, 29]) {
+            GL3D.box(u.x + u.dir * cpOff, ty + 11, u.y, 12, 11, 20, 0, iron);
+          }
+          // Heavy armored sloped locomotive cowcatcher ram!
+          const cowAng = u.dir > 0 ? 0 : Math.PI;
+          GL3D.wedge(u.x + u.dir * 90, ty + 8, u.y, 16, 14, 30, cowAng, iron, trm);
+          // Front Twin 152mm Cannon Turret with Fume Extractors & Muzzle Brakes
           const fx = u.x + u.dir * 58;
           const tc = Math.cos(u.turretAngle), ts = Math.sin(u.turretAngle);
-          GL3D.box(fx, ty + 27, u.y, 26, 12, 22, u.turretAngle, [0.14, 0.18, 0.25, 1], trm);
-          for (const lat of [-5, 5]) GL3D.box(fx + tc * 22 - ts * lat, ty + 28, u.y + ts * 22 + tc * lat, 32, 4.5, 4.5, u.turretAngle, trm);
-          // Center Locomotive Smokestack + AA Turret
-          GL3D.cyl(u.x - u.dir * 12, ty + 21, u.y, 5.5, 14, 8, [0.12, 0.14, 0.18, 1]);
-          GL3D.cyl(u.x + u.dir * 10, ty + 21, u.y, 8, 9, 8, [0.16, 0.22, 0.30, 1]);
-          GL3D.box(u.x + u.dir * 10 + Math.cos(u.aaAngle) * 11, ty + 27, u.y + Math.sin(u.aaAngle) * 11, 20, 3, 4.5, u.aaAngle, trm);
+          GL3D.box(fx, ty + 27.5, u.y, 26, 12, 22, u.turretAngle, [0.14, 0.18, 0.25, 1], trm);
+          GL3D.wedge(fx + tc * 15, ty + 27, u.y + ts * 15, 7, 11, 20, u.turretAngle, hc, trm);
+          for (const lat of [-5.2, 5.2]) {
+            GL3D.box(fx + tc * 23 - ts * lat, ty + 28.5, u.y + ts * 23 + tc * lat, 34, 4.4, 4.4, u.turretAngle, trm);
+            GL3D.box(fx + tc * 38 - ts * lat, ty + 28.5, u.y + ts * 38 + tc * lat, 5, 6.2, 6.2, u.turretAngle, iron);
+          }
+          // Center Locomotive Smokestack + Boiler Louvers + AA Turret
+          GL3D.cyl(u.x - u.dir * 12, ty + 21.5, u.y, 5.5, 15, 8, iron);
+          GL3D.cyl(u.x - u.dir * 12, ty + 35, u.y, 7.2, 3, 8, trm);
+          GL3D.cyl(u.x + u.dir * 10, ty + 21.5, u.y, 8, 9, 8, [0.16, 0.22, 0.30, 1]);
+          GL3D.box(u.x + u.dir * 10 + Math.cos(u.aaAngle) * 11, ty + 27.5, u.y + Math.sin(u.aaAngle) * 11, 20, 3, 4.5, u.aaAngle, trm);
           // Rear Auto-Mortar Cupola
-          GL3D.cyl(u.x - u.dir * 58, ty + 21, u.y, 10, 10, 8, [0.22, 0.26, 0.34, 1]);
+          GL3D.cyl(u.x - u.dir * 58, ty + 21.5, u.y, 10, 10, 8, [0.22, 0.26, 0.34, 1]);
+          GL3D.cone(u.x - u.dir * 58, ty + 31, u.y, 8, 4.5, 6, 8, trm);
         } else if (u.kind === 'enemy_destroyer') {
-          // 3D Stepped Aegis Guided-Missile Destroyer Warship (aligned to hullAngle & seated at exact sea surface!)
+          // 3D Type-055 Stealth Guided-Missile Destroyer Warship (Razor V-Bow Prow + 4 AESA Radar Panels + Twin Stealth Funnels + Aft Helipad 'H'!)
           const seaBase = (u.isBridgeBlockade || getMap().id === 'bridge_assault') ? (BRIDGE_GEO.seaH + 3) : 0;
           const wy = seaBase + Math.sin(elapsed * 2.2) * 1.6;
           const ha = u.hullAngle || 0;
           const ca = Math.cos(ha), sa = Math.sin(ha);
           const ptS = (lx, lz) => [u.x + lx * ca - lz * sa, u.y + lx * sa + lz * ca];
-          const hullC = [0.24, 0.30, 0.38, 1];
-          const deckC = [0.18, 0.23, 0.30, 1];
+          const hullC = [0.24, 0.30, 0.39, 1];
+          const deckC = [0.16, 0.21, 0.28, 1];
+          const superC = [0.30, 0.37, 0.46, 1];
           const redT = [0.94, 0.25, 0.36, 1];
-          // Sea wake foam trail right on the ocean surface
-          const [w1x, w1z] = ptS(-120, -16), [w2x, w2z] = ptS(-210, -26);
-          const [w3x, w3z] = ptS(-120, 16), [w4x, w4z] = ptS(-210, 26);
-          GL3D.beam(w1x, seaBase - 0.8, w1z, w2x, seaBase - 0.8, w2z, 4, [0.85, 0.95, 1.0, 0.48]);
-          GL3D.beam(w3x, seaBase - 0.8, w3z, w4x, seaBase - 0.8, w4z, 4, [0.85, 0.95, 1.0, 0.48]);
-          // Main steel hull + sleek tapered bow & stern
-          GL3D.box(u.x, 9 + wy, u.y, 204, 18, 44, ha, hullC, deckC);
-          const [bowX, bowZ] = ptS(114, 0), [stX, stZ] = ptS(-110, 0);
-          GL3D.box(bowX, 10 + wy, bowZ, 38, 17, 26, ha, hullC, deckC);
-          GL3D.box(stX, 8 + wy, stZ, 30, 15, 34, ha, hullC, deckC);
-          // Crimson waterline stripe
-          GL3D.box(u.x, 1 + wy, u.y, 232, 3, 45, ha, [0.58, 0.12, 0.16, 1]);
-          // Aegis Bridge Superstructure + Integrated Mast + Spinning Radar!
-          const [b1x, b1z] = ptS(8, 0), [b2x, b2z] = ptS(-28, 0), [mX, mZ] = ptS(12, 0), [vX, vZ] = ptS(52, 0);
-          GL3D.box(b1x, 28 + wy, b1z, 68, 22, 30, ha, [0.28, 0.35, 0.44, 1], [0.36, 0.44, 0.54, 1]);
-          GL3D.box(b2x, 25 + wy, b2z, 36, 16, 26, ha, [0.24, 0.30, 0.38, 1]);
-          GL3D.box(mX, 48 + wy, mZ, 16, 22, 16, ha, [0.32, 0.39, 0.48, 1]);
-          GL3D.box(mX, 62 + wy, mZ, 32, 3.5, 4, elapsed * 3.4, redT);
-          // Glowing VLS Missile Deck Cells
-          GL3D.box(vX, 20 + wy, vZ, 24, 4, 22, ha, u.vlsTimer < 1.5 ? redT : [0.14, 0.18, 0.24, 1]);
-          // Bow & Stern 130mm Naval Gun Turrets
-          const [g1x, g1z] = ptS(82, 0), [g2x, g2z] = ptS(-80, 0);
+          const aesaC = [0.18, 0.66, 0.92, 1];
+          // Bow wave + twin stern foam wakes right on ocean surface
+          const [bwX, bwZ] = ptS(136, 0);
+          GL3D.ring(bwX, seaBase - 0.5, bwZ, 8, 16 + Math.sin(elapsed * 7) * 3, 14, [0.85, 0.96, 1.0, 0.52]);
+          const [w1x, w1z] = ptS(-118, -16), [w2x, w2z] = ptS(-218, -28);
+          const [w3x, w3z] = ptS(-118, 16), [w4x, w4z] = ptS(-218, 28);
+          GL3D.beam(w1x, seaBase - 0.8, w1z, w2x, seaBase - 0.8, w2z, 4.4, [0.85, 0.95, 1.0, 0.52]);
+          GL3D.beam(w3x, seaBase - 0.8, w3z, w4x, seaBase - 0.8, w4z, 4.4, [0.85, 0.95, 1.0, 0.52]);
+          // Main stealth tumblehome steel hull + razor-sharp raked V-bow PROW + tapered stern flight deck!
+          GL3D.box(u.x, 9 + wy, u.y, 196, 18, 44, ha, hullC, deckC);
+          const [bowX, bowZ] = ptS(120, 0), [stX, stZ] = ptS(-110, 0);
+          GL3D.prow(bowX, 10 + wy, bowZ, 48, 19, 44, ha, hullC, deckC);
+          GL3D.box(stX, 8 + wy, stZ, 30, 15, 36, ha, hullC, deckC);
+          // Crimson anti-fouling boot-top waterline stripe
+          GL3D.box(u.x + ca * 4, 1 + wy, u.y + sa * 4, 212, 3, 45, ha, [0.58, 0.12, 0.16, 1]);
+          // Aft Helipad Yellow 'H' Marking & Helicopter Hangar!
+          const [hpX, hpZ] = ptS(-96, 0), [hgX, hgZ] = ptS(-58, 0);
+          GL3D.box(hpX, 17.6 + wy, hpZ, 26, 0.6, 28, ha, [0.14, 0.18, 0.24, 1]);
+          GL3D.box(hpX, 18.2 + wy, hpZ, 12, 0.6, 2.5, ha, [0.98, 0.82, 0.16, 1]);
+          for (const hsd of [-6, 6]) {
+            const [hx, hz] = ptS(-96 + hsd, 0);
+            GL3D.box(hx, 18.2 + wy, hz, 2.5, 0.6, 15, ha, [0.98, 0.82, 0.16, 1]);
+          }
+          GL3D.box(hgX, 24.5 + wy, hgZ, 38, 15, 28, ha, hullC, superC);
+          // Stepped Aegis Stealth Bridge + 4 Glowing Phased-Array Radar Panels + Twin Canted Stealth Funnels + Integrated Mast!
+          const [b1x, b1z] = ptS(12, 0), [bfX, bfZ] = ptS(46, 0), [mX, mZ] = ptS(16, 0), [vX, vZ] = ptS(58, 0);
+          GL3D.box(b1x, 28.5 + wy, b1z, 60, 22, 30, ha, superC, [0.38, 0.46, 0.56, 1]);
+          GL3D.wedge(bfX, 26 + wy, bfZ, 14, 18, 28, ha, superC, [0.22, 0.72, 0.96, 1]);
+          // 4 Angled Sapphire AESA Phased-Array Panels
+          for (const [ax, az] of [[30, -15.5], [30, 15.5], [-4, -15.5], [-4, 15.5]]) {
+            const [px, pz] = ptS(ax, az);
+            GL3D.box(px, 31 + wy, pz, 11, 8, 2.2, ha, aesaC);
+          }
+          // Twin Canted Stealth Exhaust Funnels
+          for (const fxOff of [-16, -34]) {
+            const [fnX, fnZ] = ptS(fxOff, 0);
+            GL3D.box(fnX, 39 + wy, fnZ, 13, 14, 16, ha, hullC, [0.10, 0.12, 0.16, 1]);
+          }
+          // Integrated Stealth Pyramidal Mast + Spinning Radar Bar
+          GL3D.cone(mX, 39 + wy, mZ, 11, 4.5, 24, 4, superC);
+          GL3D.box(mX, 65 + wy, mZ, 34, 3.2, 4, elapsed * 3.4, redT);
+          // Multi-Cell Glowing VLS Missile Deck Grid
+          GL3D.box(vX, 19.6 + wy, vZ, 26, 3.6, 22, ha, u.vlsTimer < 1.5 ? redT : [0.14, 0.18, 0.24, 1], u.vlsTimer < 1.5 ? [1.0, 0.65, 0.25, 1] : [0.24, 0.30, 0.38, 1]);
+          // Sculpted Stealth 130mm Bow & Stern Naval Gun Turrets
+          const [g1x, g1z] = ptS(86, 0), [g2x, g2z] = ptS(-76, 0);
           [{ tx: g1x, tz: g1z, ang: u.turretAngle }, { tx: g2x, tz: g2z, ang: u.rearTurretAngle }].forEach(g => {
-            GL3D.box(g.tx, 23 + wy, g.tz, 20, 11, 16, g.ang, [0.36, 0.43, 0.52, 1], redT);
-            GL3D.box(g.tx + Math.cos(g.ang) * 19, 24 + wy, g.tz + Math.sin(g.ang) * 19, 28, 4, 4, g.ang, [0.95, 0.72, 0.76, 1]);
+            GL3D.box(g.tx, 23 + wy, g.tz, 18, 10, 15, g.ang, [0.36, 0.43, 0.52, 1], redT);
+            GL3D.wedge(g.tx + Math.cos(g.ang) * 11, 22.5 + wy, g.tz + Math.sin(g.ang) * 11, 7, 9, 14, g.ang, [0.36, 0.43, 0.52, 1], redT);
+            GL3D.box(g.tx + Math.cos(g.ang) * 20, 24 + wy, g.tz + Math.sin(g.ang) * 20, 28, 3.8, 3.8, g.ang, [0.95, 0.78, 0.80, 1]);
           });
         } else if (u.kind === 'enemy_gunboat') {
-          // 3D Fast-Attack Missile Gunboat slicing through East/West Deep Sea with twin wakes!
+          // 3D Wave-Piercing Stealth Fast-Attack Missile Gunboat (Type-022 style sharp V-prow + canted missile tubes!)
           const seaBase = BRIDGE_GEO.seaH + 2.5;
           const wy = seaBase + Math.sin(elapsed * 4.2 + u.x) * 1.4;
           const ha = u.hullAngle || Math.PI / 2;
           const ca = Math.cos(ha), sa = Math.sin(ha);
           const ptB = (lx, lz) => [u.x + lx * ca - lz * sa, u.y + lx * sa + lz * ca];
-          const [w1x, w1z] = ptB(-40, -10), [w2x, w2z] = ptB(-105, -24);
-          const [w3x, w3z] = ptB(-40, 10),  [w4x, w4z] = ptB(-105, 24);
-          GL3D.beam(w1x, seaBase - 0.8, w1z, w2x, seaBase - 0.8, w2z, 3.2, [0.82, 0.96, 1.0, 0.58]);
-          GL3D.beam(w3x, seaBase - 0.8, w3z, w4x, seaBase - 0.8, w4z, 3.2, [0.82, 0.96, 1.0, 0.58]);
-          // Sleek dark-navy stealth hull + tapered bow + crimson combat stripes
-          GL3D.box(u.x, 6 + wy, u.y, 72, 11, 23, ha, [0.18, 0.24, 0.34, 1], [0.26, 0.34, 0.45, 1]);
+          const [w1x, w1z] = ptB(-40, -10), [w2x, w2z] = ptB(-108, -26);
+          const [w3x, w3z] = ptB(-40, 10),  [w4x, w4z] = ptB(-108, 26);
+          GL3D.beam(w1x, seaBase - 0.8, w1z, w2x, seaBase - 0.8, w2z, 3.4, [0.82, 0.96, 1.0, 0.62]);
+          GL3D.beam(w3x, seaBase - 0.8, w3z, w4x, seaBase - 0.8, w4z, 3.4, [0.82, 0.96, 1.0, 0.62]);
+          // Faceted dark-navy stealth hull + razor wave-piercing PROW bow!
+          GL3D.box(u.x - ca * 4, 6 + wy, u.y - sa * 4, 64, 11, 24, ha, [0.18, 0.24, 0.34, 1], [0.26, 0.34, 0.45, 1]);
           const [bx, bz] = ptB(42, 0);
-          GL3D.box(bx, 6.5 + wy, bz, 22, 10, 14, ha, [0.18, 0.24, 0.34, 1], [0.95, 0.26, 0.38, 1]);
-          // Bridge cabin + radar mast + twin angled anti-ship/convoy missile canisters
-          const [brX, brZ] = ptB(-4, 0), [mlX, mlZ] = ptB(-24, -8), [mrX, mrZ] = ptB(-24, 8);
-          GL3D.box(brX, 16 + wy, brZ, 24, 11, 16, ha, [0.24, 0.30, 0.40, 1], [0.38, 0.78, 0.96, 1]);
-          GL3D.box(brX, 25 + wy, brZ, 16, 2.2, 3, elapsed * 5.2, [0.96, 0.28, 0.40, 1]);
-          GL3D.box(mlX, 14 + wy, mlZ, 18, 6, 5.5, ha, [0.88, 0.20, 0.30, 1]);
-          GL3D.box(mrX, 14 + wy, mrZ, 18, 6, 5.5, ha, [0.88, 0.20, 0.30, 1]);
-          // Bow 57mm rapid naval turret
+          GL3D.prow(bx, 6.5 + wy, bz, 30, 11, 24, ha, [0.18, 0.24, 0.34, 1], [0.95, 0.26, 0.38, 1]);
+          // Sloped stealth bridgehouse + cyan bridge glass + radar mast + twin angled anti-ship missile pods!
+          const [brX, brZ] = ptB(-4, 0), [bfX, bfZ] = ptB(11, 0), [mlX, mlZ] = ptB(-24, -8.5), [mrX, mrZ] = ptB(-24, 8.5);
+          GL3D.box(brX, 16 + wy, brZ, 22, 10.5, 16, ha, [0.24, 0.30, 0.40, 1], [0.34, 0.44, 0.56, 1]);
+          GL3D.wedge(bfX, 15.5 + wy, bfZ, 9, 9.5, 15, ha, [0.22, 0.78, 0.98, 1]);
+          GL3D.cone(brX, 21 + wy, brZ, 4, 1.5, 7, 4, [0.28, 0.36, 0.46, 1]);
+          GL3D.box(brX, 29 + wy, brZ, 16, 2.2, 3, elapsed * 5.2, [0.96, 0.28, 0.40, 1]);
+          GL3D.box(mlX, 15 + wy, mlZ, 20, 6.5, 5.8, ha, [0.88, 0.20, 0.30, 1], [0.98, 0.75, 0.14, 1]);
+          GL3D.box(mrX, 15 + wy, mrZ, 20, 6.5, 5.8, ha, [0.88, 0.20, 0.30, 1], [0.98, 0.75, 0.14, 1]);
+          // Bow 57mm rapid stealth naval turret
           const [gnX, gnZ] = ptB(22, 0);
           GL3D.box(gnX, 14 + wy, gnZ, 12, 7, 10, u.turretAngle, [0.32, 0.38, 0.48, 1], [0.98, 0.44, 0.52, 1]);
           GL3D.box(gnX + Math.cos(u.turretAngle) * 14, 15 + wy, gnZ + Math.sin(u.turretAngle) * 14, 19, 3, 3, u.turretAngle, [0.95, 0.85, 0.88, 1]);
@@ -9544,18 +10101,34 @@
           const hc = isF ? [0.22, 0.28, 0.36, 1] : [0.42, 0.08, 0.14, 1];
           const trm = isF ? [0.98, 0.80, 0.08, 1] : [0.98, 0.44, 0.52, 1];
           const ca = Math.cos(u.hullAngle), sa = Math.sin(u.hullAngle);
-          GL3D.box(u.x, gy + 0.55, u.y, 104, 0.25, 68, u.hullAngle, [0, 0, 0, 0.46], [0, 0, 0, 0.46], true);
-          GL3D.box(u.x, gy + 14, u.y, 96, 20, 48, u.hullAngle, hc);
-          for (const sd of [-1, 1]) GL3D.box(u.x - sa * sd * 27, gy + 7.0, u.y + ca * sd * 27, 98, 14, 10, u.hullAngle, [0.08, 0.10, 0.14, 1]);
-          // Twin 203mm Siege Turret
-          const mx = u.x + ca * 12, mz = u.y + sa * 12;
+          const ptBm = (lx, lz) => [u.x + lx * ca - lz * sa, u.y + lx * sa + lz * ca];
+          GL3D.box(u.x, gy + 0.55, u.y, 108, 0.25, 70, u.hullAngle, [0, 0, 0, 0.46], [0, 0, 0, 0.46], true);
+          // Main Landship Armored Hull + Heavy Sloped Siege Glacis Wedge + Side Casemate Sponsons!
+          GL3D.box(u.x, gy + 14.5, u.y, 90, 20, 48, u.hullAngle, hc, shadeRgba(hc, 1.15));
+          const [glX, glZ] = ptBm(53, 0);
+          GL3D.wedge(glX, gy + 13, glZ, 20, 18, 46, u.hullAngle, shadeRgba(hc, 0.88), trm);
+          for (const sd of [-1, 1]) {
+            const [tkX, tkZ] = ptBm(0, sd * 28);
+            GL3D.box(tkX, gy + 7.2, tkZ, 100, 14, 11, u.hullAngle, [0.08, 0.10, 0.14, 1], [0.18, 0.22, 0.28, 1]);
+            const [spX, spZ] = ptBm(-4, sd * 31);
+            GL3D.box(spX, gy + 16, spZ, 30, 10, 8, u.hullAngle, shadeRgba(hc, 0.85), trm);
+          }
+          // Twin 203mm Siege Turret with Sloped Cheek Wedge, Fume Extractors & Muzzle Brakes!
+          const [mx, mz] = ptBm(14, 0);
           const tc = Math.cos(u.turretAngle), ts = Math.sin(u.turretAngle);
-          GL3D.box(mx, gy + 30, mz, 34, 15, 28, u.turretAngle, shadeRgba(hc, 0.72), trm);
-          for (const lat of [-6, 6]) GL3D.box(mx + tc * 26 - ts * lat, gy + 31, mz + ts * 26 + tc * lat, 38, 5, 5, u.turretAngle, trm);
-          // Rear AA Turret
-          const ax = u.x - ca * 24, az = u.y - sa * 24;
-          GL3D.cyl(ax, gy + 24, az, 9, 10, 8, [0.12, 0.17, 0.24, 1]);
-          GL3D.box(ax + Math.cos(u.aaAngle) * 12, gy + 31, az + Math.sin(u.aaAngle) * 12, 20, 3, 5, u.aaAngle, isF ? [0.22, 0.74, 0.97, 1] : [0.99, 0.64, 0.69, 1]);
+          GL3D.box(mx, gy + 31, mz, 34, 15, 28, u.turretAngle, shadeRgba(hc, 0.72), trm);
+          GL3D.wedge(mx + tc * 20, gy + 30.5, mz + ts * 20, 9, 14, 26, u.turretAngle, hc, trm);
+          for (const lat of [-6.4, 6.4]) {
+            GL3D.box(mx + tc * 28 - ts * lat, gy + 32, mz + ts * 28 + tc * lat, 40, 5.2, 5.2, u.turretAngle, trm);
+            GL3D.box(mx + tc * 26 - ts * lat, gy + 32, mz + ts * 26 + tc * lat, 9, 7.4, 7.4, u.turretAngle, [0.12, 0.15, 0.20, 1]);
+            GL3D.box(mx + tc * 47 - ts * lat, gy + 32, mz + ts * 47 + tc * lat, 6, 7.4, 7.8, u.turretAngle, [0.12, 0.15, 0.20, 1]);
+          }
+          // Rear Command Citadel + AA Turret + Rotating Radar Mast
+          const [ax, az] = ptBm(-25, 0);
+          GL3D.box(ax, gy + 28, az, 26, 12, 24, u.hullAngle, shadeRgba(hc, 0.82), [0.24, 0.30, 0.38, 1]);
+          GL3D.cyl(ax, gy + 34, az, 7, 6, 8, [0.12, 0.17, 0.24, 1]);
+          GL3D.box(ax + Math.cos(u.aaAngle) * 12, gy + 38, az + Math.sin(u.aaAngle) * 12, 22, 3, 5, u.aaAngle, isF ? [0.22, 0.74, 0.97, 1] : [0.99, 0.64, 0.69, 1]);
+          GL3D.box(ax, gy + 45, az, 22, 2.5, 3, elapsed * 3.8, trm);
         } else {
           draw3DTankMesh(u);
         }
@@ -9573,25 +10146,34 @@
           const ptG = (lx, lz) => [u.x + lx * ca - lz * sa, u.y + lx * sa + lz * ca];
           // Ground orbit ring + shadow
           GL3D.ring(u.orbitX || u.x, getWorldHeight(u.orbitX || u.x, u.orbitY || u.y) + 2.5, u.orbitY || u.y, 120, 128, 28, [0.22, 0.74, 0.97, 0.34]);
-          GL3D.cyl(u.x + 26, gy + 0.6, u.y + 30, 40, 0.8, 12, [0, 0, 0, 0.34], true);
-          // Fuselage + Nose Cockpit + Sweeping High Wings + T-Tail
-          GL3D.box(u.x, ay, u.y, 82, 14, 16, u.hullAngle, [0.24, 0.30, 0.38, 1], [0.36, 0.44, 0.54, 1]);
-          const [nsX, nsZ] = ptG(44, 0);
-          GL3D.box(nsX, ay - 1, nsZ, 18, 10, 13, u.hullAngle, [0.16, 0.22, 0.30, 1], [0.22, 0.78, 0.98, 1]);
-          GL3D.box(u.x + ca * 4, ay + 5, u.y + sa * 4, 20, 4, 108, u.hullAngle, [0.28, 0.35, 0.44, 1], [0.42, 0.50, 0.60, 1]);
-          const [tlX, tlZ] = ptG(-38, 0);
-          GL3D.box(tlX, ay + 12, tlZ, 16, 22, 4, u.hullAngle, [0.22, 0.28, 0.36, 1], [0.22, 0.74, 0.97, 1]);
-          GL3D.box(tlX, ay + 8, tlZ, 12, 3.5, 38, u.hullAngle, [0.28, 0.34, 0.42, 1]);
+          GL3D.cyl(u.x + 26, gy + 0.6, u.y + 30, 42, 0.8, 12, [0, 0, 0, 0.34], true);
+          // Fuselage + Aerodynamic Tapered Nose Prow + Cockpit Glass + Belly FLIR Ball + Cargo Ramp!
+          GL3D.box(u.x, ay, u.y, 76, 14, 16, u.hullAngle, [0.24, 0.30, 0.38, 1], [0.36, 0.44, 0.54, 1]);
+          const [nsX, nsZ] = ptG(48, 0);
+          GL3D.prow(nsX, ay - 1, nsZ, 24, 12, 16, u.hullAngle, [0.18, 0.24, 0.32, 1], [0.22, 0.78, 0.98, 1]);
+          const [flX, flZ] = ptG(34, 0);
+          GL3D.cyl(flX, ay - 11, flZ, 4.2, 4.5, 6, [0.12, 0.16, 0.22, 1]);
+          // Rear cargo bay door glows cyan while carrying undropped Respawn Anchor!
+          const [rpX, rpZ] = ptG(-38, 0);
+          GL3D.wedge(rpX, ay - 3, rpZ, 14, 9, 14, u.hullAngle + Math.PI, (u.beaconDropsLeft > 0) ? [0.16, 0.86, 0.96, 1] : [0.20, 0.25, 0.32, 1]);
+          // High swept wings + Red/Green aviation wingtip strobes + T-Tail!
+          GL3D.box(u.x + ca * 4, ay + 5, u.y + sa * 4, 21, 3.8, 114, u.hullAngle, [0.28, 0.35, 0.44, 1], [0.42, 0.50, 0.60, 1]);
+          const [wtLx, wtLz] = ptG(4, -58), [wtRx, wtRz] = ptG(4, 58);
+          GL3D.box(wtLx, ay + 5.5, wtLz, 5, 3, 4, u.hullAngle, [0.98, 0.22, 0.28, 1]);
+          GL3D.box(wtRx, ay + 5.5, wtRz, 5, 3, 4, u.hullAngle, [0.22, 0.94, 0.48, 1]);
+          const [tlX, tlZ] = ptG(-40, 0);
+          GL3D.box(tlX, ay + 13, tlZ, 16, 24, 4, u.hullAngle, [0.22, 0.28, 0.36, 1], [0.22, 0.74, 0.97, 1]);
+          GL3D.box(tlX, ay + 8, tlZ, 12, 3.2, 42, u.hullAngle, [0.28, 0.34, 0.42, 1]);
           // 4 Wing-Mounted Turboprop Nacelles + Fast-Spinning Propellers!
-          for (const wy of [-36, -19, 19, 36]) {
-            const [ex, ez] = ptG(14, wy);
-            GL3D.box(ex, ay + 2, ez, 16, 6, 6, u.hullAngle, [0.14, 0.18, 0.24, 1]);
-            const [px, pz] = ptG(24, wy);
-            GL3D.box(px, ay + 2, pz, 2.5, 16, 3, elapsed * 26 + wy, [0.85, 0.94, 1.0, 0.78], null, true);
+          for (const wy of [-38, -20, 20, 38]) {
+            const [ex, ez] = ptG(15, wy);
+            GL3D.box(ex, ay + 2, ez, 17, 6.2, 6.2, u.hullAngle, [0.14, 0.18, 0.24, 1]);
+            const [px, pz] = ptG(25, wy);
+            GL3D.box(px, ay + 2, pz, 2.5, 17, 3, elapsed * 26 + wy, [0.85, 0.94, 1.0, 0.80], null, true);
           }
-          // Glowing port-side 25mm MG + 40mm autocannon + AGM cruise missile rack & Single-Target Aerial Lock Laser!
-          const [gpX, gpZ] = ptG(-4, -10);
-          GL3D.box(gpX, ay - 4, gpZ, 26, 4.5, 5, u.hullAngle, [0.98, 0.80, 0.08, 1]);
+          // Port-side 25mm MG + 40mm autocannon + AGM cruise missile rack & Single-Target Aerial Lock Laser!
+          const [gpX, gpZ] = ptG(-4, -10.5);
+          GL3D.box(gpX, ay - 4, gpZ, 28, 4.5, 5.5, u.hullAngle, [0.98, 0.80, 0.08, 1]);
           if (u.lockedTarget && u.lockedTarget.hp > 0) {
             const lt = u.lockedTarget;
             const lty = getWorldHeight(lt.x, lt.y) + (lt.isAir ? 112 : 20);
@@ -9603,20 +10185,35 @@
         const ay = gy + 112;
         const isF = u.side === 'friendly';
         // Ground shadow disk
-        GL3D.cyl(u.x + 12, gy + 0.6, u.y + 14, (u.arch && u.arch.isKamikaze) ? 10 : 20, 0.8, 8, [0, 0, 0, 0.38], true);
+        GL3D.cyl(u.x + 12, gy + 0.6, u.y + 14, (u.arch && u.arch.isKamikaze) ? 10 : 22, 0.8, 8, [0, 0, 0, 0.38], true);
         if (u.arch && u.arch.isKamikaze) {
           GL3D.box(u.x, ay, u.y, 16, 4, 16, u.hullAngle, [0.88, 0.12, 0.28, 1]);
           GL3D.box(u.x, ay + 3, u.y, 24, 1.5, 3, elapsed * 18, [0.95, 0.95, 0.95, 0.8], null, true);
         } else {
-          const bc = isF ? [0.04, 0.62, 0.42, 1] : [0.76, 0.08, 0.24, 1];
+          const bc = isF ? [0.05, 0.56, 0.38, 1] : [0.74, 0.10, 0.24, 1];
           const ca = Math.cos(u.hullAngle), sa = Math.sin(u.hullAngle);
-          GL3D.box(u.x, ay, u.y, 38, 12, 14, u.hullAngle, bc);
-          GL3D.box(u.x + ca * 14, ay + 1, u.y + sa * 14, 12, 8, 11, u.hullAngle, [0.22, 0.74, 0.97, 1]);
-          GL3D.box(u.x - ca * 24, ay + 2, u.y - sa * 24, 24, 5, 5, u.hullAngle, shadeRgba(bc, 0.7));
-          GL3D.box(u.x, ay - 2, u.y, 9, 4, 34, u.hullAngle, shadeRgba(bc, 0.8));
-          // Fast-spinning 4-blade 3D Rotor!
-          GL3D.box(u.x, ay + 11, u.y, 58, 1.8, 3.5, elapsed * 24, [0.90, 0.93, 0.97, 0.85], null, true);
-          GL3D.box(u.x, ay + 11, u.y, 3.5, 1.8, 58, elapsed * 24, [0.90, 0.93, 0.97, 0.85], null, true);
+          const ptA = (lx, lz) => [u.x + lx * ca - lz * sa, u.y + lx * sa + lz * ca];
+          // Sleek tapered attack helicopter fuselage + prow nose + tandem cockpit + twin turbine nacelles!
+          GL3D.box(u.x, ay, u.y, 34, 11.5, 13, u.hullAngle, bc, shadeRgba(bc, 1.15));
+          const [nhX, nhZ] = ptA(24, 0);
+          GL3D.prow(nhX, ay - 1, nhZ, 16, 9, 12, u.hullAngle, shadeRgba(bc, 0.88), [0.22, 0.78, 0.98, 1]);
+          const [ckX, ckZ] = ptA(10, 0);
+          GL3D.wedge(ckX, ay + 6.5, ckZ, 16, 5.5, 10, u.hullAngle, [0.22, 0.78, 0.98, 1]);
+          // Stub weapon wings + twin rocket/ATGM pods
+          GL3D.box(u.x, ay - 1.5, u.y, 10, 3.4, 38, u.hullAngle, shadeRgba(bc, 0.8));
+          for (const sd of [-15, 15]) {
+            const [wpX, wpZ] = ptA(2, sd);
+            GL3D.box(wpX, ay - 4.5, wpZ, 12, 4.4, 4.8, u.hullAngle, [0.16, 0.20, 0.28, 1], [0.98, 0.75, 0.14, 1]);
+          }
+          // Tail boom + vertical tail fin + spinning tail rotor!
+          const [tbX, tbZ] = ptA(-26, 0), [tfX, tfZ] = ptA(-38, 0);
+          GL3D.box(tbX, ay + 2, tbZ, 26, 4.8, 4.6, u.hullAngle, shadeRgba(bc, 0.72));
+          GL3D.box(tfX, ay + 7.5, tfZ, 8, 12, 3, u.hullAngle, bc);
+          GL3D.box(tfX, ay + 8, tfZ + ca * 3, 2, 12, 2.2, elapsed * 30, [0.92, 0.95, 0.98, 0.82], null, true);
+          // Rotor mast + fast-spinning 4-blade main 3D Rotor!
+          GL3D.cyl(u.x, ay + 6, u.y, 3, 6, 6, [0.14, 0.18, 0.24, 1]);
+          GL3D.box(u.x, ay + 12.5, u.y, 62, 1.8, 3.5, elapsed * 24, [0.90, 0.93, 0.97, 0.85], null, true);
+          GL3D.box(u.x, ay + 12.5, u.y, 3.5, 1.8, 62, elapsed * 24, [0.90, 0.93, 0.97, 0.85], null, true);
         }
       };
       for (const a of allies) { if (a.isAir) drawAir3D(a); }
@@ -9791,14 +10388,16 @@
       }
       for (const a of allies) {
         if (a.hp <= 0 || a.extracted) continue;
-        const alt = a.kind === 'behemoth' ? 52 : (a.kind === 'ally_train' ? ((isBreakthrough() && (a.railY === 1115 || (getMap().id === 'redcoast' && a.railY === 1400)) ? 56 : 0) - getWorldHeight(a.x, a.y) + 48) : (a.isAir ? 26 : 36));
-        const lbl = a.kind === 'evac_unit'
+        const alt = a.kind === 'behemoth' ? 52 : (a.kind === 'respawn_beacon' ? (44 + (a.dropAlt || 0)) : (a.kind === 'ally_train' ? ((isBreakthrough() && (a.railY === 1115 || (getMap().id === 'redcoast' && a.railY === 1400)) ? 56 : 0) - getWorldHeight(a.x, a.y) + 48) : (a.isAir ? 26 : 36)));
+        const lbl = a.kind === 'respawn_beacon'
+          ? ((a.dropAlt || 0) > 2 ? '🪂 空投锚点降落中...' : '⚓ 空投复活锚点 [可复活]')
+          : (a.kind === 'evac_unit'
           ? `🛡 ${a.regShort}#${a.regIdx}`
           : (a.kind === 'demo_truck'
             ? ((a.detonateTimer || 0) > 0 ? `💣 #${a.convoyIdx || ''} 引爆 ${a.detonateTimer.toFixed(1)}s!` : `🚚 爆破车 #${a.convoyIdx || ''}`)
-            : (a.kind === 'ally_gunship' ? `✈ AC-130 炮艇 (${Math.ceil(a.life)}s)`
-            : (a.kind === 'behemoth' ? '★ 友军战争巨兽' : (a.kind === 'ally_train' ? '🚂 友军装甲列车' : (a.isAntiShip ? '⚓ 岸防反舰工事' : (a.isAir ? '武直-10' : null))))));
-        drawProjectedBar(a, alt, lbl, a.kind === 'evac_unit' ? a.accent : (a.kind === 'demo_truck' ? '#fde047' : ((a.kind === 'ally_train' || a.kind === 'ally_gunship') ? '#38bdf8' : '#fde047')));
+            : (a.kind === 'ally_gunship' ? `✈ AC-130 (${Math.ceil(a.life)}s)${(a.beaconDropsLeft || 0) > 0 ? ' [按C投锚点]' : ''}`
+            : (a.kind === 'behemoth' ? '★ 友军战争巨兽' : (a.kind === 'ally_train' ? '🚂 友军装甲列车' : (a.isAntiShip ? '⚓ 岸防反舰工事' : (a.isAir ? '武直-10' : null)))))));
+        drawProjectedBar(a, alt, lbl, a.kind === 'respawn_beacon' ? '#22d3ee' : (a.kind === 'evac_unit' ? a.accent : (a.kind === 'demo_truck' ? '#fde047' : ((a.kind === 'ally_train' || a.kind === 'ally_gunship') ? '#38bdf8' : '#fde047'))));
       }
       for (const e of enemies) {
         if (e.hp <= 0) continue;
@@ -10637,7 +11236,8 @@
 
     function drawUnit(u) {
       if (u.extracted) return;
-      if (u.kind === 'evac_unit') drawEvacUnit2D(u);
+      if (u.kind === 'respawn_beacon') drawRespawnBeacon2D(u);
+      else if (u.kind === 'evac_unit') drawEvacUnit2D(u);
       else if (u.kind === 'infantry' || u.kind === 'ally_infantry') drawInfantrySquad(u);
       else if (u.kind === 'fort_turret') drawFortificationTurret(u);
       else if (u.kind === 'ally_train' || u.kind === 'enemy_train') drawArmoredTrain2D(u);
@@ -10961,7 +11561,42 @@
       ctx.fillStyle = 'rgba(15,23,42,0.88)'; ctx.fillRect(-bw / 2 - 1, -34, bw + 2, 7);
       ctx.fillStyle = isF ? '#34d399' : '#f43f5e'; ctx.fillRect(-bw / 2, -33, bw * clamp(u.hp / u.maxHp, 0, 1), 5);
       ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = isF ? '#6ee7b7' : '#fda4af';
-      ctx.fillText(u.kind === 'ally_gunship' ? `✈ AC-130 炮艇 (${Math.ceil(u.life)}s)` : (isF ? '武直支援' : (u.arch.isKamikaze ? '无人机' : '敌武直')), 0, -39);
+      ctx.fillText(u.kind === 'ally_gunship' ? `✈ AC-130 (${Math.ceil(u.life)}s)${(u.beaconDropsLeft || 0) > 0 ? ' [C投锚点]' : ''}` : (isF ? '武直支援' : (u.arch.isKamikaze ? '无人机' : '敌武直')), 0, -39);
+      ctx.restore();
+    }
+
+    function drawRespawnBeacon2D(u) {
+      ctx.save(); ctx.translate(u.x, u.y);
+      const pulse = 0.55 + Math.sin(elapsed * 5) * 0.25;
+      ctx.strokeStyle = `rgba(34,211,238,${pulse})`; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.arc(0, 0, 28, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = 'rgba(52,211,153,0.28)'; ctx.lineWidth = 1.4; ctx.setLineDash([6, 4]);
+      ctx.beginPath(); ctx.arc(0, 0, 145, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+      if ((u.dropAlt || 0) > 2) {
+        const yOff = -Math.min(70, u.dropAlt * 0.4);
+        ctx.fillStyle = 'rgba(241,245,249,0.9)';
+        ctx.beginPath(); ctx.arc(0, yOff - 16, 18, Math.PI, 0); ctx.fill();
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(-16, yOff - 16); ctx.lineTo(-4, yOff); ctx.moveTo(16, yOff - 16); ctx.lineTo(4, yOff); ctx.stroke();
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(-10, yOff - 6, 20, 16);
+        ctx.fillStyle = '#22d3ee'; ctx.fillRect(-7, yOff - 3, 14, 10);
+      } else {
+        for (let k = 0; k < 4; k++) {
+          const a = k * Math.PI * 0.5 + 0.785;
+          ctx.strokeStyle = '#64748b'; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * 18, Math.sin(a) * 18); ctx.stroke();
+        }
+        ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(0, 0, 13, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 2.4; ctx.stroke();
+        ctx.save(); ctx.rotate(elapsed * 4.5);
+        ctx.fillStyle = '#4ade80'; ctx.fillRect(-11, -2, 22, 4);
+        ctx.restore();
+      }
+      const bw = 46;
+      ctx.fillStyle = 'rgba(15,23,42,0.88)'; ctx.fillRect(-bw / 2 - 1, -34, bw + 2, 7);
+      ctx.fillStyle = '#22d3ee'; ctx.fillRect(-bw / 2, -33, bw * clamp(u.hp / u.maxHp, 0, 1), 5);
+      ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#67e8f9';
+      ctx.fillText((u.dropAlt || 0) > 2 ? '🪂 空投锚点降落' : '⚓ 空投复活锚点', 0, -39);
       ctx.restore();
     }
 
@@ -11366,6 +12001,14 @@
       }
       for (const c of ammoCrates) { ctx.fillStyle = c.def.color; ctx.fillRect(mx + c.x * sx - 2, my + c.y * sy - 2, 4, 4); }
       for (const a of allies) {
+        if (a.extracted) continue;
+        if (a.kind === 'respawn_beacon') {
+          ctx.fillStyle = '#22d3ee';
+          ctx.beginPath(); ctx.arc(mx + a.x * sx, my + a.y * sy, 4.2, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.arc(mx + a.x * sx, my + a.y * sy, 6.5, 0, Math.PI * 2); ctx.stroke();
+          continue;
+        }
         ctx.fillStyle = a.kind === 'behemoth' ? '#facc15' : (a.kind === 'ally_train' ? '#22d3ee' : (a.isAir ? '#6ee7b7' : '#38bdf8'));
         ctx.beginPath(); ctx.arc(mx + a.x * sx, my + a.y * sy, (a.kind === 'behemoth' || a.kind === 'ally_train') ? 4.2 : 2.5, 0, Math.PI * 2); ctx.fill();
       }
@@ -11849,6 +12492,16 @@
           continue;
         }
         el.btn.style.borderColor = '';
+        if (k === 'gunship') {
+          const flyingGs = allies.find(a => a.kind === 'ally_gunship' && a.hp > 0 && (a.beaconDropsLeft || 0) > 0);
+          if (flyingGs) {
+            el.cd.style.height = '0%';
+            el.cost.textContent = '空投锚点';
+            el.btn.style.opacity = '1';
+            el.btn.style.borderColor = '#22d3ee';
+            continue;
+          }
+        }
         const cd = cheatMode ? 0 : supportCds[k];
         const maxCd = Math.max(0.1, getSupportCd(k));
         const cost = getSupportCost(k);
