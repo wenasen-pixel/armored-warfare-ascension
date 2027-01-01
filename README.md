@@ -1,11 +1,11 @@
-# 现代合成装甲战 · 攀升×红岸联合战役 (`v2.0` · Armored Warfare)
+# 现代合成装甲战 · 攀升×红岸联合战役 (`v2.0.1` · Armored Warfare)
 
-> **当前版本：`v2.0（3D 工业立体建模全面重塑 · AC-130 空投复活锚点 · 全四幕实战审核修复版 · 2027.01.01）`**
-> 零外部依赖（**纯单文件 HTML5 + 自研零依赖 WebGL 3D / Canvas 2D 双渲染引擎 + 内联零 CDN 样式**），车库界面与顶栏均带有醒目 `v2.0` 版本标识与更新说明，手机与电脑直开无黑屏。
+> **当前版本：`v2.0.1（3D 工业立体建模全面重塑 · AC-130 空投复活锚点 · 全四幕零卡死通畅撤离版 · 2027.01.01）`**
+> 零外部依赖（**纯单文件 HTML5 + 自研零依赖 WebGL 3D / Canvas 2D 双渲染引擎 + 内联零 CDN 样式**），车库界面与顶栏均带有醒目 `v2.0.1` 版本标识与更新说明，手机与电脑直开无黑屏。
 
 🎮 **在线试玩（手机 / 电脑直开，零外部 CDN 秒开）**：
-- **防缓存 `v2.0` 专属入口**：[https://wenasen-pixel.github.io/armored-warfare-ascension/v2.0.html](https://wenasen-pixel.github.io/armored-warfare-ascension/v2.0.html)
-- **主站入口**：[https://wenasen-pixel.github.io/armored-warfare-ascension/?v=2.0](https://wenasen-pixel.github.io/armored-warfare-ascension/?v=2.0)
+- **防缓存 `v2.0.1` 专属入口**：[https://wenasen-pixel.github.io/armored-warfare-ascension/v2.0.1.html](https://wenasen-pixel.github.io/armored-warfare-ascension/v2.0.1.html)
+- **主站入口**：[https://wenasen-pixel.github.io/armored-warfare-ascension/?v=2.0.1](https://wenasen-pixel.github.io/armored-warfare-ascension/?v=2.0.1)
 
 ### v2.0 3D 工业立体建模重塑 · AC-130 空投战地复活锚点 · 全四幕逻辑审核修复
 - **WebGL 3D 引擎与全系载具/舰艇/空中单位立体精修（保留原天气管线不变）**：
