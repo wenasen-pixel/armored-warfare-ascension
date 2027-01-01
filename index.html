@@ -725,7 +725,7 @@
         <span class="inline-flex items-center gap-1.5 font-semibold text-[var(--foreground)]">
           <span class="inline-block w-2.5 h-2.5 rounded-sm bg-[var(--primary)]"></span>
           <span id="hud-wave">战前整备车库</span>
-          <span id="hud-ver-badge" class="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-mono text-[10px]">v2.0</span>
+          <span id="hud-ver-badge" class="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-mono text-[10px]">v2.0.1</span>
         </span>
         <span class="text-[var(--muted-foreground)]">兵力 <strong id="hud-tickets" class="text-[var(--success)] font-mono">16票</strong></span>
         <span class="text-[var(--muted-foreground)]">积分 <strong id="hud-pts" class="text-[var(--warning)] font-mono">150</strong></span>
@@ -900,12 +900,12 @@
       <!-- Version Stamp & Update Notes Strip (Always Visible in Hangar!) -->
       <div class="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-md border border-emerald-500/35 bg-emerald-950/30 text-[11px] leading-snug">
         <div class="flex items-center gap-2 flex-wrap">
-          <span class="px-1.5 py-0.5 rounded bg-emerald-500/25 border border-emerald-400/60 text-emerald-300 font-mono font-bold">当前版本 v2.0</span>
+          <span class="px-1.5 py-0.5 rounded bg-emerald-500/25 border border-emerald-400/60 text-emerald-300 font-mono font-bold">当前版本 v2.0.1</span>
           <span class="text-slate-200 font-semibold">3D 工业立体建模重塑 · AC-130 空投复活锚点 · 全四幕审核修复版</span>
           <span class="text-slate-400 font-mono">2027.01.01</span>
         </div>
         <div class="text-slate-300">
-          更新：① 全系战车、055驱逐舰、炮艇、战争巨兽、装甲列车与 AC-130 3D 重塑（倾斜首上楔甲、炮管抽烟装置、05两栖尖艏喷水、055相控阵面板与停机坪）+ 跨海大桥 4 座斜拉索钢塔、3D 松林、维修站龙门架及海港起重机/红岸营房油罐 ② AC-130 新增免费空投「战地复活锚点+补给箱」（盘旋期再按[C]投放，着陆永久可复活+维修光环，返航/阵亡自动保底空投）③ 修复跨海战间修整期敌方炮兵误轰炸、敌我装甲列车同轨重合穿模（改为相撞弹开）及第四幕撤离车队堵塞/卡碉堡问题！
+          更新：① 全系战车、055驱逐舰、炮艇、战争巨兽、装甲列车与 AC-130 3D 重塑 + 跨海大桥 4 座斜拉索钢塔、3D 松林、维修站龙门架及海港/红岸建筑细节 ② AC-130 新增免费空投「战地复活锚点+补给箱」（盘旋期再按[C]投放，着陆永久可复活+维修光环，返航/阵亡自动保底空投）③ 修复跨海战间修整期敌方炮兵误轰炸、敌我装甲列车同轨重合穿模（改为相撞弹开），并彻底消除第四幕撤离车队互相拥堵、卡掩体与集结区隐形空气墙问题！
         </div>
       </div>
     </div>
@@ -4449,9 +4449,9 @@
         } else if (leg === 2) {
           const col = sIdx % 3;
           const row = Math.floor(sIdx / 3);
-          laneX = 720 + col * 100;
+          laneX = 700 + col * 120;
           sx = laneX;
-          sy = 490 + row * 38;
+          sy = 460 + row * 48;
         } else {
           // Leg 3: Clean semicircular defensive formation inside Ascension South Beach Extraction Perimeter!
           const ring = sIdx < 9 ? 0 : 1;
@@ -5877,6 +5877,15 @@
         if (isTrain && getUnitElevation(other) !== uElev) continue;
         // FIX: Friendly armored train never pins/jams player or friendly tanks against elevation cliffs!
         if (other.kind === 'ally_train' && (unit.isPlayer || unit.side === 'friendly')) continue;
+        // FIX (v2.0.1): Retreating Act 4 convoy trucks never mutually gridlock or block friendly tanks near extraction zone!
+        if (unit.kind === 'evac_unit' && (other.kind === 'evac_unit' || other.side === 'friendly')) {
+          const dxE = nx - other.x, dyE = ny - other.y, dE = Math.hypot(dxE, dyE);
+          if (dE < r + other.radius && dE > 0.001) {
+            nx += (dxE / dE) * (r + other.radius - dE) * 0.16;
+          }
+          continue;
+        }
+        if ((unit.isPlayer || unit.side === 'friendly') && other.kind === 'evac_unit') continue;
         const dx = nx - other.x, dy = ny - other.y;
         const d = Math.hypot(dx, dy);
         const minD = r + other.radius + 2;
@@ -7239,10 +7248,31 @@
               }
             }
             if ((a.detourTimer || 0) > 0) a.detourTimer = Math.max(0, a.detourTimer - dt);
-            const targetLaneX = ((evacState.leg === 1 || evacState.leg === 2) && (a.detourTimer || 0) > 0)
-              ? 820
-              : (evacState.leg === 2 ? clamp(a.laneX || 820, 685, 955) : clamp(a.laneX || 820, 480, 1160));
-            const rawGoal = { x: targetLaneX, y: evacState.extractY + 40 };
+            const corrMinX = evacState.leg === 2 ? 645 : 460;
+            const corrMaxX = evacState.leg === 2 ? 995 : 1180;
+            // Proactive bunker/cover lookahead: detect solid obstacles right ahead south and glide smoothly around the clearer edge!
+            let aheadX = (a.detourTimer || 0) > 0
+              ? (a.detourX || 820)
+              : clamp(a.laneX || 820, evacState.leg === 2 ? 685 : 480, evacState.leg === 2 ? 955 : 1160);
+            const aheadHit = obstacles.find(o => o.type !== 'cliff' && !o.isSeaSlipway && circleRectHit(a.x, a.y + 44, a.radius + 8, o));
+            if (aheadHit) {
+              const leftOpt = aheadHit.x - (a.radius + 20);
+              const rightOpt = aheadHit.x + aheadHit.w + (a.radius + 20);
+              const leftValid = leftOpt >= corrMinX && leftOpt <= corrMaxX;
+              const rightValid = rightOpt >= corrMinX && rightOpt <= corrMaxX;
+              if (leftValid && rightValid) {
+                aheadX = Math.abs(a.x - leftOpt) <= Math.abs(a.x - rightOpt) ? leftOpt : rightOpt;
+              } else if (leftValid) {
+                aheadX = leftOpt;
+              } else if (rightValid) {
+                aheadX = rightOpt;
+              } else {
+                aheadX = 820;
+              }
+              a.detourX = aheadX;
+              a.detourTimer = Math.max(a.detourTimer || 0, 0.9);
+            }
+            const rawGoal = { x: aheadX, y: evacState.extractY + 40 };
             const navGoal = evacState.leg === 1 ? getRampGuidedGoal(a, rawGoal) : rawGoal;
             const angE = Math.atan2(navGoal.y - a.y, navGoal.x - a.x);
             a.hullAngle = turnToward(a.hullAngle, angE, a.turnSpeed * dt);
@@ -7251,24 +7281,32 @@
             const moveSpd = waitPlayer ? (a.speed * 0.35) : (a.speed * spdMult);
             const prevEy = a.y;
             resolveGroundMove(a, a.x + Math.cos(a.hullAngle) * moveSpd * dt, a.y + Math.sin(a.hullAngle) * moveSpd * dt);
-            // Mid-map bunker detour anti-snag: if Leg 1 or Leg 2 southward movement stalls against a concrete bunker, glide toward clear central highway!
-            if ((evacState.leg === 1 || evacState.leg === 2) && !waitPlayer) {
-              if (a.y - prevEy < 0.25) {
-                a.blockTimer = (a.blockTimer || 0) + dt;
-                if (a.blockTimer > 0.45) {
-                  a.detourTimer = 1.45;
-                  a.blockTimer = 0;
-                  const nudgeDir = a.x >= 820 ? -1 : 1;
-                  resolveGroundMove(a, a.x + nudgeDir * a.speed * 0.75 * dt, a.y + a.speed * 0.25 * dt);
-                }
-              } else {
-                a.blockTimer = Math.max(0, (a.blockTimer || 0) - dt);
+            // Anti-stuck cover bypass guarantee: smooth lateral detour at 0.35s + guaranteed off-road bypass at 2.0s so NO truck ever traps behind ANY cover!
+            if (a.y > (a.evacProgY || 0) + 14) {
+              a.evacProgY = a.y;
+              a.evacStuckTime = 0;
+            } else if (!waitPlayer) {
+              a.evacStuckTime = (a.evacStuckTime || 0) + dt;
+              if (a.y - prevEy < 0.25 && a.evacStuckTime >= 0.35) {
+                const steerX = a.detourX || (a.x >= 820 ? 740 : 900);
+                a.detourX = steerX;
+                a.detourTimer = 1.4;
+                const nudgeDir = steerX >= a.x ? 1 : -1;
+                resolveGroundMove(a, a.x + nudgeDir * a.speed * 0.85 * dt, a.y + a.speed * 0.20 * dt);
+              }
+              if (a.evacStuckTime >= 2.0) {
+                const safeBypass = findSafeGroundPoint(clamp(820 + (a.x >= 820 ? -48 : 48), corrMinX + 20, corrMaxX - 20), Math.min(evacState.extractY + 12, a.y + 58), a.radius);
+                a.x = safeBypass.x;
+                a.y = safeBypass.y;
+                a.evacProgY = a.y;
+                a.evacStuckTime = 0;
+                a.detourTimer = 0.8;
               }
             }
             if (evacState.leg === 2 && isBridgeSpanY(a.y)) {
               a.x = clamp(a.x, BRIDGE_GEO.xMin + 95, BRIDGE_GEO.xMax - 95);
             }
-            if (a.y >= evacState.extractY) {
+            if (a.y >= evacState.extractY - 12) {
               a.extracted = true;
               const exX = a.x, exY = a.y;
               // Move extracted truck out of collision space so trailing convoy vehicles NEVER jam behind it!
